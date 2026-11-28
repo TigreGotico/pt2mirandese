@@ -187,3 +187,35 @@ def test_a_verb_with_another_stem_keeps_it_in_every_form():
     assert word("ficaram") == "quedórun"
     assert word("continuaram") == "cuntinórun"
     assert word("estabeleceram") == "stablecírun"
+
+
+
+# The article follows the ending of the Mirandese noun, as in Spanish and Asturian. Vasconcelos, Estudos de Philologia
+# Mirandesa II: defender la tierra, comiu l caldo todo.
+@pytest.mark.parametrize("pt, mwl", [("o solo é bom", "la tierra ye buono"),
+                                     ("os solos", "las tierras"),
+                                     ("O solo", "La tierra"),
+                                     ("a criança", "l nino"),
+                                     ("as crianças", "ls ninos"),
+                                     ("o caldo", "l caldo")])
+def test_the_article_follows_the_gender_of_the_mirandese_noun(pt, mwl):
+    assert translate(pt) == mwl
+
+
+# A native speaker gives the gender of nouns whose ending does not show it: La fin, L'árble.
+@pytest.mark.parametrize("pt, mwl", [("O fim", "La fin"), ("os fins", "las fines"), ("a árvore grande", "l'arble grande"),
+                                     ("as árvores", "ls arbles"), ("O nariz", "Las narizes"),
+                                     ("os narizes", "las narizes"), ("nariz", "nariç"),
+                                     ("O calor", "La calor"), ("os calores", "las calores"), ("A cor", "L quelor"),
+                                     ("as cores", "ls quelores"), ("A dor", "L delor")])
+def test_a_listed_noun_takes_its_gender(pt, mwl):
+    assert translate(pt) == mwl
+
+
+# A contraction that ends in the article follows the noun too.
+@pytest.mark.parametrize("pt, mwl", [("do calor", "de la calor"), ("no nariz", "nas narizes"), ("pela cor", "pul quelor"),
+                                     ("da criança", "de l nino"), ("do solo", "de la tierra"), ("com o calor", "cula calor"),
+                                     ("do dia", "de l die"), ("ao fim", "a la fin"), ("ao solo", "a la tierra"),
+                                     ("aos solos", "a las tierras"), ("à dor", "al delor"), ("às dores", "als delores")])
+def test_a_contraction_follows_the_gender_of_the_noun(pt, mwl):
+    assert translate(pt) == mwl
