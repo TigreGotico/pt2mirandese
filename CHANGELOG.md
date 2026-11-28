@@ -1,12 +1,27 @@
 # Changelog
 
+## [0.0.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.2a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.1a4...0.0.2a1)
+
+**Merged pull requests:**
+
+- fix: the article follows the gender of the Mirandese noun [\#15](https://github.com/TigreGotico/pt2mirandese/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a4](https://github.com/TigreGotico/pt2mirandese/tree/0.0.1a4) (2026-11-27)
 
-[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.1a2...0.0.1a4)
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.1a3...0.0.1a4)
 
 **Merged pull requests:**
 
 - docs: baselines docstring names no sole other system [\#12](https://github.com/TigreGotico/pt2mirandese/pull/12) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.1a3](https://github.com/TigreGotico/pt2mirandese/tree/0.0.1a3) (2026-11-27)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.1a2...0.0.1a3)
+
+**Merged pull requests:**
+
 - docs: name the other rule-based Mirandese translator [\#11](https://github.com/TigreGotico/pt2mirandese/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.0.1a2](https://github.com/TigreGotico/pt2mirandese/tree/0.0.1a2) (2026-11-03)
