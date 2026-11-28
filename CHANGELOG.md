@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.3a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.2a1...0.0.3a1)
+
+**Merged pull requests:**
+
+- fix: in title case a common noun that is also a name keeps its article [\#18](https://github.com/TigreGotico/pt2mirandese/pull/18) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.1a4...0.0.2a1)
