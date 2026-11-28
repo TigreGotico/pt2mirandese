@@ -187,3 +187,18 @@ def test_a_verb_with_another_stem_keeps_it_in_every_form():
     assert word("ficaram") == "quedórun"
     assert word("continuaram") == "cuntinórun"
     assert word("estabeleceram") == "stablecírun"
+
+
+# Vasconcelos, Estudos de Philologia Mirandesa II: defender la tierra, come l caldo.
+@pytest.mark.parametrize("pt, mwl", [("o solo é bom", "la tierra ye buono"),
+                                     ("os solos", "las tierras"),
+                                     ("O solo", "La tierra"),
+                                     ("o caldo", "l caldo")])
+def test_the_article_follows_the_gender_of_the_mirandese_noun(pt, mwl):
+    assert translate(pt) == mwl
+
+
+# Issue #10: no open source gives the gender of nino and the other 17 nouns, so the article keeps the Portuguese gender.
+@pytest.mark.xfail(strict=True, reason="#10: no source for the gender of nino")
+def test_a_noun_with_no_source_for_its_gender():
+    assert translate("a criança") == "l nino"

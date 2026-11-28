@@ -344,6 +344,25 @@ WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*", re.UNICODE)
 ROMAN = re.compile(r"[IVXLCDM]+")
 
 
+# The gender of a Mirandese noun, where a source gives it. The definite article before the noun follows it, also when
+# the Portuguese noun has the other gender (o solo > la tierra). Vasconcelos, Estudos de Philologia Mirandesa II:
+# defender la tierra, Fai ú ciento, come l caldo. Issue #10 lists the nouns that have no source.
+NOUN_GENDER = {"tierra": "f", "ciento": "m", "caldo": "m"}
+ARTICLE = {("m", False): "l", ("f", False): "la", ("m", True): "ls", ("f", True): "las"}
+
+
+def _article_gender(tokens, out, words):
+    for n, i in enumerate(words[:-1]):
+        nxt = words[n + 1]
+        plural = out[i].lower() in ("ls", "las")
+        if out[i].lower() not in ("l", "la", "ls", "las") or nxt != i + 2:
+            continue
+        noun = out[nxt].lower()
+        gender = NOUN_GENDER.get(noun[:-1] if plural and noun.endswith("s") else noun)
+        if gender:
+            out[i] = _case(out[i], ARTICLE[(gender, plural)])
+
+
 def translate(text: str) -> str:
     """Translate one sentence or line of European Portuguese."""
     text = unicodedata.normalize("NFC", text)
@@ -407,6 +426,7 @@ def translate(text: str) -> str:
             out[i] = _case(tokens[i], rules(low, name=True))
             continue
         out[i] = _case(tokens[i], word(low))
+    _article_gender(tokens, out, words)
     return _elide("".join(out))
 
 
