@@ -215,6 +215,7 @@ def test_a_listed_noun_takes_its_gender(pt, mwl):
 # A contraction that ends in the article follows the noun too.
 @pytest.mark.parametrize("pt, mwl", [("do calor", "de la calor"), ("no nariz", "nas narizes"), ("pela cor", "pul quelor"),
                                      ("da criança", "de l nino"), ("do solo", "de la tierra"), ("com o calor", "cula calor"),
-                                     ("do dia", "de l die")])
+                                     ("do dia", "de l die"), ("ao fim", "a la fin"), ("ao solo", "a la tierra"),
+                                     ("aos solos", "a las tierras"), ("à dor", "al delor"), ("às dores", "als delores")])
 def test_a_contraction_follows_the_gender_of_the_noun(pt, mwl):
     assert translate(pt) == mwl

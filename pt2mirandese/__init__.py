@@ -366,7 +366,7 @@ def _gender(w: str, plural: bool):
 
 # The forms of an article and of a contraction that ends in one, by gender and number: (m, f, m plural, f plural).
 ARTICLE_FORMS = [("l", "la", "ls", "las"), ("pul", "pula", "puls", "pulas"), ("cul", "cula", "culs", "culas"),
-                 ("ne l", "na", "ne ls", "nas")]
+                 ("ne l", "na", "ne ls", "nas"), ("al", "a la", "als", "a las")]
 ARTICLE_FORM = {form: (forms, n) for forms in ARTICLE_FORMS for n, form in enumerate(forms)}
 
 
