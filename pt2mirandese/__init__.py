@@ -347,9 +347,13 @@ ROMAN = re.compile(r"[IVXLCDM]+")
 # Mirandese noun gender follows the ending as in Spanish and Asturian: -o is masculine, -a is feminine. Where the
 # lexicon gives a noun whose ending has the other gender than the Portuguese noun (o solo > tierra, a criança > nino),
 # the definite article follows the Mirandese noun: la tierra, l nino. Vasconcelos, Estudos de Philologia Mirandesa II,
-# has the article with the noun in its texts: defender la tierra, Fai ú ciento, come l caldo.
+# has the article with the noun in its texts: defender la tierra, Fai ú ciento, comiu l caldo todo.
 ARTICLE = {("m", False): "l", ("f", False): "la", ("m", True): "ls", ("f", True): "las"}
 ENDING_GENDER = {"o": "m", "a": "f"}
+# Nouns whose ending does not show the gender, as a native speaker gives them: la fin, l'árble, la calor, l quelor, l delor.
+NOUN_GENDER = {"fin": "f", "árble": "m", "arble": "m", "nariç": "f", "narizes": "f", "calor": "f", "quelor": "m", "delor": "m"}
+# A noun that the speaker uses in the plural after an article: o nariz > las narizes.
+PLURAL_AFTER_ARTICLE = {"nariç": "narizes"}
 
 
 def _gender(w: str, plural: bool):
@@ -360,15 +364,50 @@ def _gender(w: str, plural: bool):
     return ENDING_GENDER.get(w[-1:])
 
 
+# The forms of an article and of a contraction that ends in one, by gender and number: (m, f, m plural, f plural).
+ARTICLE_FORMS = [("l", "la", "ls", "las"), ("pul", "pula", "puls", "pulas"), ("cul", "cula", "culs", "culas"),
+                 ("ne l", "na", "ne ls", "nas")]
+ARTICLE_FORM = {form: (forms, n) for forms in ARTICLE_FORMS for n, form in enumerate(forms)}
+
+
+def _retag(form: str, gender: str, plural: bool) -> str:
+    """The article or contraction form with this gender and number."""
+    head, _, last = form.rpartition(" ")
+    if form not in ARTICLE_FORM and head and last in ARTICLE_FORM:
+        return f"{head} {_retag(last, gender, plural)}"
+    forms, _ = ARTICLE_FORM[form]
+    return forms[(gender == "f") + 2 * plural]
+
+
+def _article_form(form: str):
+    """Whether the form is an article or ends in one, and whether that article is plural."""
+    last = form if form in ARTICLE_FORM else form.rpartition(" ")[2]
+    if last not in ARTICLE_FORM:
+        return None
+    return ARTICLE_FORM[form if form in ARTICLE_FORM else last][1] >= 2
+
+
 def _article_gender(tokens, out, words):
     for n, i in enumerate(words[:-1]):
-        nxt = words[n + 1]
-        if out[i].lower() not in ("l", "la", "ls", "las") or nxt != i + 2:
+        # com o writes cul and blanks the article, so the noun is the next word that has output.
+        following = [w for w in words[n + 1:n + 3] if out[w]]
+        nxt = following[0] if following else None
+        form = out[i].lower()
+        plural = _article_form(form)
+        if plural is None or nxt is None or any(out[k].strip() for k in range(i + 1, nxt)):
             continue
-        plural = out[i].lower() in ("ls", "las")
-        source, target = _gender(tokens[nxt].lower(), plural), _gender(out[nxt].lower(), plural)
-        if source and target and source != target:
-            out[i] = _case(out[i], ARTICLE[(target, plural)])
+        noun = out[nxt].lower()
+        if noun in PLURAL_AFTER_ARTICLE:
+            out[nxt] = _case(out[nxt], PLURAL_AFTER_ARTICLE[noun])
+            noun, plural = PLURAL_AFTER_ARTICLE[noun], True
+        stems = (noun, noun[:-1], noun[:-2]) if plural else (noun,)
+        gender = next((NOUN_GENDER[w] for w in stems if w in NOUN_GENDER), None)
+        if not gender:
+            source, target = _gender(tokens[nxt].lower(), plural), _gender(noun, plural)
+            if not (source and target and source != target):
+                continue
+            gender = target
+        out[i] = _case(out[i], _retag(form, gender, plural))
 
 
 def translate(text: str) -> str:
