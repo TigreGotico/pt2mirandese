@@ -219,3 +219,9 @@ def test_a_listed_noun_takes_its_gender(pt, mwl):
                                      ("aos solos", "a las tierras"), ("à dor", "al delor"), ("às dores", "als delores")])
 def test_a_contraction_follows_the_gender_of_the_noun(pt, mwl):
     assert translate(pt) == mwl
+
+
+# Issue #16: a heading capitalises every word, so a common noun that is also a given name keeps its article.
+@pytest.mark.parametrize("pt, mwl", [("À Dor", "Al Delor"), ("falei com a Maria", "falei cun Marie"), ("à Maria", "a Marie")])
+def test_a_common_noun_in_title_case_keeps_its_article(pt, mwl):
+    assert translate(pt) == mwl
