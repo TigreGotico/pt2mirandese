@@ -419,6 +419,7 @@ def translate(text: str) -> str:
     words = [i for i, t in enumerate(tokens) if WORD.fullmatch(t)]
     out = list(tokens)
     skip = set()
+    title_case = len(words) > 1 and all(tokens[w][:1].isupper() for w in words)
     for n, i in enumerate(words):
         if i in skip:
             continue
@@ -436,7 +437,10 @@ def translate(text: str) -> str:
             out[i + 1] = out[nxt] = ""
             skip.add(nxt)
             continue
-        if low in BEFORE_NAME and nxt == i + 2 and tokens[nxt] in NAMES:
+        # In title case (a heading) every word has a capital, so a common noun that is also a given name is
+        # the noun: À Dor is al delor.
+        name_case = not title_case or tokens[nxt if nxt is not None else i].lower() not in LEXICON
+        if low in BEFORE_NAME and nxt == i + 2 and tokens[nxt] in NAMES and name_case:
             # a before a name that does not end in -a is the preposition: dedicados a Symmachus.
             if low == "a" and not tokens[nxt].endswith("a"):
                 continue
