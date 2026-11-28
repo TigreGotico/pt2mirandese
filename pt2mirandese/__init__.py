@@ -344,23 +344,31 @@ WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*", re.UNICODE)
 ROMAN = re.compile(r"[IVXLCDM]+")
 
 
-# The gender of a Mirandese noun, where a source gives it. The definite article before the noun follows it, also when
-# the Portuguese noun has the other gender (o solo > la tierra). Vasconcelos, Estudos de Philologia Mirandesa II:
-# defender la tierra, Fai ú ciento, come l caldo. Issue #10 lists the nouns that have no source.
-NOUN_GENDER = {"tierra": "f", "ciento": "m", "caldo": "m"}
+# Mirandese noun gender follows the ending as in Spanish and Asturian: -o is masculine, -a is feminine. Where the
+# lexicon gives a noun whose ending has the other gender than the Portuguese noun (o solo > tierra, a criança > nino),
+# the definite article follows the Mirandese noun: la tierra, l nino. Vasconcelos, Estudos de Philologia Mirandesa II,
+# has the article with the noun in its texts: defender la tierra, Fai ú ciento, come l caldo.
 ARTICLE = {("m", False): "l", ("f", False): "la", ("m", True): "ls", ("f", True): "las"}
+ENDING_GENDER = {"o": "m", "a": "f"}
+
+
+def _gender(w: str, plural: bool):
+    if plural:
+        if not w.endswith("s"):
+            return None
+        w = w[:-1]
+    return ENDING_GENDER.get(w[-1:])
 
 
 def _article_gender(tokens, out, words):
     for n, i in enumerate(words[:-1]):
         nxt = words[n + 1]
-        plural = out[i].lower() in ("ls", "las")
         if out[i].lower() not in ("l", "la", "ls", "las") or nxt != i + 2:
             continue
-        noun = out[nxt].lower()
-        gender = NOUN_GENDER.get(noun[:-1] if plural and noun.endswith("s") else noun)
-        if gender:
-            out[i] = _case(out[i], ARTICLE[(gender, plural)])
+        plural = out[i].lower() in ("ls", "las")
+        source, target = _gender(tokens[nxt].lower(), plural), _gender(out[nxt].lower(), plural)
+        if source and target and source != target:
+            out[i] = _case(out[i], ARTICLE[(target, plural)])
 
 
 def translate(text: str) -> str:
