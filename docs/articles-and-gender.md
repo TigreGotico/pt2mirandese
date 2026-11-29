@@ -26,7 +26,8 @@
 | de um, de uma | dun, dua |
 | em um, em uma | nun, nua |
 
-*la*, *l* and *de* elide before a vowel or *h* (*l'alma*, *l'home*), but not before a capital.
+*la*, *l* and *de* elide before an unaccented vowel or *h* (*l'alma*, *l'home*), but not before a capital.
+Before an accented vowel they keep the full form: *la época*, *l único*, *de África*. The Mirandese side of the gold sets (Mirandese Wikipedia and the other `gold/*.tsv` files) has 4,428 full forms and 30 elided forms before an accented vowel.
 
 ## The article agrees with the Mirandese noun
 
