@@ -39,6 +39,12 @@ def test_de_and_que_elide_before_a_lowercase_vowel_only():
     assert translate("o rei de Espanha") == "l rei de Spanha"
 
 
+def test_no_elision_before_an_accented_vowel():
+    # Corpus, mwl side of gold/*.tsv: la, l, de 4,428 against l', d' 30 before an accented vowel.
+    assert translate("a época") == "la época"
+    assert translate("o único") == "l único"
+
+
 def test_enclitic_pronouns_stay_after_the_hyphen():
     # p. 22: dá-me-lo; the indirect and the direct pronoun stay apart.
     assert translate("dá-mo") == "dá-me-lo"
