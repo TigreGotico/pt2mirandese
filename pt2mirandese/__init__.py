@@ -134,28 +134,31 @@ ENDINGS = [
 VERB_EU = re.compile(r"[^aeiou]eu$")
 NUCLEUS = re.compile(r"[aeiouáéíóúâêôãõàü]+")
 ACCENT = re.compile(r"[áéíóúâêôãõ]")
+STRESS_MARK = re.compile("[áéíóúâêô]")
+TILDE = re.compile("[ãõ]")
 
 
 def _stress(w: str) -> int:
     """The index of the stressed vowel group of a Portuguese word, by the written accent or the default rule."""
     groups = [m.group() for m in NUCLEUS.finditer(w)]
     for i, g in enumerate(groups):
-        if re.search("[áéíóúâêô]", g):
+        if STRESS_MARK.search(g):
             return i
     for i, g in enumerate(groups):
-        if re.search("[ãõ]", g):
+        if TILDE.search(g):
             return i
     if len(groups) > 1 and re.search(r"([aeo]s?|[ae]m|ens)$", w):
         return len(groups) - 2
     return len(groups) - 1
 
 
-def _load(name):
-    path = resources.files(__package__) / "data" / name
-    if not path.is_file():
-        return {}
-    with path.open(encoding="utf-8") as f:
-        return {r["pt"]: r["mwl"] for r in csv.DictReader(f, delimiter="\t")}
+def _rows(name) -> list:
+    with (resources.files(__package__) / "data" / name).open(encoding="utf-8") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def _load(name) -> dict:
+    return {r["pt"]: r["mwl"] for r in _rows(name)}
 
 
 # The corpus list wins over the dictionaries: it records the form the translators of running text chose. The
@@ -167,8 +170,7 @@ CONVENCAO = _load("convencao.tsv")
 # Initial l before a vowel is lh- in the traditional vocabulary and l- in neologisms and loanwords, Convenção
 # p. 15. Writers mix the two in both kinds of word, so the words that take lh- come from curated sources
 # (data/lh.tsv, scripts/build_lh.py), with their plurals and, for -ar verbs, their conjugated forms.
-with (resources.files(__package__) / "data" / "lh.tsv").open(encoding="utf-8") as _f:
-    LH = {r["mwl"] for r in csv.DictReader(_f, delimiter="\t")}
+LH = {r["mwl"] for r in _rows("lh.tsv")}
 LH |= {w + s for w in LH for s in ("s", "es")}
 # A verb stem has a letter after lh-: lhar (lar) is a noun.
 LH_VERB = re.compile("(?:" + "|".join(sorted(w[:-2] for w in LH if w.endswith("ar") and len(w) > 4)) + r")"
@@ -178,8 +180,7 @@ LH_VERB = re.compile("(?:" + "|".join(sorted(w[:-2] for w in LH if w.endswith("a
 
 # Corrections from a native speaker win over every other source (data/native.tsv). A verb row gives the Mirandese
 # stem of every form: brincar > gaiar, brincavam > gaiában.
-with (resources.files(__package__) / "data" / "native.tsv").open(encoding="utf-8") as _f:
-    _native = list(csv.DictReader(_f, delimiter="\t"))
+_native = _rows("native.tsv")
 NATIVE = {r["pt"]: r["mwl"] for r in _native if r["kind"] == "word"}
 PT_AR = re.compile(r"ar|o|as|a|amos|ais|am|aste|ou|ámos|astes|aram|ava|avas|ávamos|áveis|avam|ando|ado|ada|ados"
                    r"|adas|aria|arias|aríamos|aríeis|ariam|arei|arás|ará|aremos|areis|arão|ara|aras|áramos|áreis"
@@ -304,8 +305,7 @@ def rules(w: str, name: bool = False) -> str:
 
 # A verb whose infinitive the word lists spell with another stem gives that stem to every form: ficar > quedar,
 # ficaram > quedórun. data/verbs.tsv keeps the verbs whose forms the corpus writes that way (scripts/build_verbs.py).
-with (resources.files(__package__) / "data" / "verbs.tsv").open(encoding="utf-8") as _f:
-    LEXICON_VERB = _verb_table((r["pt"], r["mwl"]) for r in csv.DictReader(_f, delimiter="\t"))
+LEXICON_VERB = _verb_table((r["pt"], r["mwl"]) for r in _rows("verbs.tsv"))
 
 
 def word(w: str) -> str:
@@ -348,7 +348,6 @@ ROMAN = re.compile(r"[IVXLCDM]+")
 # lexicon gives a noun whose ending has the other gender than the Portuguese noun (o solo > tierra, a criança > nino),
 # the definite article follows the Mirandese noun: la tierra, l nino. Vasconcelos, Estudos de Philologia Mirandesa II,
 # has the article with the noun in its texts: defender la tierra, Fai ú ciento, comiu l caldo todo.
-ARTICLE = {("m", False): "l", ("f", False): "la", ("m", True): "ls", ("f", True): "las"}
 ENDING_GENDER = {"o": "m", "a": "f"}
 # Nouns whose ending does not show the gender, as a native speaker gives them: la fin, l'árble, la calor, l quelor, l delor.
 NOUN_GENDER = {"fin": "f", "árble": "m", "arble": "m", "nariç": "f", "narizes": "f", "calor": "f", "quelor": "m", "delor": "m"}
@@ -390,8 +389,7 @@ def _article_form(form: str):
 def _article_gender(tokens, out, words):
     for n, i in enumerate(words[:-1]):
         # com o writes cul and blanks the article, so the noun is the next word that has output.
-        following = [w for w in words[n + 1:n + 3] if out[w]]
-        nxt = following[0] if following else None
+        nxt = next((w for w in words[n + 1:n + 3] if out[w]), None)
         form = out[i].lower()
         plural = _article_form(form)
         if plural is None or nxt is None or any(out[k].strip() for k in range(i + 1, nxt)):
@@ -448,7 +446,7 @@ def translate(text: str) -> str:
             if not out[i]:
                 out[i + 1] = ""
             continue
-        if low in ARTICLE_AFTER and nxt is not None and nxt == i + 2 and tokens[nxt].lower() in ARTICLE_AFTER[low]:
+        if low in ARTICLE_AFTER and nxt == i + 2 and tokens[nxt].lower() in ARTICLE_AFTER[low]:
             out[i] = _case(tokens[i], ARTICLE_AFTER[low][tokens[nxt].lower()])
             out[i + 1] = out[nxt] = ""
             skip.add(nxt)
