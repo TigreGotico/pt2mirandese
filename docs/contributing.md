@@ -14,11 +14,12 @@ This page shows how to add a spelling rule, check it against the gold sets and r
 A rule is a line in `rules()` with a comment that names its source, and a row in `tests/test_rules.py`:
 
 ```python
-w = re.sub(r"ário(s?)$", r"airo\1", w)   # -ário > -airo: comentairos, secretairo. Corpus: 298 rows.
+# -ário > -airo: comentairos, secretairo. Corpus: 298 rows.
+w = re.sub(r"ário(s?)$", r"airo\1", w)
 ```
 
 ```python
-("secretário", "secretairo"),
+("comentários", "comentairos"),  # -ário > -airo
 ```
 
 ## Steps

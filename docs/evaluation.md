@@ -26,7 +26,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/conven
 
 ## Scores
 
-The full-system columns come from `scripts/evaluate.py` on the gold files. The rules-alone columns come from the same command with `--no-lexicon`, which switches all the word lists off.
+The full-system columns come from `scripts/evaluate.py` on the gold files. The rules-alone columns come from the same command with `--no-lexicon`. That option switches off the learned lexicon, the Convenção word list and the learned verbs (`scripts/evaluate.py`). The native word list (`native.tsv`), the `lh` list (`lh.tsv`), the names (`names.txt`) and the common words (`common.txt`) stay loaded.
 
 | Set | Rows | Copy: chrF2 | Rules alone: exact | Rules alone: chrF2 | Full system: exact | Full system: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -41,9 +41,9 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikime
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikipedia_mined.tsv
 ```
 
-The third command prints `wikipedia_mined.tsv` (54,360 rows): 0.249 exact and 91.2 chrF2 for the full system, against 58.0 chrF2 for the copy. Add `--errors 20` to print the first 20 rows that differ.
+The third command prints `wikipedia_mined.tsv` (54,360 rows): 0.249 exact and 91.2 chrF2 for the full system, 0.035 exact and 82.7 chrF2 for the rules alone (add `--no-lexicon`), against 58.0 chrF2 for the copy. Add `--errors 20` to print the first 20 rows that differ.
 
-**Rules alone is the score on unseen text.** The word lists learn from every file in `gold/`, the test files included, so the full pt2mirandese columns show how well the lists fit the data they come from. They are not a held-out score. Mirandese text is scarce, and the translator is meant to make synthetic training data for a later translation model, so it uses all the parallel text there is. The rules were tuned on `wikimedia_dev.tsv`, and the test split was read only after each round of tuning, so the rules-alone score on `wikimedia_test.tsv` is held out.
+**Rules alone is the score on unseen text.** The word lists learn from every file in `gold/`, the test files included, so the full pt2mirandese columns show how well the lists fit the data they come from. They are not a held-out score. Mirandese text is scarce, and the translator is meant to make synthetic training data for a later translation model, so it uses all the parallel text there is. The rules were tuned on `wikimedia_dev.tsv`, and the test split was read only after each round of tuning, so the rules-alone score on `wikimedia_test.tsv` is nearly held out. One leak remains: `scripts/build_names.py` and `scripts/build_common.py` build `names.txt` and `common.txt` from the Portuguese side of every gold file, the test file included, and both lists stay loaded with `--no-lexicon`.
 
 **Machine drafts are left out.** Content Translation offers MinT drafts for Portuguese to Mirandese since 2023. Of the 440 published translations, 414 date from 2017, before MinT. `scripts/fetch_cx.py` lists the 17 translations published since 2023 (`gold/cx_mint_era.tsv`), which Content Translation records as 34% to 59% machine text, and `scripts/make_gold.py` drops the 481 pairs that come from them. The older text still shows a mechanical habit of some translators: Roman *VI* written *BI* and *TV* written *TB* in 23 rows.
 
