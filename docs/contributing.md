@@ -38,7 +38,7 @@ w = re.sub(r"ário(s?)$", r"airo\1", w)   # -ário > -airo: comentairos, secreta
    ```
 
    Add `--no-lexicon` to score the rules alone. `--errors N` prints the first N rows that differ.
-5. **Pin the rows that now pass.** `tests/test_gold.py` fails when a row in `gold/passing.txt` stops passing. After a change that fixes more rows, rewrite the list:
+5. **Pin the rows that pass.** `tests/test_gold.py` fails when a row in `gold/passing.txt` stops passing. After a change that fixes more rows, rewrite the list:
 
    ```bash
    .venv/bin/python scripts/pin_passing.py gold/convencao.tsv gold/wikimedia_dev.tsv gold/tatoeba.tsv
