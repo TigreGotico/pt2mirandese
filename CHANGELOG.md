@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a4](https://github.com/TigreGotico/pt2mirandese/tree/0.0.3a4) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.3a3...0.0.3a4)
+
+**Merged pull requests:**
+
+- refactor: remove redirect helpers, defensive layers and narration [\#26](https://github.com/TigreGotico/pt2mirandese/pull/26) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a3](https://github.com/TigreGotico/pt2mirandese/tree/0.0.3a3) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.3a2...0.0.3a3)
