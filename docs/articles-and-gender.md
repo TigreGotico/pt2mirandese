@@ -1,6 +1,11 @@
 # Articles and gender
-
-<!-- agent-hint: source is CLOSED, ARTICLE_AFTER, ARTICLE_FORMS, NOUN_GENDER, PLURAL_AFTER_ARTICLE, _article_gender() and translate() in pt2mirandese/__init__.py. -->
+<!-- agent-hint
+covers: the article forms, the contractions, the gender rule and title case
+source: pt2mirandese/__init__.py:CLOSED, ARTICLE_AFTER, ARTICLE_FORMS, NOUN_GENDER, PLURAL_AFTER_ARTICLE, _article_gender
+generated: no
+verify: python3 -c "from pt2mirandese import translate as t; assert t('Ela foi com o irmão para a escola.')=='Eilha fui cul armano pa la scola.'"
+see: evaluation.md
+-->
 
 ## Definite articles
 
@@ -124,5 +129,4 @@ In title case, a word that is a given name and also a common noun in `data/lexic
 In the sentence, *Dor* is a name and *à* becomes *a*. In the heading, *Dor* is the noun *delor*, so *à* becomes *al*, the masculine form for *delor*. A name that is not in the word list, such as *Maria*, still drops its article in title case.
 
 ---
-
-**Read next:** [How it works](how-it-works.md) · [Index](index.md)
+[← How it works](how-it-works.md) · [Home](index.md) · [Evaluation →](evaluation.md)
