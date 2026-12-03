@@ -3,15 +3,27 @@ import csv
 import hashlib
 import importlib
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "pt2mirandese" / "data"
-# The scripts rewrite the lists in this source tree, so they must import this tree's package, not an installed copy
-# that reads its own data.
-SOURCE_ENV = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, (str(ROOT), os.environ.get("PYTHONPATH"))))}
+
+
+@pytest.fixture
+def tree(tmp_path):
+    """A copy of the package, scripts and gold files: the scripts rewrite the lists in the copy, never in ROOT."""
+    for name in ("pt2mirandese", "scripts", "gold"):
+        shutil.copytree(ROOT / name, tmp_path / name, ignore=shutil.ignore_patterns("__pycache__"))
+    # copytree keeps the permissions, and a read-only install must not make the copy read-only.
+    subprocess.run(["chmod", "-R", "u+w", str(tmp_path)], check=True)
+    # The scripts must import the copy's package, not an installed one that reads its own data.
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, (str(tmp_path), os.environ.get("PYTHONPATH"))))}
+    return tmp_path, env
 
 
 def load(path):
@@ -28,23 +40,19 @@ def test_the_corpus_list_was_learned_from_the_current_rules_and_data():
     assert not stale, f"relearn with scripts/learn_lexicon.py: {stale}"
 
 
-def test_the_learner_ignores_the_list_on_disk():
+def test_the_learner_ignores_the_list_on_disk(tree):
     # The learner compares the corpus with the rules alone. Its worker processes must not align with the list that
     # an earlier run left in data/, or each run learns from the one before.
-    files = [DATA / "lexicon.tsv", DATA / "lexicon.sources"]
-    kept = [f.read_bytes() for f in files]
-    learn = [sys.executable, str(ROOT / "scripts" / "learn_lexicon.py"), str(ROOT / "gold" / "tatoeba.tsv"),
-             str(ROOT / "gold" / "convencao.tsv")]
-    try:
-        subprocess.run(learn, check=True, capture_output=True, env=SOURCE_ENV)
-        first = (DATA / "lexicon.tsv").read_text(encoding="utf-8")
-        (DATA / "lexicon.tsv").write_text("pt\tmwl\tcount\ttotal\n" + "".join(
-            f"{w}\tzzz\t9\t9\n" for w in ("o", "a", "de", "que", "não", "eu", "é", "lua", "nos")), encoding="utf-8")
-        subprocess.run(learn, check=True, capture_output=True, env=SOURCE_ENV)
-        assert (DATA / "lexicon.tsv").read_text(encoding="utf-8") == first
-    finally:
-        for f, content in zip(files, kept):
-            f.write_bytes(content)
+    root, env = tree
+    lexicon = root / "pt2mirandese" / "data" / "lexicon.tsv"
+    learn = [sys.executable, str(root / "scripts" / "learn_lexicon.py"), str(root / "gold" / "tatoeba.tsv"),
+             str(root / "gold" / "convencao.tsv")]
+    subprocess.run(learn, check=True, capture_output=True, env=env, cwd=root)
+    first = lexicon.read_text(encoding="utf-8")
+    lexicon.write_text("pt\tmwl\tcount\ttotal\n" + "".join(
+        f"{w}\tzzz\t9\t9\n" for w in ("o", "a", "de", "que", "não", "eu", "é", "lua", "nos")), encoding="utf-8")
+    subprocess.run(learn, check=True, capture_output=True, env=env, cwd=root)
+    assert lexicon.read_text(encoding="utf-8") == first
 
 
 def test_the_learner_forgets_the_verb_list_too():
@@ -70,12 +78,10 @@ def test_entries_are_single_lowercase_words():
             assert e["pt"] == e["pt"].lower() and " " not in e["pt"] and " " not in e["mwl"] and e["mwl"], e
 
 
-def test_the_verb_list_is_current():
+def test_the_verb_list_is_current(tree):
     # scripts/build_verbs.py reads the word lists and the gold files; a relearn without a rebuild leaves it stale.
-    path = DATA / "verbs.tsv"
-    kept = path.read_bytes()
-    try:
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_verbs.py")], check=True, capture_output=True, env=SOURCE_ENV)
-        assert path.read_bytes() == kept, "rebuild with scripts/build_verbs.py"
-    finally:
-        path.write_bytes(kept)
+    root, env = tree
+    subprocess.run([sys.executable, str(root / "scripts" / "build_verbs.py")], check=True, capture_output=True, env=env,
+                   cwd=root)
+    assert (root / "pt2mirandese" / "data" / "verbs.tsv").read_bytes() == (DATA / "verbs.tsv").read_bytes(), \
+        "rebuild with scripts/build_verbs.py"
