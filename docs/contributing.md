@@ -65,6 +65,7 @@ w = re.sub(r"ário(s?)$", r"airo\1", w)
 | :--- | :--- |
 | Score the translator | `python scripts/evaluate.py gold/<file>.tsv [--no-lexicon] [--errors N]` |
 | Score another system's output | `python scripts/evaluate.py gold/<file>.tsv --hyps bench/madlad` |
+| Write the result file behind the evaluation page | `python scripts/evaluate.py --write bench/results.json` |
 | Pin passing rows | `python scripts/pin_passing.py <gold files>` |
 | Relearn the corpus list | `python scripts/learn_lexicon.py` |
 | Rebuild the verb list | `python scripts/build_verbs.py` |
