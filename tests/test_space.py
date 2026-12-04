@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 PAGE = (ROOT / "space" / "index.html").read_text(encoding="utf-8")
 GOLD = list(csv.DictReader((ROOT / "gold" / "tatoeba.tsv").read_text(encoding="utf-8").splitlines(), delimiter="\t"))
-EXAMPLES = re.findall(r'^  "(.*)",$', PAGE, re.M)
+EXAMPLES = re.findall(r'^  "(.*)",$', PAGE, re.MULTILINE)
 
 
 def test_each_example_is_the_portuguese_side_of_a_gold_row():
