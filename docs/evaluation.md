@@ -61,13 +61,14 @@ uv run --with sacrebleu --with-editable . python scripts/learn_lexicon.py --with
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikimedia_test.tsv --lexicon bench/lexicon_without_test.tsv
 ```
 
-The second row is the score to quote for unseen encyclopaedic text. Three things still reach it from the test file:
+The second row is the score to quote for unseen encyclopaedic text. Four things still reach it from the test file:
 
 - The rules were tuned on `wikimedia_dev.tsv`, and the test split was read after each round of tuning.
 - `scripts/build_names.py` and `scripts/build_common.py` build `names.txt` and `common.txt` from the Portuguese side of every gold file. Both lists stay loaded.
-- A test sentence that another file holds with a different wording on both sides is not left out.
+- `scripts/build_wiktionary.py` leaves a word out of `wiktionary.tsv` and `lhenguabase.tsv` when the Portuguese side of the gold files, the test file included, writes it two times or more. The test file can only remove a word from these lists, so this lowers the score.
+- A test sentence that another file holds with a different wording on both sides is not left out. 24 pairs of `wikipedia_mined.tsv` and `wikipedia_backtranslated.tsv` are equal to a test sentence when punctuation and spaces are ignored.
 
-The test split and the other files come from the same Wikipedia articles, so this score does not tell how the translator does on another kind of text. The Tatoeba row of the Scores table shows that.
+The test split and the Wikipedia files that the list learns from hold text of the same kind, so this score does not tell how the translator does on another kind of text. The Tatoeba row of the Scores table shows that.
 
 **Machine drafts are left out.** Content Translation offers MinT drafts for Portuguese to Mirandese since 2023. Of the 440 published translations, 414 date from 2017, before MinT. `scripts/fetch_cx.py` lists the 17 translations published since 2023 (`gold/cx_mint_era.tsv`), which Content Translation records as 34% to 59% machine text, and `scripts/make_gold.py` drops the 481 pairs that come from them. The older text still shows a mechanical habit of some translators: Roman *VI* written *BI* and *TV* written *TB* in 23 rows.
 
