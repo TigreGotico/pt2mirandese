@@ -1,0 +1,93 @@
+{
+ "wikimedia_test.tsv": {
+  "rows": 1489,
+  "copy": {
+   "exact": 0.0,
+   "chrf2": 62.4
+  },
+  "full": {
+   "exact": 0.376,
+   "chrf2": 94.8
+  },
+  "madlad": {
+   "exact": 0.144,
+   "chrf2": 89.0
+  },
+  "rules": {
+   "exact": 0.076,
+   "chrf2": 87.2
+  }
+ },
+ "wikimedia_dev.tsv": {
+  "rows": 493,
+  "copy": {
+   "exact": 0.0,
+   "chrf2": 62.0
+  },
+  "full": {
+   "exact": 0.379,
+   "chrf2": 94.3
+  },
+  "madlad": {
+   "exact": 0.114,
+   "chrf2": 88.4
+  },
+  "rules": {
+   "exact": 0.093,
+   "chrf2": 86.7
+  }
+ },
+ "tatoeba.tsv": {
+  "rows": 35,
+  "copy": {
+   "exact": 0.029,
+   "chrf2": 35.1
+  },
+  "full": {
+   "exact": 0.486,
+   "chrf2": 63.5
+  },
+  "madlad": {
+   "exact": 0.029,
+   "chrf2": 48.0
+  },
+  "rules": {
+   "exact": 0.229,
+   "chrf2": 49.9
+  }
+ },
+ "convencao.tsv": {
+  "rows": 76,
+  "copy": {
+   "exact": 0.0,
+   "chrf2": 36.5
+  },
+  "full": {
+   "exact": 0.987,
+   "chrf2": 96.1
+  },
+  "madlad": {
+   "exact": 0.276,
+   "chrf2": 55.9
+  },
+  "rules": {
+   "exact": 0.711,
+   "chrf2": 74.1
+  }
+ },
+ "wikipedia_mined.tsv": {
+  "rows": 54360,
+  "copy": {
+   "exact": 0.0,
+   "chrf2": 58.0
+  },
+  "full": {
+   "exact": 0.249,
+   "chrf2": 91.2
+  },
+  "rules": {
+   "exact": 0.035,
+   "chrf2": 82.7
+  }
+ }
+}
