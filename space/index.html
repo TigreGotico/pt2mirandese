@@ -52,21 +52,19 @@
   </div>
   <button id="go" disabled>Traduzir</button><span id="status" role="status">A carregar…</span>
   <div class="examples" id="examples"><strong>Exemplos</strong><br></div>
-  <footer>Code, rules and tests:
+  <p class="source">Exemplos do <a href="https://tatoeba.org">Tatoeba</a> (CC-BY 2.0 FR), frases 5848034, 12578550, 12611476, 12611479 e 8406322.</p>
+  <footer><span id="version"></span> · Code, rules and tests:
     <a href="https://github.com/TigreGotico/pt2mirandese">TigreGotico/pt2mirandese</a> (Apache-2.0; word lists
     CC-BY-SA 4.0).</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script>
 const EXAMPLES = [
-  "O livro do meu pai está na mesa.",
-  "Ela foi com o irmão para a escola e começou a escrever um poema.",
-  "A língua mirandesa é falada em Miranda do Douro.",
-  "Amanhã vamos à feira comprar pão e leite.",
-  "A lua estava muito bonita esta noite.",
-  "Falei com o Virgílio na Universidade de Lisboa.",
-  "Não sei onde deixei as chaves de casa.",
-  "As crianças brincavam na rua até tarde.",
+  "Olho por olho, dente por dente.",
+  "O homem subiu as escadas",
+  "Alguém aqui sabe mirandês?",
+  "Isto está escrito em mirandês.",
+  "Pai nosso, que estais no céu.",
 ];
 const src = document.getElementById("src"), out = document.getElementById("out");
 const go = document.getElementById("go"), status = document.getElementById("status");
@@ -88,16 +86,10 @@ src.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.
 (async () => {
   try {
     const pyodide = await loadPyodide();
-    pyodide.FS.mkdir("pt2mirandese");
-    pyodide.FS.mkdir("pt2mirandese/data");
-    const files = ["__init__.py", "version.py", "data/common.txt", "data/convencao.tsv", "data/lexicon.tsv",
-                   "data/lh.tsv", "data/lhenguabase.tsv", "data/names.txt", "data/native.tsv", "data/verbs.tsv", "data/wiktionary.tsv"];
-    for (const name of files) {
-      const response = await fetch(`pt2mirandese/${name}`);
-      if (!response.ok) throw new Error(`${name}: ${response.status}`);
-      pyodide.FS.writeFile(`pt2mirandese/${name}`, await response.text());
-    }
-    pyodide.runPython("import sys; sys.path.insert(0, '.')");
+    await pyodide.loadPackage("micropip");
+    await pyodide.pyimport("micropip").install.callKwargs("pt2mirandese", {pre: true});
+    const version = pyodide.runPython("from importlib.metadata import version; version('pt2mirandese')");
+    document.getElementById("version").textContent = "pt2mirandese " + version;
     translate = pyodide.pyimport("pt2mirandese").translate;
     go.disabled = false;
     status.textContent = "";
