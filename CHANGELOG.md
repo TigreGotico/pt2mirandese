@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.4a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.3a8...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: space/index.html is the page that the Space serves [\#34](https://github.com/TigreGotico/pt2mirandese/pull/34) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a8](https://github.com/TigreGotico/pt2mirandese/tree/0.0.3a8) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.3a7...0.0.3a8)
