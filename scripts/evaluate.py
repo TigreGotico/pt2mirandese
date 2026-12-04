@@ -5,6 +5,7 @@ normalisation. chrF2 is corpus chrF from sacrebleu against the main reference.
 
     python scripts/evaluate.py gold/wikimedia_dev.tsv [--errors N]
     python scripts/evaluate.py gold/wikimedia_dev.tsv --hyps bench/madlad    # another system's output
+    python scripts/evaluate.py gold/wikimedia_test.tsv --lexicon bench/lexicon_without_test.tsv    # held out
     python scripts/evaluate.py --write bench/results.json                    # the result file behind docs/evaluation.md
 """
 import argparse
@@ -14,7 +15,7 @@ from pathlib import Path
 
 from sacrebleu.metrics import CHRF
 
-from pt2mirandese import CONVENCAO, LEXICON, LEXICON_VERB, translate
+from pt2mirandese import CONVENCAO, LEXICON, LEXICON_VERB, _load, translate
 
 
 def norm(s):
@@ -46,7 +47,18 @@ def no_lexicon():
     LEXICON_VERB.clear()
 
 
+def corpus_list(path):
+    """Replace the learned corpus list (data/lexicon.tsv) with the list in ``path``, and drop the verb list,
+    which data/lexicon.tsv and every gold file feed."""
+    learned = {r["pt"]: r["mwl"] for r in read(path)}
+    LEXICON.clear()
+    LEXICON.update(_load("wiktionary.tsv") | _load("lhenguabase.tsv") | learned)
+    LEXICON_VERB.clear()
+
+
 ROOT = Path(__file__).parent.parent
+#: The set that scripts/learn_lexicon.py --without leaves out, and the corpus list it then writes.
+HELD_OUT, HELD_OUT_LIST = "wikimedia_test.tsv", ROOT / "bench" / "lexicon_without_test.tsv"
 #: The sets of the result file, in the row order of the tables in docs/evaluation.md.
 SETS = ("wikimedia_test.tsv", "wikimedia_dev.tsv", "tatoeba.tsv", "convencao.tsv", "wikipedia_mined.tsv")
 
@@ -64,6 +76,9 @@ def results(sets=SETS):
     for name, rows in gold.items():
         if (ROOT / "bench" / "madlad" / name).exists():
             out[name]["madlad"] = cell(name, saved_hyps(ROOT / "bench" / "madlad", name, rows))
+    if HELD_OUT in gold:
+        corpus_list(HELD_OUT_LIST)
+        out[HELD_OUT]["held_out"] = cell(HELD_OUT, [translate(r["pt"]) for r in gold[HELD_OUT]])
     no_lexicon()
     for name, rows in gold.items():
         out[name]["rules"] = cell(name, [translate(r["pt"]) for r in rows])
@@ -87,22 +102,39 @@ def madlad_table(res):
     return "\n".join(lines)
 
 
+def held_out_table(res):
+    """The held-out table of docs/evaluation.md."""
+    r = res[HELD_OUT]
+    lines = [f"| Word lists on `{HELD_OUT}` | Exact | chrF2 |", "| :--- | ---: | ---: |"]
+    lines += [f"| {label} | {r[key]['exact']:.3f} | {r[key]['chrf2']:.1f} |" for label, key in (
+        ("None: the rules alone", "rules"), ("Learned without the test sentences, no verb list", "held_out"),
+        ("Learned from every file", "full"), ("MADLAD", "madlad"))]
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("gold", nargs="*")
     ap.add_argument("--errors", type=int, default=0)
     ap.add_argument("--no-lexicon", action="store_true", help="score the rules alone, without the word lists in data/")
+    ap.add_argument("--lexicon", metavar="FILE", help="score with the corpus list in FILE in place of data/lexicon.tsv, "
+                    "and with no verb list (bench/lexicon_without_test.tsv for the held-out score)")
     ap.add_argument("--hyps", help="score the hypotheses in DIR/<gold file> (id, hyp) instead of the translator")
     ap.add_argument("--write", metavar="FILE", help="write the scores of every system on every set to FILE as JSON")
     args = ap.parse_args()
     if args.write:
         res = results()
         Path(args.write).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
-        print(f"{len(SETS)} sets in, {len(res)} out: {args.write}\n\n{scores_table(res)}\n\n{madlad_table(res)}")
+        print(f"{len(SETS)} sets in, {len(res)} out: {args.write}\n\n{scores_table(res)}\n\n{held_out_table(res)}"
+              f"\n\n{madlad_table(res)}")
         return
+    if not args.gold:
+        ap.error("give a gold file, or --write FILE")
     name = Path(args.hyps).name if args.hyps else "pt2mirandese"
     if args.no_lexicon:
         no_lexicon()
+    if args.lexicon:
+        corpus_list(args.lexicon)
     print(f"| Set | Rows | Copy exact | Copy chrF2 | {name} exact | {name} chrF2 |\n| --- | ---: | ---: | ---: | ---: | ---: |")
     for path in args.gold:
         rows = read(path)

@@ -68,6 +68,7 @@ w = re.sub(r"ário(s?)$", r"airo\1", w)
 | Write the result file behind the evaluation page | `python scripts/evaluate.py --write bench/results.json` |
 | Pin passing rows | `python scripts/pin_passing.py <gold files>` |
 | Relearn the corpus list | `python scripts/learn_lexicon.py` |
+| Relearn the held-out list, after each relearn of the corpus list | `python scripts/learn_lexicon.py --without gold/wikimedia_test.tsv --out bench/lexicon_without_test.tsv` |
 | Rebuild the verb list | `python scripts/build_verbs.py` |
 | Check the quoted pages of the Convenção | `python scripts/verify_citations.py convencao1999_text.txt` |
 

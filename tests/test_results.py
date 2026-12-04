@@ -1,4 +1,5 @@
 """bench/results.json holds the scores of docs/evaluation.md, and the scripts still give them."""
+import csv
 import json
 import subprocess
 import sys
@@ -16,8 +17,33 @@ FAST = evaluate.SETS[:4]
 
 def test_the_result_file_has_every_set_and_system():
     assert tuple(RESULTS) == evaluate.SETS
-    assert [sorted(r) for r in RESULTS.values()] == [["copy", "full", "madlad", "rows", "rules"]] * 4 + [
+    systems = ["copy", "full", "madlad", "rows", "rules"]
+    assert [sorted(r) for r in RESULTS.values()] == [sorted(systems + ["held_out"])] + [systems] * 3 + [
         ["copy", "full", "rows", "rules"]]
+
+
+def learn(tmp_path, without):
+    out = tmp_path / "list.tsv"
+    subprocess.run([sys.executable, ROOT / "scripts" / "learn_lexicon.py", ROOT / "gold" / "wikimedia_dev.tsv",
+                    "--without", without, "--out", out], capture_output=True, text=True, check=True)
+    return out.read_text(encoding="utf-8").splitlines()[1:]
+
+
+def test_the_learner_leaves_out_a_pair_that_shares_either_sentence(tmp_path):
+    assert len(learn(tmp_path, ROOT / "gold" / "tatoeba.tsv")) > 100
+    for side, other in (("pt", "mwl"), ("mwl", "pt")):
+        shared = tmp_path / f"{side}.tsv"
+        with open(shared, "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, delimiter="\t", lineterminator="\n")
+            w.writerow([side, other])
+            w.writerows([r[side], "x"] for r in evaluate.read(ROOT / "gold" / "wikimedia_dev.tsv"))
+        assert learn(tmp_path, shared) == []
+
+
+def test_the_held_out_list_is_smaller_than_the_list_of_the_package():
+    held_out = {r["pt"] for r in evaluate.read(evaluate.HELD_OUT_LIST)}
+    package = {r["pt"] for r in evaluate.read(ROOT / "pt2mirandese" / "data" / "lexicon.tsv")}
+    assert (len(held_out), len(package), len(package - held_out)) == (9949, 10097, 167)
 
 
 def test_a_fresh_run_gives_the_result_file():
@@ -28,8 +54,9 @@ def test_a_fresh_run_gives_the_result_file():
     assert json.loads(out) == {name: RESULTS[name] for name in FAST}
 
 
-def test_the_page_holds_the_two_tables_of_the_result_file():
+def test_the_page_holds_the_three_tables_of_the_result_file():
     assert evaluate.scores_table(RESULTS) in PAGE
+    assert evaluate.held_out_table(RESULTS) in PAGE
     assert evaluate.madlad_table(RESULTS) in PAGE
 
 
@@ -39,3 +66,4 @@ def test_the_numbers_in_the_text_of_the_page_are_those_of_the_result_file():
         assert (f"| {name} | {r['rows']} | {r['copy']['exact']:.3f} | {r['copy']['chrf2']:.1f} "
                 f"| {r['full']['exact']:.3f} | {r['full']['chrf2']:.1f} |") in PAGE
     assert f"there the translator scores {RESULTS['tatoeba.tsv']['full']['chrf2']:.1f}:" in PAGE
+    assert PAGE.count(f"the {RESULTS['wikipedia_mined.tsv']['rows']:,} rows of `wikipedia_mined.tsv`") == 1
