@@ -7,7 +7,7 @@ verify: python3 -m pytest -q tests/test_results.py
 see: sources.md
 -->
 
-This page lists the scores of the translator on the gold sets and the command that prints each one. The scores are in the result file `bench/results.json`, and `scripts/evaluate.py --write bench/results.json` writes it. The full-system scores are not held out: the word lists learn from every file in `gold/`.
+This page lists the scores of the translator on the gold sets and the command that prints each one. The scores are in the result file `bench/results.json`, and `scripts/evaluate.py --write bench/results.json` writes it. The full-system scores are not held out: the word lists learn from every file in `gold/`. The [held-out score](#held-out-score) has its own table.
 
 ## Example
 
@@ -41,9 +41,34 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py --write ben
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikimedia_test.tsv --errors 20
 ```
 
-The first command scores every set with each system, writes the result file and prints the two tables of this page. It takes about 4 minutes, most of it for the 54,360 rows of `wikipedia_mined.tsv`. The second command scores one set and prints the first 20 rows that differ. Add `--no-lexicon` for the rules alone.
+The first command scores every set with each system, writes the result file and prints the three tables of this page. Most of its time goes to the 54,360 rows of `wikipedia_mined.tsv`. The second command scores one set and prints the first 20 rows that differ. Add `--no-lexicon` for the rules alone.
 
-**Rules alone is the score on unseen text.** The word lists learn from every file in `gold/`, the test files included, so the full pt2mirandese columns show how well the lists fit the data they come from. They are not a held-out score. Mirandese text is scarce, and the translator is meant to make synthetic training data for a later translation model, so it uses all the parallel text there is. The rules were tuned on `wikimedia_dev.tsv`, and the test split was read only after each round of tuning, so the rules-alone score on `wikimedia_test.tsv` is nearly held out. One leak remains: `scripts/build_names.py` and `scripts/build_common.py` build `names.txt` and `common.txt` from the Portuguese side of every gold file, the test file included, and both lists stay loaded with `--no-lexicon`.
+## Held-out score
+
+The word lists of the package learn from every file in `gold/`, the test files included. So the full-system columns show how well the lists fit the data they come from, and they are not a held-out score. Mirandese text is scarce, and the translator is meant to make synthetic training data for a later translation model, so the package uses all the parallel text there is.
+
+For a held-out score, `scripts/learn_lexicon.py` learns the corpus list again without the test sentences. It leaves out each pair, in each gold file, whose Portuguese or Mirandese sentence is in `wikimedia_test.tsv`, and writes `bench/lexicon_without_test.tsv`. `scripts/evaluate.py --lexicon` then scores the test file with that list and with no verb list, because the verb list comes from the corpus list and the gold files.
+
+| Word lists on `wikimedia_test.tsv` | Exact | chrF2 |
+| :--- | ---: | ---: |
+| None: the rules alone | 0.076 | 87.2 |
+| Learned without the test sentences, no verb list | 0.347 | 94.4 |
+| Learned from every file | 0.376 | 94.8 |
+| MADLAD | 0.144 | 89.0 |
+
+```bash
+uv run --with sacrebleu --with-editable . python scripts/learn_lexicon.py --without gold/wikimedia_test.tsv --out bench/lexicon_without_test.tsv
+uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikimedia_test.tsv --lexicon bench/lexicon_without_test.tsv
+```
+
+The second row is the score to quote for unseen encyclopaedic text. Four things still reach it from the test file:
+
+- The rules were tuned on `wikimedia_dev.tsv`, and the test split was read after each round of tuning.
+- `scripts/build_names.py` and `scripts/build_common.py` build `names.txt` and `common.txt` from the Portuguese side of every gold file. Both lists stay loaded.
+- `scripts/build_wiktionary.py` leaves a word out of `wiktionary.tsv` and `lhenguabase.tsv` when the Portuguese side of the gold files, the test file included, writes it two times or more. The test file can only remove a word from these lists, so this lowers the score.
+- A test sentence that another file holds with a different wording on both sides is not left out. 24 pairs of `wikipedia_mined.tsv` and `wikipedia_backtranslated.tsv` are equal to a test sentence when punctuation and spaces are ignored.
+
+The test split and the Wikipedia files that the list learns from hold text of the same kind, so this score does not tell how the translator does on another kind of text. The Tatoeba row of the Scores table shows that.
 
 **Machine drafts are left out.** Content Translation offers MinT drafts for Portuguese to Mirandese since 2023. Of the 440 published translations, 414 date from 2017, before MinT. `scripts/fetch_cx.py` lists the 17 translations published since 2023 (`gold/cx_mint_era.tsv`), which Content Translation records as 34% to 59% machine text, and `scripts/make_gold.py` drops the 481 pairs that come from them. The older text still shows a mechanical habit of some translators: Roman *VI* written *BI* and *TV* written *TB* in 23 rows.
 
