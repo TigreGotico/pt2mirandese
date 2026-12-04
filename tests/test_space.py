@@ -20,7 +20,14 @@ def test_the_page_installs_the_newest_prerelease_and_shows_its_version():
     assert 'document.getElementById("version").textContent = "pt2mirandese " + version' in PAGE
 
 
-def test_the_page_names_the_tatoeba_sentence_of_each_example():
+def test_the_page_names_the_mirandese_tatoeba_sentence_of_each_example():
+    # A gold id is the Tatoeba number of the Mirandese sentence (scripts/make_gold.py).
     ids = {r["pt"]: r["id"].removeprefix("t") for r in GOLD}
-    named = re.search(r"frases ([\d, e]+)\.", PAGE).group(1)
+    named = re.search(r"As traduções mirandesas são as frases ([\d, e]+)\.", PAGE).group(1)
     assert re.findall(r"\d+", named) == [ids[e] for e in EXAMPLES]
+
+
+def test_the_page_and_the_space_readme_agree_on_the_native_review():
+    sentence = "native speaker corrected some words and rules"
+    assert sentence in PAGE
+    assert sentence in (ROOT / "space" / "README.md").read_text(encoding="utf-8")
