@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.3a8](https://github.com/TigreGotico/pt2mirandese/tree/0.0.3a8) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.3a7...0.0.3a8)
+
+**Merged pull requests:**
+
+- test: a held-out score on the test split [\#33](https://github.com/TigreGotico/pt2mirandese/pull/33) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a7](https://github.com/TigreGotico/pt2mirandese/tree/0.0.3a7) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.3a6...0.0.3a7)
