@@ -246,6 +246,54 @@ def _lh(w: str) -> str:
     return w
 
 
+# The spelling rules of rules(), each (pattern, replacement), applied in order.
+SPELLING = [(re.compile(p), r) for p, r in [
+    # -mento > -miento, the ie diphthong of a stressed open e that the Convenção p. 18 states; corpus: sentimientos.
+    (r"mento(s?)$", r"miento\1"),
+    # The c of ct and cç is not written: dialeto, açon. Corpus: 149 rows.
+    (r"c(?=[tç])", ""),
+    # x before a consonant > s: testo, spressar. Initial ex before a vowel > eis: eisiste. Corpus: 411 rows.
+    (r"^ex(?=[^aeiouáéíóúâêô])", "s"),
+    (r"^ex(?=[aeiouáéíóúâêô])", "eis"),
+    (r"x(?=[^aeiouáéíóúâêôh])", "s"),
+    # Initial es + consonant > s, Convenção p. 16-17 and 34: scalada, star; his + consonant too: stória (323 rows).
+    (r"^(?:h?e|hi)s(?=[bcdfgjlmnpqrtvz])", "s"),
+    # Initial des-, dis- before a voiceless consonant > ç, Convenção p. 13: çcalçar, çtapar; corpus: çcubriu.
+    (r"^d[ei]s(?=[cpqt])", "ç"),
+    # Initial en-, em-, in-, im- before a consonant > an-, am-, Convenção p. 36 note 38: anchir.
+    (r"^[ei]([nm])(?=[bcdfgjlmnpqrstvz])", r"a\1"),
+]]
+# Only when the first syllable is unstressed.
+PRETONIC = [(re.compile(p), r) for p, r in [
+    # Pretonic con-, com- > cun-, cum-, Convenção p. 19: cumbidado; cons + consonant > cus: custituen.
+    (r"^cons(?=[^aeiouáéíóúâêô])", "cus"),
+    (r"^co([nm])(?=[^aeiouáéíóúâêôh])", r"cu\1"),
+    # A pretonic initial e, i, o or u before one consonant takes the glide: eidade, eiditor, ourige, outelizado.
+    # Corpus: 1,980 rows.
+    (r"^[ei](?=[bcdfgjlprtv][aeiouáéíóúâêô])", "ei"),
+    (r"^[ou](?=[bcdfgjlmnprtv][aeiouáéíóúâêô]|[bcp][lrst])", "ou"),
+]]
+SPELLING_LATE = [(re.compile(p), r) for p, r in [
+    # Initial au- > ou-: outor, outoridade. Corpus: 325 rows.
+    (r"^au", "ou"),
+    (r"^trans", "tras"),
+    # -ário > -airo: comentairos, secretairo. Corpus: 298 rows.
+    (r"ário(s?)$", r"airo\1"),
+]]
+ACUTE_ONLY = str.maketrans("âêô", "áéó")
+ENDING_SPELLING = [(re.compile(p), r) for p, r in [
+    # Final -z > -ç, Convenção p. 13 and 17: paç.
+    (r"z$", "ç"),
+    # The 3rd plural imperfect -avam is stressed on its first syllable, Convenção p. 31: cantában. Corpus: -ában
+    # 3,014 times against 53.
+    # A stem with no vowel (gravam, travam) is a present tense of a verb in -avar: graban.
+    (r"([aeiouáéíóúâêôãõ][^aeiouáéíóúâêôãõ]*)avam$", r"\1ávam"),
+    # A final nasal is written n, Convenção p. 19.
+    (r"(?<=[aeiou])m$", "n"),
+]]
+NASAL_LABIAL = re.compile(r"n(?=[bp])")
+
+
 def rules(w: str, name: bool = False) -> str:
     """Spell one lowercase Portuguese word by the regular rules alone, with no word list."""
     first_unstressed = _stress(w) > 0
@@ -260,47 +308,21 @@ def rules(w: str, name: bool = False) -> str:
         else:
             if VERB_EU.search(w):
                 w = w[:-2] + "iu"
-    # -mento > -miento, the ie diphthong of a stressed open e that the Convenção p. 18 states; corpus: sentimientos.
-    w = re.sub(r"mento(s?)$", r"miento\1", w)
-    # The c of ct and cç is not written: dialeto, açon. Corpus: 149 rows.
-    w = re.sub(r"c(?=[tç])", "", w)
-    # x before a consonant > s: testo, spressar. Initial ex before a vowel > eis: eisiste. Corpus: 411 rows.
-    w = re.sub(r"^ex(?=[^aeiouáéíóúâêô])", "s", w)
-    w = re.sub(r"^ex(?=[aeiouáéíóúâêô])", "eis", w)
-    w = re.sub(r"x(?=[^aeiouáéíóúâêôh])", "s", w)
-    # Initial es + consonant > s, Convenção p. 16-17 and 34: scalada, star; his + consonant too: stória (323 rows).
-    w = re.sub(r"^(?:h?e|hi)s(?=[bcdfgjlmnpqrtvz])", "s", w)
-    # Initial des-, dis- before a voiceless consonant > ç, Convenção p. 13: çcalçar, çtapar; corpus: çcubriu.
-    w = re.sub(r"^d[ei]s(?=[cpqt])", "ç", w)
-    # Initial en-, em-, in-, im- before a consonant > an-, am-, Convenção p. 36 note 38: anchir.
-    w = re.sub(r"^[ei]([nm])(?=[bcdfgjlmnpqrstvz])", r"a\1", w)
-    # Pretonic con-, com- > cun-, cum-, Convenção p. 19: cumbidado; cons + consonant > cus: custituen.
+    for pattern, repl in SPELLING:
+        w = pattern.sub(repl, w)
     if first_unstressed:
-        w = re.sub(r"^cons(?=[^aeiouáéíóúâêô])", "cus", w)
-        w = re.sub(r"^co([nm])(?=[^aeiouáéíóúâêôh])", r"cu\1", w)
-        # A pretonic initial e, i, o or u before one consonant takes the glide: eidade, eiditor, ourige, outelizado.
-        # Corpus: 1,980 rows.
-        w = re.sub(r"^[ei](?=[bcdfgjlprtv][aeiouáéíóúâêô])", "ei", w)
-        w = re.sub(r"^[ou](?=[bcdfgjlmnprtv][aeiouáéíóúâêô]|[bcp][lrst])", "ou", w)
-    # Initial au- > ou-: outor, outoridade. Corpus: 325 rows.
-    w = re.sub(r"^au", "ou", w)
-    w = re.sub(r"^trans", "tras", w)
-    # -ário > -airo: comentairos, secretairo. Corpus: 298 rows.
-    w = re.sub(r"ário(s?)$", r"airo\1", w)
+        for pattern, repl in PRETONIC:
+            w = pattern.sub(repl, w)
+    for pattern, repl in SPELLING_LATE:
+        w = pattern.sub(repl, w)
     # Mirandese writes the acute accent only: ciéncia, cuntemporáneo, trés. Corpus: â, ê, ô 105 times against
     # 2,242 in the Portuguese side.
-    w = w.translate(str.maketrans("âêô", "áéó"))
-    # Final -z > -ç, Convenção p. 13 and 17: paç.
-    w = re.sub(r"z$", "ç", w)
-    # The 3rd plural imperfect -avam is stressed on its first syllable, Convenção p. 31: cantában. Corpus: -ában
-    # 3,014 times against 53.
-    # A stem with no vowel (gravam, travam) is a present tense of a verb in -avar: graban.
-    w = re.sub(r"([aeiouáéíóúâêôãõ][^aeiouáéíóúâêôãõ]*)avam$", r"\1ávam", w)
-    # A final nasal is written n, Convenção p. 19.
-    w = re.sub(r"(?<=[aeiou])m$", "n", w)
+    w = w.translate(ACUTE_ONLY)
+    for pattern, repl in ENDING_SPELLING:
+        w = pattern.sub(repl, w)
     # Mirandese has no v, Convenção p. 17, but proper names keep an official V (Virgílio); m before b and p,
     # Convenção p. 19: cumbite, cumpanheiro.
-    return re.sub(r"n(?=[bp])", "m", w if name else w.replace("v", "b"))
+    return NASAL_LABIAL.sub("m", w if name else w.replace("v", "b"))
 
 
 # A verb whose infinitive the word lists spell with another stem gives that stem to every form: ficar > quedar,
@@ -383,7 +405,7 @@ def _article_form(form: str):
     last = form if form in ARTICLE_FORM else form.rpartition(" ")[2]
     if last not in ARTICLE_FORM:
         return None
-    return ARTICLE_FORM[form if form in ARTICLE_FORM else last][1] >= 2
+    return ARTICLE_FORM[last][1] >= 2
 
 
 def _article_gender(tokens, out, words):
@@ -500,9 +522,12 @@ def _muito(tokens, words, n):
     return "mui"
 
 
+SENTENCE_START = {".", "!", "?", "…", ":", "«", '"', "“", "—"}
+
+
 def _starts_sentence(tokens, i):
-    before = [t for t in tokens[:i] if not t.isspace()]
-    return not before or before[-1] in {".", "!", "?", "…", ":", "«", '"', "“", "—"}
+    before = next((t for t in reversed(tokens[:i]) if not t.isspace()), None)
+    return before is None or before in SENTENCE_START
 
 
 def _preposition(tokens, i, nxt):
