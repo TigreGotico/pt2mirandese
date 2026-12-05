@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a2](https://github.com/TigreGotico/pt2mirandese/tree/0.0.5a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.5a1...0.0.5a2)
+
+**Merged pull requests:**
+
+- test: check that each Space example translates to its gold row [\#41](https://github.com/TigreGotico/pt2mirandese/pull/41) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.5a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.4a1...0.0.5a1)
