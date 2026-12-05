@@ -3,6 +3,10 @@ import csv
 import re
 from pathlib import Path
 
+import pytest
+
+from pt2mirandese import translate
+
 ROOT = Path(__file__).parent.parent
 PAGE = (ROOT / "space" / "index.html").read_text(encoding="utf-8")
 GOLD = list(csv.DictReader((ROOT / "gold" / "tatoeba.tsv").read_text(encoding="utf-8").splitlines(), delimiter="\t"))
@@ -12,6 +16,11 @@ EXAMPLES = re.findall(r'^  "(.*)",$', PAGE, re.MULTILINE)
 def test_each_example_is_the_portuguese_side_of_a_gold_row():
     assert len(EXAMPLES) == 5
     assert set(EXAMPLES) <= {r["pt"] for r in GOLD}
+
+
+@pytest.mark.parametrize("example", EXAMPLES)
+def test_each_example_translates_to_its_gold_row(example):
+    assert translate(example) == next(r["mwl"] for r in GOLD if r["pt"] == example)
 
 
 def test_the_page_installs_the_newest_prerelease_and_shows_its_version():
