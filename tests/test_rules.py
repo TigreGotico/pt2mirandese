@@ -86,10 +86,11 @@ def test_a_regular_verb_ending_follows_the_model_verbs(pt, mwl):
     assert rules(pt) == mwl
 
 
-def test_the_rule_tables_apply_in_one_fixed_order():
-    """The outputs of the rules alone for twenty words. They pin the order of the rule tables: they are not gold."""
-    words = ("chuva lenha filho muito noite água cavalo fazer vinho cheio homem pão irmão ninho janela terra flor "
-             "coração língua velho").split()
-    assert [rules(w) for w in words] == [
-        "chuba", "lenha", "filho", "muito", "noite", "água", "cabalo", "fazer", "binho", "cheio", "homen", "pão",
-        "irmon", "ninho", "janela", "terra", "flor", "coraçon", "língua", "belho"]
+@pytest.mark.parametrize("pt, out", [
+    ("abalavam", "abalában"), ("acompanhavam", "acompanhában"),             # -avam before final m
+    ("consciencializar", "cusciencializar"), ("consciente", "cusciente"),   # the pretonic rules
+    ("dexter", "çter"), ("excecionais", "scecionales"), ("ex-colónias", "s-colónias"),  # the ex- and es- rules
+])
+def test_the_rule_tables_apply_in_one_fixed_order(pt, out):
+    """Each word changes when two rules of one table change places. The outputs pin the order: they are not gold."""
+    assert rules(pt) == out
