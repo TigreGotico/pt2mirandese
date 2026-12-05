@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a3](https://github.com/TigreGotico/pt2mirandese/tree/0.0.5a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.5a2...0.0.5a3)
+
+**Merged pull requests:**
+
+- refactor: precompile the spelling rules, simplify two helpers [\#43](https://github.com/TigreGotico/pt2mirandese/pull/43) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a2](https://github.com/TigreGotico/pt2mirandese/tree/0.0.5a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.5a1...0.0.5a2)
