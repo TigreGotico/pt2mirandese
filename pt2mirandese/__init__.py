@@ -337,8 +337,9 @@ def _case(src: str, out: str) -> str:
     return out
 
 
-# A slot, a URL or e-mail address, a word, a space or one other character. Slots and addresses stay as they are.
-TOKEN = re.compile(r"\{[^}]*\}|https?://\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w-]{2,}(?:\.[\w-]+)*\.[a-z]{2,}/\S*"
+# A slot, a URL, an e-mail address, a #tag, a word, a space or one other character. Slots, addresses and tags stay
+# as they are. A one-letter tag is corpus noise for an article: de #o França.
+TOKEN = re.compile(r"\{[^}]*\}|https?://\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<!\w)#\w{2,}|[\w-]{2,}(?:\.[\w-]+)*\.[a-z]{2,}/\S*"
                    r"|www\.\S+|[^\W\d_]+(?:-[^\W\d_]+)*|\s+|.", re.UNICODE)
 WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*", re.UNICODE)
 ROMAN = re.compile(r"[IVXLCDM]+")
@@ -415,6 +416,10 @@ def translate(text: str) -> str:
         return "\n".join(translate(line) for line in text.split("\n"))
     tokens = TOKEN.findall(text)
     words = [i for i, t in enumerate(tokens) if WORD.fullmatch(t)]
+    # A line in capitals is translated in lower case, then its words go back to capitals.
+    if all(tokens[i].isupper() for i in words) and any(len(tokens[i]) > 1 for i in words):
+        lowered = translate("".join(t.lower() if WORD.fullmatch(t) else t for t in tokens))
+        return "".join(t.upper() if WORD.fullmatch(t) else t for t in TOKEN.findall(lowered))
     out = list(tokens)
     skip = set()
     title_case = len(words) > 1 and all(tokens[w][:1].isupper() for w in words)
