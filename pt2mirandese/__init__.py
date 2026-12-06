@@ -359,8 +359,9 @@ def _case(src: str, out: str) -> str:
     return out
 
 
-# A slot, a URL or e-mail address, a word, a space or one other character. Slots and addresses stay as they are.
-TOKEN = re.compile(r"\{[^}]*\}|https?://\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w-]{2,}(?:\.[\w-]+)*\.[a-z]{2,}/\S*"
+# A slot, a URL, an e-mail address, a handle or tag, a word, a space or one other character. All but the word stay
+# as they are.
+TOKEN = re.compile(r"\{[^}]*\}|https?://\S+|(?<!\w)[@#]\w{2,}(?:[.-]\w+)*|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w-]{2,}(?:\.[\w-]+)*\.[a-z]{2,}/\S*"
                    r"|www\.\S+|[^\W\d_]+(?:-[^\W\d_]+)*|\s+|.", re.UNICODE)
 WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*", re.UNICODE)
 ROMAN = re.compile(r"[IVXLCDM]+")
@@ -439,6 +440,8 @@ def translate(text: str) -> str:
     words = [i for i, t in enumerate(tokens) if WORD.fullmatch(t)]
     out = list(tokens)
     skip = set()
+    # The words alone decide whether the line is in capitals: a handle or an address in it keeps its own case.
+    all_caps = "".join(tokens[w] for w in words).isupper()
     title_case = len(words) > 1 and all(tokens[w][:1].isupper() for w in words)
     for n, i in enumerate(words):
         if i in skip:
@@ -488,7 +491,7 @@ def translate(text: str) -> str:
             out[i] = _case(tokens[i], "mos")
             continue
         # An acronym in mixed-case text stays as it is: TV, IVA, EUA.
-        if tokens[i].isupper() and len(low) > 1 and not text.isupper():
+        if tokens[i].isupper() and len(low) > 1 and not all_caps:
             continue
         # A capitalised word inside a sentence that is not a common word is a proper name, which keeps its V and
         # initial l-, Convenção p. 15 and 17. Place names with a Mirandese form are in the word list: Lisboua.
@@ -497,6 +500,11 @@ def translate(text: str) -> str:
             out[i] = _case(tokens[i], rules(low, name=True))
             continue
         out[i] = _case(tokens[i], word(low))
+    # A one-letter capital reads as a word in a line of capitals: É is YE there, and Ye in a mixed-case line.
+    if len(words) > 1 and all_caps:
+        for i in words:
+            if len(tokens[i]) == 1:
+                out[i] = out[i].upper()
     _article_gender(tokens, out, words)
     return _elide("".join(out))
 
