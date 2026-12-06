@@ -84,3 +84,13 @@ def test_a_present_tense_in_avam_takes_no_accent():
 ])
 def test_a_regular_verb_ending_follows_the_model_verbs(pt, mwl):
     assert rules(pt) == mwl
+
+
+@pytest.mark.parametrize("pt, out", [
+    ("abalavam", "abalában"), ("acompanhavam", "acompanhában"),             # -avam before final m
+    ("consciencializar", "cusciencializar"), ("consciente", "cusciente"),   # the pretonic rules
+    ("dexter", "çter"), ("excecionais", "scecionales"), ("ex-colónias", "s-colónias"),  # the ex- and es- rules
+])
+def test_the_rule_tables_apply_in_one_fixed_order(pt, out):
+    """Each word changes when two rules of one table change places. The outputs pin the order: they are not gold."""
+    assert rules(pt) == out

@@ -134,28 +134,31 @@ ENDINGS = [
 VERB_EU = re.compile(r"[^aeiou]eu$")
 NUCLEUS = re.compile(r"[aeiouáéíóúâêôãõàü]+")
 ACCENT = re.compile(r"[áéíóúâêôãõ]")
+STRESS_MARK = re.compile("[áéíóúâêô]")
+TILDE = re.compile("[ãõ]")
 
 
 def _stress(w: str) -> int:
     """The index of the stressed vowel group of a Portuguese word, by the written accent or the default rule."""
     groups = [m.group() for m in NUCLEUS.finditer(w)]
     for i, g in enumerate(groups):
-        if re.search("[áéíóúâêô]", g):
+        if STRESS_MARK.search(g):
             return i
     for i, g in enumerate(groups):
-        if re.search("[ãõ]", g):
+        if TILDE.search(g):
             return i
     if len(groups) > 1 and re.search(r"([aeo]s?|[ae]m|ens)$", w):
         return len(groups) - 2
     return len(groups) - 1
 
 
-def _load(name):
-    path = resources.files(__package__) / "data" / name
-    if not path.is_file():
-        return {}
-    with path.open(encoding="utf-8") as f:
-        return {r["pt"]: r["mwl"] for r in csv.DictReader(f, delimiter="\t")}
+def _rows(name) -> list:
+    with (resources.files(__package__) / "data" / name).open(encoding="utf-8") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def _load(name) -> dict:
+    return {r["pt"]: r["mwl"] for r in _rows(name)}
 
 
 # The corpus list wins over the dictionaries: it records the form the translators of running text chose. The
@@ -167,8 +170,7 @@ CONVENCAO = _load("convencao.tsv")
 # Initial l before a vowel is lh- in the traditional vocabulary and l- in neologisms and loanwords, Convenção
 # p. 15. Writers mix the two in both kinds of word, so the words that take lh- come from curated sources
 # (data/lh.tsv, scripts/build_lh.py), with their plurals and, for -ar verbs, their conjugated forms.
-with (resources.files(__package__) / "data" / "lh.tsv").open(encoding="utf-8") as _f:
-    LH = {r["mwl"] for r in csv.DictReader(_f, delimiter="\t")}
+LH = {r["mwl"] for r in _rows("lh.tsv")}
 LH |= {w + s for w in LH for s in ("s", "es")}
 # A verb stem has a letter after lh-: lhar (lar) is a noun.
 LH_VERB = re.compile("(?:" + "|".join(sorted(w[:-2] for w in LH if w.endswith("ar") and len(w) > 4)) + r")"
@@ -178,8 +180,7 @@ LH_VERB = re.compile("(?:" + "|".join(sorted(w[:-2] for w in LH if w.endswith("a
 
 # Corrections from a native speaker win over every other source (data/native.tsv). A verb row gives the Mirandese
 # stem of every form: brincar > gaiar, brincavam > gaiában.
-with (resources.files(__package__) / "data" / "native.tsv").open(encoding="utf-8") as _f:
-    _native = list(csv.DictReader(_f, delimiter="\t"))
+_native = _rows("native.tsv")
 NATIVE = {r["pt"]: r["mwl"] for r in _native if r["kind"] == "word"}
 PT_AR = re.compile(r"ar|o|as|a|amos|ais|am|aste|ou|ámos|astes|aram|ava|avas|ávamos|áveis|avam|ando|ado|ada|ados"
                    r"|adas|aria|arias|aríamos|aríeis|ariam|arei|arás|ará|aremos|areis|arão|ara|aras|áramos|áreis"
@@ -245,6 +246,54 @@ def _lh(w: str) -> str:
     return w
 
 
+# The spelling rules of rules(), each (pattern, replacement), applied in order.
+SPELLING = [(re.compile(p), r) for p, r in [
+    # -mento > -miento, the ie diphthong of a stressed open e that the Convenção p. 18 states; corpus: sentimientos.
+    (r"mento(s?)$", r"miento\1"),
+    # The c of ct and cç is not written: dialeto, açon. Corpus: 149 rows.
+    (r"c(?=[tç])", ""),
+    # x before a consonant > s: testo, spressar. Initial ex before a vowel > eis: eisiste. Corpus: 411 rows.
+    (r"^ex(?=[^aeiouáéíóúâêô])", "s"),
+    (r"^ex(?=[aeiouáéíóúâêô])", "eis"),
+    (r"x(?=[^aeiouáéíóúâêôh])", "s"),
+    # Initial es + consonant > s, Convenção p. 16-17 and 34: scalada, star; his + consonant too: stória (323 rows).
+    (r"^(?:h?e|hi)s(?=[bcdfgjlmnpqrtvz])", "s"),
+    # Initial des-, dis- before a voiceless consonant > ç, Convenção p. 13: çcalçar, çtapar; corpus: çcubriu.
+    (r"^d[ei]s(?=[cpqt])", "ç"),
+    # Initial en-, em-, in-, im- before a consonant > an-, am-, Convenção p. 36 note 38: anchir.
+    (r"^[ei]([nm])(?=[bcdfgjlmnpqrstvz])", r"a\1"),
+]]
+# Only when the first syllable is unstressed.
+PRETONIC = [(re.compile(p), r) for p, r in [
+    # Pretonic con-, com- > cun-, cum-, Convenção p. 19: cumbidado; cons + consonant > cus: custituen.
+    (r"^cons(?=[^aeiouáéíóúâêô])", "cus"),
+    (r"^co([nm])(?=[^aeiouáéíóúâêôh])", r"cu\1"),
+    # A pretonic initial e, i, o or u before one consonant takes the glide: eidade, eiditor, ourige, outelizado.
+    # Corpus: 1,980 rows.
+    (r"^[ei](?=[bcdfgjlprtv][aeiouáéíóúâêô])", "ei"),
+    (r"^[ou](?=[bcdfgjlmnprtv][aeiouáéíóúâêô]|[bcp][lrst])", "ou"),
+]]
+SPELLING_LATE = [(re.compile(p), r) for p, r in [
+    # Initial au- > ou-: outor, outoridade. Corpus: 325 rows.
+    (r"^au", "ou"),
+    (r"^trans", "tras"),
+    # -ário > -airo: comentairos, secretairo. Corpus: 298 rows.
+    (r"ário(s?)$", r"airo\1"),
+]]
+ACUTE_ONLY = str.maketrans("âêô", "áéó")
+ENDING_SPELLING = [(re.compile(p), r) for p, r in [
+    # Final -z > -ç, Convenção p. 13 and 17: paç.
+    (r"z$", "ç"),
+    # The 3rd plural imperfect -avam is stressed on its first syllable, Convenção p. 31: cantában. Corpus: -ában
+    # 3,014 times against 53.
+    # A stem with no vowel (gravam, travam) is a present tense of a verb in -avar: graban.
+    (r"([aeiouáéíóúâêôãõ][^aeiouáéíóúâêôãõ]*)avam$", r"\1ávam"),
+    # A final nasal is written n, Convenção p. 19.
+    (r"(?<=[aeiou])m$", "n"),
+]]
+NASAL_LABIAL = re.compile(r"n(?=[bp])")
+
+
 def rules(w: str, name: bool = False) -> str:
     """Spell one lowercase Portuguese word by the regular rules alone, with no word list."""
     first_unstressed = _stress(w) > 0
@@ -259,53 +308,26 @@ def rules(w: str, name: bool = False) -> str:
         else:
             if VERB_EU.search(w):
                 w = w[:-2] + "iu"
-    # -mento > -miento, the ie diphthong of a stressed open e that the Convenção p. 18 states; corpus: sentimientos.
-    w = re.sub(r"mento(s?)$", r"miento\1", w)
-    # The c of ct and cç is not written: dialeto, açon. Corpus: 149 rows.
-    w = re.sub(r"c(?=[tç])", "", w)
-    # x before a consonant > s: testo, spressar. Initial ex before a vowel > eis: eisiste. Corpus: 411 rows.
-    w = re.sub(r"^ex(?=[^aeiouáéíóúâêô])", "s", w)
-    w = re.sub(r"^ex(?=[aeiouáéíóúâêô])", "eis", w)
-    w = re.sub(r"x(?=[^aeiouáéíóúâêôh])", "s", w)
-    # Initial es + consonant > s, Convenção p. 16-17 and 34: scalada, star; his + consonant too: stória (323 rows).
-    w = re.sub(r"^(?:h?e|hi)s(?=[bcdfgjlmnpqrtvz])", "s", w)
-    # Initial des-, dis- before a voiceless consonant > ç, Convenção p. 13: çcalçar, çtapar; corpus: çcubriu.
-    w = re.sub(r"^d[ei]s(?=[cpqt])", "ç", w)
-    # Initial en-, em-, in-, im- before a consonant > an-, am-, Convenção p. 36 note 38: anchir.
-    w = re.sub(r"^[ei]([nm])(?=[bcdfgjlmnpqrstvz])", r"a\1", w)
-    # Pretonic con-, com- > cun-, cum-, Convenção p. 19: cumbidado; cons + consonant > cus: custituen.
+    for pattern, repl in SPELLING:
+        w = pattern.sub(repl, w)
     if first_unstressed:
-        w = re.sub(r"^cons(?=[^aeiouáéíóúâêô])", "cus", w)
-        w = re.sub(r"^co([nm])(?=[^aeiouáéíóúâêôh])", r"cu\1", w)
-        # A pretonic initial e, i, o or u before one consonant takes the glide: eidade, eiditor, ourige, outelizado.
-        # Corpus: 1,980 rows.
-        w = re.sub(r"^[ei](?=[bcdfgjlprtv][aeiouáéíóúâêô])", "ei", w)
-        w = re.sub(r"^[ou](?=[bcdfgjlmnprtv][aeiouáéíóúâêô]|[bcp][lrst])", "ou", w)
-    # Initial au- > ou-: outor, outoridade. Corpus: 325 rows.
-    w = re.sub(r"^au", "ou", w)
-    w = re.sub(r"^trans", "tras", w)
-    # -ário > -airo: comentairos, secretairo. Corpus: 298 rows.
-    w = re.sub(r"ário(s?)$", r"airo\1", w)
+        for pattern, repl in PRETONIC:
+            w = pattern.sub(repl, w)
+    for pattern, repl in SPELLING_LATE:
+        w = pattern.sub(repl, w)
     # Mirandese writes the acute accent only: ciéncia, cuntemporáneo, trés. Corpus: â, ê, ô 105 times against
     # 2,242 in the Portuguese side.
-    w = w.translate(str.maketrans("âêô", "áéó"))
-    # Final -z > -ç, Convenção p. 13 and 17: paç.
-    w = re.sub(r"z$", "ç", w)
-    # The 3rd plural imperfect -avam is stressed on its first syllable, Convenção p. 31: cantában. Corpus: -ában
-    # 3,014 times against 53.
-    # A stem with no vowel (gravam, travam) is a present tense of a verb in -avar: graban.
-    w = re.sub(r"([aeiouáéíóúâêôãõ][^aeiouáéíóúâêôãõ]*)avam$", r"\1ávam", w)
-    # A final nasal is written n, Convenção p. 19.
-    w = re.sub(r"(?<=[aeiou])m$", "n", w)
+    w = w.translate(ACUTE_ONLY)
+    for pattern, repl in ENDING_SPELLING:
+        w = pattern.sub(repl, w)
     # Mirandese has no v, Convenção p. 17, but proper names keep an official V (Virgílio); m before b and p,
     # Convenção p. 19: cumbite, cumpanheiro.
-    return re.sub(r"n(?=[bp])", "m", w if name else w.replace("v", "b"))
+    return NASAL_LABIAL.sub("m", w if name else w.replace("v", "b"))
 
 
 # A verb whose infinitive the word lists spell with another stem gives that stem to every form: ficar > quedar,
 # ficaram > quedórun. data/verbs.tsv keeps the verbs whose forms the corpus writes that way (scripts/build_verbs.py).
-with (resources.files(__package__) / "data" / "verbs.tsv").open(encoding="utf-8") as _f:
-    LEXICON_VERB = _verb_table((r["pt"], r["mwl"]) for r in csv.DictReader(_f, delimiter="\t"))
+LEXICON_VERB = _verb_table((r["pt"], r["mwl"]) for r in _rows("verbs.tsv"))
 
 
 def word(w: str) -> str:
@@ -337,11 +359,76 @@ def _case(src: str, out: str) -> str:
     return out
 
 
-# A slot, a URL or e-mail address, a word, a space or one other character. Slots and addresses stay as they are.
-TOKEN = re.compile(r"\{[^}]*\}|https?://\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w-]{2,}(?:\.[\w-]+)*\.[a-z]{2,}/\S*"
+# A slot, a URL, an e-mail address, a handle or tag, a word, a space or one other character. All but the word stay
+# as they are.
+TOKEN = re.compile(r"\{[^}]*\}|https?://\S+|(?<!\w)[@#]\w{2,}(?:[.-]\w+)*|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w-]{2,}(?:\.[\w-]+)*\.[a-z]{2,}/\S*"
                    r"|www\.\S+|[^\W\d_]+(?:-[^\W\d_]+)*|\s+|.", re.UNICODE)
 WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*", re.UNICODE)
 ROMAN = re.compile(r"[IVXLCDM]+")
+
+
+# Mirandese noun gender follows the ending as in Spanish and Asturian: -o is masculine, -a is feminine. Where the
+# lexicon gives a noun whose ending has the other gender than the Portuguese noun (o solo > tierra, a criança > nino),
+# the definite article follows the Mirandese noun: la tierra, l nino. Vasconcelos, Estudos de Philologia Mirandesa II,
+# has the article with the noun in its texts: defender la tierra, Fai ú ciento, comiu l caldo todo.
+ENDING_GENDER = {"o": "m", "a": "f"}
+# Nouns whose ending does not show the gender, as a native speaker gives them: la fin, l'árble, la calor, l quelor, l delor.
+NOUN_GENDER = {"fin": "f", "árble": "m", "arble": "m", "nariç": "f", "narizes": "f", "calor": "f", "quelor": "m", "delor": "m"}
+# A noun that the speaker uses in the plural after an article: o nariz > las narizes.
+PLURAL_AFTER_ARTICLE = {"nariç": "narizes"}
+
+
+def _gender(w: str, plural: bool):
+    if plural:
+        if not w.endswith("s"):
+            return None
+        w = w[:-1]
+    return ENDING_GENDER.get(w[-1:])
+
+
+# The forms of an article and of a contraction that ends in one, by gender and number: (m, f, m plural, f plural).
+ARTICLE_FORMS = [("l", "la", "ls", "las"), ("pul", "pula", "puls", "pulas"), ("cul", "cula", "culs", "culas"),
+                 ("ne l", "na", "ne ls", "nas"), ("al", "a la", "als", "a las")]
+ARTICLE_FORM = {form: (forms, n) for forms in ARTICLE_FORMS for n, form in enumerate(forms)}
+
+
+def _retag(form: str, gender: str, plural: bool) -> str:
+    """The article or contraction form with this gender and number."""
+    head, _, last = form.rpartition(" ")
+    if form not in ARTICLE_FORM and head and last in ARTICLE_FORM:
+        return f"{head} {_retag(last, gender, plural)}"
+    forms, _ = ARTICLE_FORM[form]
+    return forms[(gender == "f") + 2 * plural]
+
+
+def _article_form(form: str):
+    """Whether the form is an article or ends in one, and whether that article is plural."""
+    last = form if form in ARTICLE_FORM else form.rpartition(" ")[2]
+    if last not in ARTICLE_FORM:
+        return None
+    return ARTICLE_FORM[last][1] >= 2
+
+
+def _article_gender(tokens, out, words):
+    for n, i in enumerate(words[:-1]):
+        # com o writes cul and blanks the article, so the noun is the next word that has output.
+        nxt = next((w for w in words[n + 1:n + 3] if out[w]), None)
+        form = out[i].lower()
+        plural = _article_form(form)
+        if plural is None or nxt is None or any(out[k].strip() for k in range(i + 1, nxt)):
+            continue
+        noun = out[nxt].lower()
+        if noun in PLURAL_AFTER_ARTICLE:
+            out[nxt] = _case(out[nxt], PLURAL_AFTER_ARTICLE[noun])
+            noun, plural = PLURAL_AFTER_ARTICLE[noun], True
+        stems = (noun, noun[:-1], noun[:-2]) if plural else (noun,)
+        gender = next((NOUN_GENDER[w] for w in stems if w in NOUN_GENDER), None)
+        if not gender:
+            source, target = _gender(tokens[nxt].lower(), plural), _gender(noun, plural)
+            if not (source and target and source != target):
+                continue
+            gender = target
+        out[i] = _case(out[i], _retag(form, gender, plural))
 
 
 def translate(text: str) -> str:
@@ -353,6 +440,9 @@ def translate(text: str) -> str:
     words = [i for i, t in enumerate(tokens) if WORD.fullmatch(t)]
     out = list(tokens)
     skip = set()
+    # The words alone decide whether the line is in capitals: a handle or an address in it keeps its own case.
+    all_caps = "".join(tokens[w] for w in words).isupper()
+    title_case = len(words) > 1 and all(tokens[w][:1].isupper() for w in words)
     for n, i in enumerate(words):
         if i in skip:
             continue
@@ -370,7 +460,10 @@ def translate(text: str) -> str:
             out[i + 1] = out[nxt] = ""
             skip.add(nxt)
             continue
-        if low in BEFORE_NAME and nxt == i + 2 and tokens[nxt] in NAMES:
+        # In title case (a heading) every word has a capital, so a common noun that is also a given name is
+        # the noun: À Dor is al delor.
+        name_case = not title_case or tokens[nxt if nxt is not None else i].lower() not in LEXICON
+        if low in BEFORE_NAME and nxt == i + 2 and tokens[nxt] in NAMES and name_case:
             # a before a name that does not end in -a is the preposition: dedicados a Symmachus.
             if low == "a" and not tokens[nxt].endswith("a"):
                 continue
@@ -378,7 +471,7 @@ def translate(text: str) -> str:
             if not out[i]:
                 out[i + 1] = ""
             continue
-        if low in ARTICLE_AFTER and nxt is not None and nxt == i + 2 and tokens[nxt].lower() in ARTICLE_AFTER[low]:
+        if low in ARTICLE_AFTER and nxt == i + 2 and tokens[nxt].lower() in ARTICLE_AFTER[low]:
             out[i] = _case(tokens[i], ARTICLE_AFTER[low][tokens[nxt].lower()])
             out[i + 1] = out[nxt] = ""
             skip.add(nxt)
@@ -398,7 +491,7 @@ def translate(text: str) -> str:
             out[i] = _case(tokens[i], "mos")
             continue
         # An acronym in mixed-case text stays as it is: TV, IVA, EUA.
-        if tokens[i].isupper() and len(low) > 1 and not text.isupper():
+        if tokens[i].isupper() and len(low) > 1 and not all_caps:
             continue
         # A capitalised word inside a sentence that is not a common word is a proper name, which keeps its V and
         # initial l-, Convenção p. 15 and 17. Place names with a Mirandese form are in the word list: Lisboua.
@@ -407,6 +500,12 @@ def translate(text: str) -> str:
             out[i] = _case(tokens[i], rules(low, name=True))
             continue
         out[i] = _case(tokens[i], word(low))
+    # A one-letter capital reads as a word in a line of capitals: É is YE there, and Ye in a mixed-case line.
+    if len(words) > 1 and all_caps:
+        for i in words:
+            if len(tokens[i]) == 1:
+                out[i] = out[i].upper()
+    _article_gender(tokens, out, words)
     return _elide("".join(out))
 
 
@@ -431,9 +530,12 @@ def _muito(tokens, words, n):
     return "mui"
 
 
+SENTENCE_START = {".", "!", "?", "…", ":", "«", '"', "“", "—"}
+
+
 def _starts_sentence(tokens, i):
-    before = [t for t in tokens[:i] if not t.isspace()]
-    return not before or before[-1] in {".", "!", "?", "…", ":", "«", '"', "“", "—"}
+    before = next((t for t in reversed(tokens[:i]) if not t.isspace()), None)
+    return before is None or before in SENTENCE_START
 
 
 def _preposition(tokens, i, nxt):

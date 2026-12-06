@@ -1,0 +1,132 @@
+# Articles and gender
+<!-- agent-hint
+covers: the article forms, the contractions, the gender rule and title case
+source: pt2mirandese/__init__.py:CLOSED, ARTICLE_AFTER, ARTICLE_FORMS, NOUN_GENDER, PLURAL_AFTER_ARTICLE, _article_gender
+generated: no
+verify: python3 -c "from pt2mirandese import translate as t; assert t('Ela foi com o irmão para a escola.')=='Eilha fui cul armano pa la scola.'"
+see: evaluation.md
+-->
+
+## Definite articles
+
+| Portuguese | Mirandese |
+| --- | --- |
+| o | l |
+| a | la |
+| os | ls |
+| as | las |
+
+## Contractions
+
+| Portuguese | Mirandese |
+| --- | --- |
+| ao, à, aos, às | al, a la, als, a las |
+| do, da, dos, das | de l, de la, de ls, de las |
+| no, na, nos, nas | ne l, na, ne ls, nas |
+| pelo, pela, pelos, pelas | pul, pula, puls, pulas |
+| com o, com a, com os, com as | cul, cula, culs, culas |
+| para o, para a, para os, para as | pa l, pa la, pa ls, pa las |
+| num, numa, nuns, numas | nun, nua, nuns, nuas |
+| dum, duma, duns, dumas | dun, dua, duns, duas |
+| de um, de uma | dun, dua |
+| em um, em uma | nun, nua |
+
+*la*, *l* and *de* elide before an unaccented vowel or *h* (*l'alma*, *l'home*), but not before a capital.
+Before an accented vowel they keep the full form: *la época*, *l único*, *de África*. Before an accented vowel, the Mirandese side of the gold sets has 4,428 full forms and 30 elided forms. The three `wikimedia_*.tsv` files alone, which hold sentences that editors translated before machine drafts arrived, have 261 full forms and 4 elided forms.
+
+## The article agrees with the Mirandese noun
+
+Mirandese noun gender follows the ending: *-o* is masculine and *-a* is feminine. Sometimes the word list gives a Mirandese noun whose ending has the other gender than the Portuguese noun. Then the article changes to agree with the Mirandese noun. The same change applies to a contraction that ends in an article.
+
+```python
+>>> translate("O solo é bom.")
+'La tierra ye buono.'
+>>> translate("A criança brinca.")
+'L nino gaie.'
+>>> translate("Do solo.")
+'De la tierra.'
+>>> translate("No solo.")
+'Na tierra.'
+>>> translate("Pelo solo.")
+'Pula tierra.'
+>>> translate("Com o solo.")
+'Cula tierra.'
+>>> translate("Ao solo.")
+'A la tierra.'
+```
+
+The rule changes the article only when both nouns end in *-o* or *-a* (or *-os*, *-as* in the plural) and the two endings differ. Otherwise the article stays.
+
+### Nouns with a fixed gender
+
+Some nouns have an ending that does not show the gender. A native speaker gives the gender of these nouns:
+
+| Mirandese noun | Gender |
+| --- | --- |
+| fin | feminine |
+| calor | feminine |
+| nariç, narizes | feminine |
+| árble | masculine |
+| quelor | masculine |
+| delor | masculine |
+
+```python
+>>> translate("Vi o fim do filme.")
+'Bi la fin de l filme.'
+>>> translate("A dor passou.")
+'L delor passou.'
+```
+
+After an article, *nariç* becomes the plural *narizes*, and the article becomes plural too:
+
+```python
+>>> translate("O nariz dói.")
+'Las narizes duole.'
+```
+
+## Articles before given names
+
+A given name in `data/names.txt` takes no article. The contraction keeps only its preposition:
+
+| Portuguese | Mirandese |
+| --- | --- |
+| o, a | (no word) |
+| do, da | de |
+| no, na | an |
+| ao, à | a |
+| pelo, pela | por |
+| com o, com a | cun |
+
+```python
+>>> translate("A casa da Maria.")
+'La casa de Marie.'
+>>> translate("Falei com o Virgílio.")
+'Falei cun Virgílio.'
+```
+
+*a* before a name that does not end in *-a* is the preposition, and stays *a*:
+
+```python
+>>> translate("Dedicados a Symmachus.")
+'Dedicados a Symmachus.'
+```
+
+## Title case
+
+`translate` sets an internal `title_case` flag when the line has two words or more and each word starts with a capital, as in a heading. It is not an argument: the caller cannot set it.
+
+In title case, a word that is a given name and also a common noun in `data/lexicon.tsv` is the noun. The article before it stays an article. *Dor* is a given name in `data/names.txt`:
+
+```python
+>>> translate("Escrevi à Dor.")
+'Screbi a Delor.'
+>>> translate("À Dor")
+'Al Delor'
+>>> translate("A Casa da Maria")
+'La Casa de Marie'
+```
+
+In the sentence, *Dor* is a name and *à* becomes *a*. In the heading, *Dor* is the noun *delor*, so *à* becomes *al*, the masculine form for *delor*. A name that is not in the word list, such as *Maria*, still drops its article in title case.
+
+---
+[← How it works](how-it-works.md) · [Home](index.md) · [Evaluation →](evaluation.md)
