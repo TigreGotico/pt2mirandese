@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.6a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.6a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.5a3...0.0.6a1)
+
+**Merged pull requests:**
+
+- fix: pass handles and tags through, keep capitals in capitals lines [\#45](https://github.com/TigreGotico/pt2mirandese/pull/45) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a3](https://github.com/TigreGotico/pt2mirandese/tree/0.0.5a3) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.5a2...0.0.5a3)
