@@ -17,7 +17,7 @@ import plot_scores
 
 RESULTS = json.loads((ROOT / "bench" / "results.json").read_text(encoding="utf-8"))
 PAGE = (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")
-#: wikipedia_mined.tsv takes 4 minutes to score, so the fresh run leaves it out.
+#: wikipedia_mined.tsv takes about 80 s to score, so the fresh run leaves it out.
 FAST = evaluate.SETS[:4]
 
 
@@ -62,7 +62,7 @@ def test_a_fresh_run_gives_the_result_file():
 
 @pytest.mark.slow
 def test_a_fresh_run_gives_the_wikipedia_mined_row():
-    # About 4 minutes. A process of its own: results() empties the word lists.
+    # About 80 s. A process of its own: results() empties the word lists.
     code = "import json, sys, evaluate; print(json.dumps(evaluate.results(sys.argv[1:])))"
     out = subprocess.run([sys.executable, "-c", code, "wikipedia_mined.tsv"],
                          cwd=ROOT / "scripts", capture_output=True, text=True, check=True).stdout
@@ -91,3 +91,18 @@ def test_each_figure_holds_the_data_of_the_result_file(name, plot):
     assert f"![{plot.alt(stored)}](img/{name}.png)" in PAGE
     assert f"`img/plot_{name}.py` makes this figure from `bench/results.json`." in PAGE
     assert (ROOT / "docs" / "img" / f"{name}.png").stat().st_size > 0
+
+
+def test_the_scores_alt_text_claims_only_what_the_data_shows():
+    d = plot_scores.data()
+    d["chrf2"]["Full system"][0] = 0.0
+    assert "above the copy on 4 of 5 sets and the rules alone on 4 of 5 sets" in plot_scores.alt(d)
+    assert "on every set" not in plot_scores.alt(d)
+
+
+def test_the_madlad_alt_text_claims_only_what_the_data_shows():
+    d = plot_madlad.data()
+    d["chrf2"]["Full system"][d["sets"].index("tatoeba.tsv")] = 40.0
+    assert plot_madlad.alt(d) == (
+        "chrF2 of MADLAD against the full system: the full system is ahead on 3 of 4 sets; "
+        "on convencao.tsv MADLAD scores 55.9 and the full system 96.1.")
