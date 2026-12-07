@@ -5,9 +5,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "docs" / "img"))
 import evaluate
+import plot_held_out
+import plot_madlad
+import plot_scores
 
 RESULTS = json.loads((ROOT / "bench" / "results.json").read_text(encoding="utf-8"))
 PAGE = (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")
@@ -54,6 +60,15 @@ def test_a_fresh_run_gives_the_result_file():
     assert json.loads(out) == {name: RESULTS[name] for name in FAST}
 
 
+@pytest.mark.slow
+def test_a_fresh_run_gives_the_wikipedia_mined_row():
+    # About 4 minutes. A process of its own: results() empties the word lists.
+    code = "import json, sys, evaluate; print(json.dumps(evaluate.results(sys.argv[1:])))"
+    out = subprocess.run([sys.executable, "-c", code, "wikipedia_mined.tsv"],
+                         cwd=ROOT / "scripts", capture_output=True, text=True, check=True).stdout
+    assert json.loads(out) == {"wikipedia_mined.tsv": RESULTS["wikipedia_mined.tsv"]}
+
+
 def test_the_page_holds_the_three_tables_of_the_result_file():
     assert evaluate.scores_table(RESULTS) in PAGE
     assert evaluate.held_out_table(RESULTS) in PAGE
@@ -67,3 +82,12 @@ def test_the_numbers_in_the_text_of_the_page_are_those_of_the_result_file():
                 f"| {r['full']['exact']:.3f} | {r['full']['chrf2']:.1f} |") in PAGE
     assert f"there the translator scores {RESULTS['tatoeba.tsv']['full']['chrf2']:.1f}:" in PAGE
     assert PAGE.count(f"the {RESULTS['wikipedia_mined.tsv']['rows']:,} rows of `wikipedia_mined.tsv`") == 1
+
+
+@pytest.mark.parametrize("name, plot", [("scores", plot_scores), ("held_out", plot_held_out), ("madlad", plot_madlad)])
+def test_each_figure_holds_the_data_of_the_result_file(name, plot):
+    stored = json.loads((ROOT / "docs" / "img" / f"{name}.json").read_text(encoding="utf-8"))
+    assert stored == plot.data()
+    assert f"![{plot.alt(stored)}](img/{name}.png)" in PAGE
+    assert f"`img/plot_{name}.py` makes this figure from `bench/results.json`." in PAGE
+    assert (ROOT / "docs" / "img" / f"{name}.png").stat().st_size > 0
