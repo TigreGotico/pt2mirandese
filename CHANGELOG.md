@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.6a2](https://github.com/TigreGotico/pt2mirandese/tree/0.0.6a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.6a1...0.0.6a2)
+
+**Merged pull requests:**
+
+- docs: plot above each score table, slow test for the wikipedia\_mined row [\#48](https://github.com/TigreGotico/pt2mirandese/pull/48) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.6a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.6a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.5a3...0.0.6a1)
