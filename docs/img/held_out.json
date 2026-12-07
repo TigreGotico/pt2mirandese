@@ -1,0 +1,14 @@
+{
+ "word_lists": [
+  "None: the rules alone",
+  "Learned without the test sentences",
+  "Learned from every file",
+  "MADLAD"
+ ],
+ "chrf2": [
+  87.2,
+  94.4,
+  94.8,
+  89.0
+ ]
+}

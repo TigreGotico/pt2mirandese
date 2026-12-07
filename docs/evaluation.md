@@ -2,7 +2,7 @@
 <!-- agent-hint
 covers: the gold sets, the scores and the exact command that prints each one
 source: scripts/evaluate.py; bench/results.json; gold/README.md; bench/madlad/
-generated: no for the page. scripts/evaluate.py --write bench/results.json writes the result file and prints the two score tables.
+generated: no for the page. scripts/evaluate.py --write bench/results.json writes the result file and prints the two score tables. The figures in img/ come from img/plot_*.py and bench/results.json.
 verify: python3 -m pytest -q tests/test_results.py
 see: sources.md
 -->
@@ -28,6 +28,10 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/conven
 
 The table holds the values of `bench/results.json`. The full-system columns are the scores of `scripts/evaluate.py` on the gold files. The rules-alone columns are the scores of the same command with `--no-lexicon`. That option switches off the learned lexicon, the Convenção word list and the learned verbs (`scripts/evaluate.py`). The native word list (`native.tsv`), the `lh` list (`lh.tsv`), the names (`names.txt`) and the common words (`common.txt`) stay loaded.
 
+![chrF2 by set: the full system scores from 63.5 on tatoeba.tsv to 96.1 on convencao.tsv, above the copy and the rules alone on every set.](img/scores.png)
+
+`img/plot_scores.py` makes this figure from `bench/results.json`.
+
 | Set | Rows | Copy: chrF2 | Rules alone: exact | Rules alone: chrF2 | Full system: exact | Full system: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `wikimedia_test.tsv` | 1,489 | 62.4 | 0.076 | 87.2 | 0.376 | 94.8 |
@@ -48,6 +52,10 @@ The first command scores every set with each system, writes the result file and 
 The word lists of the package learn from every file in `gold/`, the test files included. So the full-system columns show how well the lists fit the data they come from, and they are not a held-out score. Mirandese text is scarce, and the translator is meant to make synthetic training data for a later translation model, so the package uses all the parallel text there is.
 
 For a held-out score, `scripts/learn_lexicon.py` learns the corpus list again without the test sentences. It leaves out each pair, in each gold file, whose Portuguese or Mirandese sentence is in `wikimedia_test.tsv`, and writes `bench/lexicon_without_test.tsv`. `scripts/evaluate.py --lexicon` then scores the test file with that list and with no verb list, because the verb list comes from the corpus list and the gold files.
+
+![chrF2 on wikimedia_test.tsv: 87.2 for the rules alone, 94.4 with word lists learned without the test sentences, 94.8 with word lists learned from every file, 89.0 for MADLAD.](img/held_out.png)
+
+`img/plot_held_out.py` makes this figure from `bench/results.json`.
 
 | Word lists on `wikimedia_test.tsv` | Exact | chrF2 |
 | :--- | ---: | ---: |
@@ -88,6 +96,10 @@ The test split and the Wikipedia files that the list learns from hold text of th
 ## Other systems
 
 Two other Portuguese to Mirandese systems exist. MADLAD-400 3B (Google, Apache-2.0) is the model that MinT, the Wikimedia translation service, serves for this pair. [tradutor_pertues_mirandes](https://github.com/guillaumeperes/tradutor_pertues_mirandes) is a rule-based translator in JavaScript, with no licence file. Apertium has no Mirandese pair. This page compares pt2mirandese with MADLAD only. `scripts/baselines.py` runs the CTranslate2 build `santhosh/madlad400-3b-ct2` on the CPU in int8, with greedy decoding, and writes `bench/madlad/`.
+
+![chrF2 of MADLAD against the full system: the full system is ahead on every set, by 5.8 to 40.2 points; on convencao.tsv MADLAD scores 55.9 and the full system 96.1.](img/madlad.png)
+
+`img/plot_madlad.py` makes this figure from `bench/results.json`.
 
 | Set | MADLAD: exact | MADLAD: chrF2 |
 | :--- | ---: | ---: |
