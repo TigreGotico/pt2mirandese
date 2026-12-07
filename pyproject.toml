@@ -40,5 +40,8 @@ version = {attr = "pt2mirandese.version.VERSION_STR"}
 [tool.setuptools.package-data]
 pt2mirandese = ["data/*.tsv", "data/*.txt"]
 
+[tool.pytest.ini_options]
+markers = ["slow: scores a whole gold set, minutes long"]
+
 [tool.ruff]
 line-length = 120
