@@ -20,9 +20,14 @@ def data():
 def alt(d):
     gaps = [f - m for f, m in zip(d["chrf2"]["Full system"], d["chrf2"]["MADLAD"])]
     i = max(range(len(gaps)), key=gaps.__getitem__)
-    return (f"chrF2 of MADLAD against the full system: the full system is ahead on every set, "
-            f"by {min(gaps):.1f} to {gaps[i]:.1f} points; on {d['sets'][i]} MADLAD scores "
-            f"{d['chrf2']['MADLAD'][i]:.1f} and the full system {d['chrf2']['Full system'][i]:.1f}.")
+    ahead = sum(g > 0 for g in gaps)
+    if ahead == len(gaps):
+        lead = f"ahead on every set, by {min(gaps):.1f} to {gaps[i]:.1f} points"
+    else:
+        lead = f"ahead on {ahead} of {len(gaps)} sets"
+    return (f"chrF2 of MADLAD against the full system: the full system is {lead}; "
+            f"on {d['sets'][i]} MADLAD scores {d['chrf2']['MADLAD'][i]:.1f} "
+            f"and the full system {d['chrf2']['Full system'][i]:.1f}.")
 
 
 def draw(fig, theme, d):

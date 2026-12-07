@@ -17,10 +17,18 @@ def data():
 
 
 def alt(d):
-    top = max(range(len(d["sets"])), key=lambda i: d["chrf2"]["Full system"][i])
-    low = min(range(len(d["sets"])), key=lambda i: d["chrf2"]["Full system"][i])
-    return (f"chrF2 by set: the full system scores from {d['chrf2']['Full system'][low]:.1f} on {d['sets'][low]} "
-            f"to {d['chrf2']['Full system'][top]:.1f} on {d['sets'][top]}, above the copy and the rules alone on every set.")
+    full, copy, rules = d["chrf2"]["Full system"], d["chrf2"]["Copy"], d["chrf2"]["Rules alone"]
+    n = len(d["sets"])
+    top = max(range(n), key=lambda i: full[i])
+    low = min(range(n), key=lambda i: full[i])
+    above_copy = sum(f > c for f, c in zip(full, copy))
+    above_rules = sum(f > r for f, r in zip(full, rules))
+    if above_copy == above_rules == n:
+        claim = "above the copy and the rules alone on every set"
+    else:
+        claim = f"above the copy on {above_copy} of {n} sets and the rules alone on {above_rules} of {n} sets"
+    return (f"chrF2 by set: the full system scores from {full[low]:.1f} on {d['sets'][low]} "
+            f"to {full[top]:.1f} on {d['sets'][top]}, {claim}.")
 
 
 def draw(fig, theme, d):
