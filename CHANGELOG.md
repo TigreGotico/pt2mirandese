@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.7a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.7a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.6a2...0.0.7a1)
+
+**Merged pull requests:**
+
+- fix: compute the claims in the figure alt texts [\#50](https://github.com/TigreGotico/pt2mirandese/pull/50) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.6a2](https://github.com/TigreGotico/pt2mirandese/tree/0.0.6a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.6a1...0.0.6a2)
