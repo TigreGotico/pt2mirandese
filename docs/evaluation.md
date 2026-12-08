@@ -26,7 +26,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/conven
 
 ## Scores
 
-The table holds the values of `bench/results.json`. The full-system columns are the scores of `scripts/evaluate.py` on the gold files. The rules-alone columns are the scores of the same command with `--no-lexicon`. That option switches off the learned lexicon, the Convenção word list and the learned verbs (`scripts/evaluate.py`). The native word list (`native.tsv`), the `lh` list (`lh.tsv`), the names (`names.txt`) and the common words (`common.txt`) stay loaded.
+The table holds the values of `bench/results.json`. The full-system columns are the scores of `scripts/evaluate.py` on the gold files. The rules-alone columns are the scores of the same command with `--no-lexicon`. That option switches off every word list in `pt2mirandese/data/`: the corpus and dictionary lexicon, the Convenção word list, the verbs, the native word list, the `lh` list, the names and the common words (`scripts/evaluate.py`).
 
 ![chrF2 by set: the full system scores from 63.5 on tatoeba.tsv to 96.1 on convencao.tsv, above the copy and the rules alone on every set.](img/scores.png)
 
@@ -34,11 +34,11 @@ The table holds the values of `bench/results.json`. The full-system columns are 
 
 | Set | Rows | Copy: chrF2 | Rules alone: exact | Rules alone: chrF2 | Full system: exact | Full system: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `wikimedia_test.tsv` | 1,489 | 62.4 | 0.076 | 87.2 | 0.376 | 94.8 |
-| `wikimedia_dev.tsv` | 493 | 62.0 | 0.093 | 86.7 | 0.379 | 94.3 |
-| `tatoeba.tsv` | 35 | 35.1 | 0.229 | 49.9 | 0.486 | 63.5 |
-| `convencao.tsv` | 76 | 36.5 | 0.711 | 74.1 | 0.987 | 96.1 |
-| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.035 | 82.7 | 0.249 | 91.2 |
+| `wikimedia_test.tsv` | 1,489 | 62.4 | 0.084 | 87.4 | 0.376 | 94.8 |
+| `wikimedia_dev.tsv` | 493 | 62.0 | 0.099 | 86.8 | 0.379 | 94.3 |
+| `tatoeba.tsv` | 35 | 35.1 | 0.229 | 50.1 | 0.486 | 63.5 |
+| `convencao.tsv` | 76 | 36.5 | 0.697 | 73.4 | 0.987 | 96.1 |
+| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.036 | 82.6 | 0.249 | 91.2 |
 
 ```bash
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py --write bench/results.json
@@ -53,13 +53,13 @@ The word lists of the package learn from every file in `gold/`, the test files i
 
 For a held-out score, `scripts/learn_lexicon.py` learns the corpus list again without the test sentences. It leaves out each pair, in each gold file, whose Portuguese or Mirandese sentence is in `wikimedia_test.tsv`, and writes `bench/lexicon_without_test.tsv`. `scripts/evaluate.py --lexicon` then scores the test file with that list and with no verb list, because the verb list comes from the corpus list and the gold files.
 
-![chrF2 on wikimedia_test.tsv: 87.2 for the rules alone, 94.4 with word lists learned without the test sentences, 94.8 with word lists learned from every file, 89.0 for MADLAD.](img/held_out.png)
+![chrF2 on wikimedia_test.tsv: 87.4 for the rules alone, 94.4 with word lists learned without the test sentences, 94.8 with word lists learned from every file, 89.0 for MADLAD.](img/held_out.png)
 
 `img/plot_held_out.py` makes this figure from `bench/results.json`.
 
 | Word lists on `wikimedia_test.tsv` | Exact | chrF2 |
 | :--- | ---: | ---: |
-| None: the rules alone | 0.076 | 87.2 |
+| None: the rules alone | 0.084 | 87.4 |
 | Learned without the test sentences, no verb list | 0.347 | 94.4 |
 | Learned from every file | 0.376 | 94.8 |
 | MADLAD | 0.144 | 89.0 |

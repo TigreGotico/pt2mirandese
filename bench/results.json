@@ -18,8 +18,8 @@
    "chrf2": 94.4
   },
   "rules": {
-   "exact": 0.076,
-   "chrf2": 87.2
+   "exact": 0.084,
+   "chrf2": 87.4
   }
  },
  "wikimedia_dev.tsv": {
@@ -37,8 +37,8 @@
    "chrf2": 88.4
   },
   "rules": {
-   "exact": 0.093,
-   "chrf2": 86.7
+   "exact": 0.099,
+   "chrf2": 86.8
   }
  },
  "tatoeba.tsv": {
@@ -57,7 +57,7 @@
   },
   "rules": {
    "exact": 0.229,
-   "chrf2": 49.9
+   "chrf2": 50.1
   }
  },
  "convencao.tsv": {
@@ -75,8 +75,8 @@
    "chrf2": 55.9
   },
   "rules": {
-   "exact": 0.711,
-   "chrf2": 74.1
+   "exact": 0.697,
+   "chrf2": 73.4
   }
  },
  "wikipedia_mined.tsv": {
@@ -90,8 +90,8 @@
    "chrf2": 91.2
   },
   "rules": {
-   "exact": 0.035,
-   "chrf2": 82.7
+   "exact": 0.036,
+   "chrf2": 82.6
   }
  }
 }
