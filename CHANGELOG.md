@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.9a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.9a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.8a1...0.0.9a1)
+
+**Merged pull requests:**
+
+- fix: check every row of rules/citations.tsv in verify\_citations.py [\#54](https://github.com/TigreGotico/pt2mirandese/pull/54) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.8a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.8a1) (2026-12-10)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.7a1...0.0.8a1)
