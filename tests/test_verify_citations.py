@@ -23,13 +23,13 @@ def row(rid, page, quote, source="Convenção 1999"):
 def test_all_rows_pass(tmp_path):
     out = run(tmp_path, [row("R1", "17", "O som [v] não existe em mirandês."), row("R2", "18;17", "não existe"),
                          row("R3", "5", "any", source="Vasconcelos 1900 vol. I")])
-    assert "3 rows in, 3 checked, 0 failed" in out.stdout
+    assert "3 rows in, 2 quote-checked, 1 presence-only, 0 failed" in out.stdout
 
 
 def test_removed_quote_fails(tmp_path):
     out = run(tmp_path, [row("R1", "17", "O som [v] não existe em mirandês."), row("R2", "17", "")])
     assert out.returncode == 1
-    assert "2 rows in, 2 checked, 1 failed" in out.stdout
+    assert "2 rows in, 2 quote-checked, 0 presence-only, 1 failed" in out.stdout
     assert "R2: no page or no quote" in out.stdout
 
 
@@ -44,4 +44,5 @@ def test_default_tsv_is_the_repo_file(tmp_path):
     text = tmp_path / "empty.txt"
     text.write_text("", encoding="utf-8")
     out = subprocess.run([sys.executable, str(SCRIPT), str(text)], capture_output=True, text=True)
-    assert f"{len(rows)} rows in, {len(rows)} checked" in out.stdout
+    quoted = sum("\tConvenção 1999\t" in r for r in rows)
+    assert f"{len(rows)} rows in, {quoted} quote-checked, {len(rows) - quoted} presence-only" in out.stdout

@@ -46,7 +46,8 @@ def check_rows(page_text, tsv=TSV):
             row_pages = {int(p) for p in row["pdf_page"].split(";")}
             if not any(fold(row["quote"]) in page_text.get(p, "") for p in row_pages):
                 failed.append(f"{row['id']}: quote not on p. {row['pdf_page']}")
-    print(f"{len(rows)} rows in, {len(rows)} checked, {len(failed)} failed")
+    quoted = sum(row["source"] == "Convenção 1999" for row in rows)
+    print(f"{len(rows)} rows in, {quoted} quote-checked, {len(rows) - quoted} presence-only, {len(failed)} failed")
     for f in failed:
         print("  ", f)
     return failed
