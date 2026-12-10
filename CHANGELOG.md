@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.8a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.8a1) (2026-12-10)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.7a1...0.0.8a1)
+
+**Merged pull requests:**
+
+- fix: --no-lexicon switches off every word list in data/ [\#52](https://github.com/TigreGotico/pt2mirandese/pull/52) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.7a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.7a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.6a2...0.0.7a1)
