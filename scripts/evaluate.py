@@ -11,11 +11,15 @@ normalisation. chrF2 is corpus chrF from sacrebleu against the main reference.
 import argparse
 import csv
 import json
+import re
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 from sacrebleu.metrics import CHRF
 
-from pt2mirandese import CONVENCAO, LEXICON, LEXICON_VERB, _load, translate
+import pt2mirandese
+from pt2mirandese import (COMMON, CONVENCAO, LEXICON, LEXICON_VERB, LH, NAMES, NATIVE, NATIVE_VERB, _load,
+                          translate)
 
 
 def norm(s):
@@ -41,10 +45,21 @@ def saved_hyps(directory, name, rows):
     return [saved[r["id"]] for r in rows]
 
 
+@contextmanager
 def no_lexicon():
-    LEXICON.clear()
-    CONVENCAO.clear()
-    LEXICON_VERB.clear()
+    """Empty every word list in data/ for the body of the block, then put them back."""
+    lists = (LEXICON, CONVENCAO, LEXICON_VERB, NATIVE, NATIVE_VERB, LH, NAMES, COMMON)
+    saved = [x.copy() for x in lists]
+    lh_verb = pt2mirandese.LH_VERB
+    for x in lists:
+        x.clear()
+    pt2mirandese.LH_VERB = re.compile("(?!)")
+    try:
+        yield
+    finally:
+        for x, old in zip(lists, saved):
+            x.update(old)
+        pt2mirandese.LH_VERB = lh_verb
 
 
 def corpus_list(path):
@@ -79,9 +94,9 @@ def results(sets=SETS):
     if HELD_OUT in gold:
         corpus_list(HELD_OUT_LIST)
         out[HELD_OUT]["held_out"] = cell(HELD_OUT, [translate(r["pt"]) for r in gold[HELD_OUT]])
-    no_lexicon()
-    for name, rows in gold.items():
-        out[name]["rules"] = cell(name, [translate(r["pt"]) for r in rows])
+    with no_lexicon():
+        for name, rows in gold.items():
+            out[name]["rules"] = cell(name, [translate(r["pt"]) for r in rows])
     return out
 
 
@@ -131,21 +146,20 @@ def main():
     if not args.gold:
         ap.error("give a gold file, or --write FILE")
     name = Path(args.hyps).name if args.hyps else "pt2mirandese"
-    if args.no_lexicon:
-        no_lexicon()
     if args.lexicon:
         corpus_list(args.lexicon)
-    print(f"| Set | Rows | Copy exact | Copy chrF2 | {name} exact | {name} chrF2 |\n| --- | ---: | ---: | ---: | ---: | ---: |")
-    for path in args.gold:
-        rows = read(path)
-        hyps = saved_hyps(args.hyps, Path(path).name, rows) if args.hyps else [translate(r["pt"]) for r in rows]
-        (ce, cc), (re_, rc) = score(rows, [r["pt"] for r in rows]), score(rows, hyps)
-        print(f"| {Path(path).name} | {len(rows)} | {ce:.3f} | {cc:.1f} | {re_:.3f} | {rc:.1f} |")
-        shown = 0
-        for h, r in zip(hyps, rows):
-            if shown < args.errors and norm(h) not in refs(r):
-                print(f"{r['id']}\n  pt  {r['pt']}\n  ref {r['mwl']}\n  hyp {h}")
-                shown += 1
+    with no_lexicon() if args.no_lexicon else nullcontext():
+        print(f"| Set | Rows | Copy exact | Copy chrF2 | {name} exact | {name} chrF2 |\n| --- | ---: | ---: | ---: | ---: | ---: |")
+        for path in args.gold:
+            rows = read(path)
+            hyps = saved_hyps(args.hyps, Path(path).name, rows) if args.hyps else [translate(r["pt"]) for r in rows]
+            (ce, cc), (re_, rc) = score(rows, [r["pt"] for r in rows]), score(rows, hyps)
+            print(f"| {Path(path).name} | {len(rows)} | {ce:.3f} | {cc:.1f} | {re_:.3f} | {rc:.1f} |")
+            shown = 0
+            for h, r in zip(hyps, rows):
+                if shown < args.errors and norm(h) not in refs(r):
+                    print(f"{r['id']}\n  pt  {r['pt']}\n  ref {r['mwl']}\n  hyp {h}")
+                    shown += 1
 
 
 if __name__ == "__main__":
