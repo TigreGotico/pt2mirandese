@@ -4,7 +4,7 @@
 
 The Convenção PDF prints no page numbers, so every page is a PDF page.
 
-`scripts/verify_citations.py` checks that each form the code quotes after "Convenção p. N:" occurs on that page. It needs the text of the Convenção with page markers, which this repository does not hold, because the Convenção states no licence:
+`scripts/verify_citations.py` checks that each form the code quotes after "Convenção p. N:" occurs on that page, and that each row of `citations.tsv` has a page and a quote that occurs on that page. It needs the text of the Convenção with page markers, which this repository does not hold, because the Convenção states no licence:
 
 ```bash
 python scripts/verify_citations.py convencao1999_text.txt
