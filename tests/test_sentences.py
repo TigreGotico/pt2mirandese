@@ -268,3 +268,15 @@ def test_a_before_a_place_after_foram_is_a_preposition():
     out = translate("foram a Lisboa")
     assert out.startswith("fúrun a ")
     assert " la " not in out
+
+
+def test_a_stays_the_article_before_a_name_of_several_words_and_an_infinitive():
+    assert translate("voltou a Câmara Municipal a decidir").startswith("boltou la Cámara Municipal")
+
+
+@pytest.mark.parametrize("pt, out", [
+    ("vou a Rio de Janeiro amanhã", "bou a Riu de Janeiro manhana"),
+    ("chegou a Nova Iorque.", "chegou a Nuoba Iorque."),
+])
+def test_a_stays_the_preposition_before_a_place_of_several_words(pt, out):
+    assert translate(pt) == out
