@@ -15,6 +15,7 @@ import csv
 import re
 import sys
 import unicodedata
+from difflib import SequenceMatcher
 from importlib import resources
 
 # Closed classes from the Convenção tables. Articles, Convenção p. 23; un, ũa, p. 19 and 24, written ua as the
@@ -500,6 +501,11 @@ def translate(text: str) -> str:
         # An acronym in mixed-case text stays as it is: TV, IVA, EUA.
         if tokens[i].isupper() and len(low) > 1 and not all_caps:
             continue
+        # The word after Santa or São is part of a name: Santa Tecla keeps Tecla, not boton. A list form that
+        # spells the name differently (Agostinho, Agostico) stays.
+        if (tokens[i][:1].isupper() and not tokens[i].isupper() and low in LEXICON and _follows_saint(tokens, i)
+                and SequenceMatcher(None, low, LEXICON[low]).ratio() < NAME_SPELLING):
+            continue
         # A capitalised word inside a sentence that is not a common word is a proper name, which keeps its V and
         # initial l-, Convenção p. 15 and 17. Place names with a Mirandese form are in the word list: Lisboua.
         if (tokens[i][:1].isupper() and not tokens[i].isupper() and not _starts_sentence(tokens, i)
@@ -538,6 +544,15 @@ def _muito(tokens, words, n):
 
 
 SENTENCE_START = {".", "!", "?", "…", ":", "«", '"', "“", "—"}
+
+
+# A list form below this similarity to the word is another word, not a spelling of the name.
+NAME_SPELLING = 0.5
+SAINT = {"santa", "santo", "santas", "santos", "são"}
+
+
+def _follows_saint(tokens, i):
+    return i >= 2 and tokens[i - 1] == " " and tokens[i - 2][:1].isupper() and tokens[i - 2].lower() in SAINT
 
 
 def _starts_sentence(tokens, i):
