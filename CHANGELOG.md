@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.11a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.11a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.10a1...0.0.11a1)
+
+**Merged pull requests:**
+
+- fix: a name of several words keeps its article unless a place reading is clear [\#58](https://github.com/TigreGotico/pt2mirandese/pull/58) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.10a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.10a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.9a1...0.0.10a1)
