@@ -93,3 +93,18 @@ def test_the_place_list_has_places_and_no_given_name():
     assert not set(PLACES) & NAMES
     assert not {"Maria", "Teresa", "Lima"} & set(PLACES)
     assert {PLACES[n] for n in ("Vitória", "Esperança", "Raposa")} == {"word"}
+
+
+def test_the_place_builder_never_reads_the_held_out_set(monkeypatch):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import build_places
+        import evaluate
+    finally:
+        sys.path.remove(str(ROOT / "scripts"))
+    assert build_places.HELD_OUT == evaluate.HELD_OUT
+    read = []
+    original = Path.read_text
+    monkeypatch.setattr(Path, "read_text", lambda self, *a, **k: read.append(self.name) or original(self, *a, **k))
+    build_places.lower_case_words()
+    assert read and evaluate.HELD_OUT not in read

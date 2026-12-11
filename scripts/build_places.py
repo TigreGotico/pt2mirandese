@@ -22,6 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 LOWER_MIN = 2
+#: The held-out set of scripts/evaluate.py: its Portuguese side must not shape the list.
+HELD_OUT = "wikimedia_test.tsv"
 ENDPOINT = "https://query.wikidata.org/sparql"
 CLASSES = {
     "countries": "wdt:P31 wd:Q6256",
@@ -43,10 +45,10 @@ def query(selector):
 
 
 def lower_case_words():
-    """Counts of every lower-case and every capitalised word on the Portuguese side of the gold files."""
+    """Counts of every lower-case and every capitalised word on the Portuguese side of the gold files, bar the held-out set."""
     counts, capitals = Counter(), Counter()
     for path in sorted((ROOT / "gold").glob("*.tsv")):
-        if path.name != "cx_mint_era.tsv":
+        if path.name not in ("cx_mint_era.tsv", HELD_OUT):
             for r in csv.DictReader(path.read_text(encoding="utf-8").splitlines(), delimiter="\t"):
                 counts.update(re.findall(r"(?<![\w-])[a-zà-ÿ]+(?![\w-])", r["pt"]))
                 capitals.update(re.findall(r"(?<![\w-])[A-ZÀ-Ý][a-zà-ÿ]+(?![\w-])", r["pt"]))
