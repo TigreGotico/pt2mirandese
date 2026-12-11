@@ -28,7 +28,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/conven
 
 The table holds the values of `bench/results.json`. The full-system columns are the scores of `scripts/evaluate.py` on the gold files. The rules-alone columns are the scores of the same command with `--no-lexicon`. That option switches off every word list in `pt2mirandese/data/`: the corpus and dictionary lexicon, the Convenção word list, the verbs, the native word list, the `lh` list, the names and the common words (`scripts/evaluate.py`).
 
-![chrF2 by set: the full system scores from 63.5 on tatoeba.tsv to 96.1 on convencao.tsv, above the copy and the rules alone on every set.](img/scores.png)
+![chrF2 by set: the full system scores from 63.8 on tatoeba.tsv to 96.1 on convencao.tsv, above the copy and the rules alone on every set.](img/scores.png)
 
 `img/plot_scores.py` makes this figure from `bench/results.json`.
 
@@ -36,9 +36,9 @@ The table holds the values of `bench/results.json`. The full-system columns are 
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `wikimedia_test.tsv` | 1,489 | 62.4 | 0.083 | 87.4 | 0.375 | 94.8 |
 | `wikimedia_dev.tsv` | 493 | 62.0 | 0.097 | 86.8 | 0.377 | 94.3 |
-| `tatoeba.tsv` | 35 | 35.1 | 0.229 | 50.1 | 0.486 | 63.5 |
+| `tatoeba.tsv` | 35 | 35.1 | 0.229 | 50.1 | 0.486 | 63.8 |
 | `convencao.tsv` | 76 | 36.5 | 0.697 | 73.4 | 0.987 | 96.1 |
-| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.036 | 82.6 | 0.249 | 91.2 |
+| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.036 | 82.6 | 0.250 | 91.2 |
 
 ```bash
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py --write bench/results.json
@@ -82,7 +82,7 @@ The test split and the Wikipedia files that the list learns from hold text of th
 
 **One Portuguese side is machine translation.** `gold/wikipedia_backtranslated.tsv` pairs 51,045 Mirandese Wikipedia sentences with Portuguese from Claude Haiku 5.5. Its Mirandese side gives the word list real forms, but its Portuguese side is not a reference, so the table does not score it.
 
-**Encyclopaedic text is most of the data.** Tatoeba holds everyday sentences by other writers, and there the translator scores 63.5: it misses everyday words (*teç* for *pele*, *Adius* for *Tchau*) and idioms.
+**Encyclopaedic text is most of the data.** Tatoeba holds everyday sentences by other writers, and there the translator scores 63.8: it misses everyday words (*teç* for *pele*, *Adius* for *Tchau*) and idioms.
 
 **The corpus does not always follow the Convenção.** Where the two differ, the translator follows the Convenção, and loses exact matches against references that follow the corpus. On `wikimedia_dev.tsv` the printed words, *lh-* and proper names cost 41 of 493 rows together: 227 rows pass with the corpus forms, 186 with the Convenção forms.
 

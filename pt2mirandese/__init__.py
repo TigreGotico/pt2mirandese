@@ -232,13 +232,53 @@ NATIVE_VERB = _verb_table((r["pt"], r["mwl"]) for r in _native if r["kind"] == "
 
 # Given names, which take no article in Mirandese: falei cun Virgílio (scripts/build_names.py).
 NAMES = set((resources.files(__package__) / "data" / "names.txt").read_text(encoding="utf-8").split())
-# A preposition with an article before a name keeps the preposition alone.
-BEFORE_NAME = {"o": "", "a": "", "do": "de", "da": "de", "no": "an", "na": "an", "ao": "a", "à": "a", "pelo": "por",
+# An article before a name stays when the name is the subject: se la Marie chegou (Guedes de Oliveira & Fernández
+# Rei, Isogloss 12(1)/8, p. 12). After a verb of giving or saying the name is the object, and the preposition a stays
+# bare: cumprei a Antonho Grigúiro la caſa (Vasconcellos 1901, II p. 41). A preposition with an article keeps the
+# preposition alone.
+BEFORE_NAME = {"o": "l", "a": "la", "do": "de l", "da": "de la", "no": "an", "na": "an", "ao": "a", "à": "a", "pelo": "por",
                "pela": "por"}
 
 # Capitalised common words, which the proper-name rule leaves to the word list and the rules
 # (scripts/build_common.py).
 COMMON = set((resources.files(__package__) / "data" / "common.txt").read_text(encoding="utf-8").split())
+
+
+_AR = "ar|o|as|a|amos|am|ei|aste|ou|aram|ava|avas|ávamos|avam|ando|ado|e|es|em|emos|arei|ará|arão"
+_ER = "er|o|es|e|emos|em|i|este|eu|eram|ia|ias|íamos|iam|endo|ido|erei|erá"
+_IR = "ir|es|e|imos|em|i|iste|iu|iram|ia|ias|íamos|iam|indo|ido|irei|irá|a|as|amos|am|o"
+# Verbs that take the person as an indirect object, in every person and tense the endings cover. The stems of
+# dar and dizer are irregular and listed whole.
+GIVING = re.compile(
+    r"d(?:ar|ou|ei|eu|este|emos|eram|á|ás|amos|ão|ava|avas|ávamos|avam|ando|ado|arei|ará|arão|ê|ês|em|iz|izer|izes"
+    r"|izemos|izem|isse|isseste|issemos|isseram|izia|izias|iziam|izendo|ito|irei|irá|irão|iga|igo|igas)"
+    r"|(?:pergunt|mostr|envi|compr|cont|ensin|entreg|empr?est|explic|telefon|mand|devolv|pag|pagu|cant)(?:" + _AR + ")"
+    r"|(?:vend|respond|ofere[cç]|escrev|trag)(?:" + _ER + ")"
+    r"|(?:ped|pe[cç])(?:" + _IR + ")"
+    r"|trouxe")
+# A word between the verb and the name that shows another clause.
+CLAUSE_BREAK = {"que", "e", "quando", "se", "porque", "mas", "onde", "como", "ou", "quem", "enquanto"}
+# Feminine given names that do not end in -a.
+FEMININE = {"Beatriz", "Inês", "Isabel", "Raquel", "Carmen", "Mercedes", "Luz", "Ester", "Lurdes", "Dolores"}
+
+
+PLACE_OPENING = {"santa", "santo", "são", "nova", "novo"}
+
+
+def _object_of_giving(tokens, i):
+    """True when a verb of giving or saying stands up to four words before i in the same clause."""
+    seen = 0
+    for t in reversed(tokens[:i]):
+        if t.isspace():
+            continue
+        if not WORD.fullmatch(t) or t.lower() in CLAUSE_BREAK:
+            return False
+        if GIVING.fullmatch(t.lower()):
+            return True
+        seen += 1
+        if seen == 4:
+            return False
+    return False
 
 
 def _lh(w: str) -> str:
@@ -466,7 +506,13 @@ def translate(text: str) -> str:
         name_case = not title_case or tokens[nxt if nxt is not None else i].lower() not in LEXICON
         if low in BEFORE_NAME and nxt == i + 2 and tokens[nxt] in NAMES and name_case:
             # a before a name that does not end in -a is the preposition: dedicados a Symmachus.
-            if low == "a" and not tokens[nxt].endswith("a"):
+            if low == "a" and not tokens[nxt].endswith("a") and tokens[nxt] not in FEMININE:
+                continue
+            if low == "a" and _object_of_giving(tokens, i):
+                continue
+            # Santa Tecla, Nova Iorque: after a verb of motion a name that opens like a place is a place.
+            if (low == "a" and tokens[nxt].lower() in PLACE_OPENING
+                    and MOTION.fullmatch(next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower())):
                 continue
             # a place of several words after a verb of motion: chegou a Nova Iorque. The name starts with a common
             # word and goes on with a word that is no given name, unlike Maria José or Ana Maria.
