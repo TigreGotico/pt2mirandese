@@ -467,8 +467,10 @@ def translate(text: str) -> str:
             # a before a name that does not end in -a is the preposition: dedicados a Symmachus.
             if low == "a" and not tokens[nxt].endswith("a"):
                 continue
-            # a name of several words after a verb of motion is a place: chegou a Nova Iorque.
-            if (low == "a" and tokens[nxt + 1:nxt + 2] == [" "] and tokens[nxt + 2:nxt + 3] and tokens[nxt + 2][:1].isupper()
+            # a place of several words after a verb of motion: chegou a Nova Iorque. The name starts with a common
+            # word and goes on with a word that is no given name, unlike Maria José or Ana Maria.
+            if (low == "a" and tokens[nxt].lower() in COMMON and tokens[nxt + 1:nxt + 2] == [" "]
+                    and tokens[nxt + 2:nxt + 3][:1] and tokens[nxt + 2][:1].isupper() and tokens[nxt + 2] not in NAMES
                     and MOTION.fullmatch(next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower())
                     and _place_ends(tokens, nxt)):
                 continue

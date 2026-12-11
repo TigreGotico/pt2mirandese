@@ -275,6 +275,18 @@ def test_a_stays_the_article_before_a_name_of_several_words_and_an_infinitive():
 
 
 @pytest.mark.parametrize("pt, out", [
+    ("chegou a Maria José", "chegou Marie José"),
+    ("vai a Ana Maria", "bai Ana Marie"),
+    ("voltou a Maria José a cantar", "boltou Marie José a cantar"),
+    ("voltou a Ana Maria.", "boltou Ana Marie."),
+    ("chegou a Maria Silva ontem", "chegou Marie Silba onte"),
+    ("chegou a Ana Rita e o Pedro", "chegou Ana Rita i Pedro"),
+])
+def test_a_before_a_full_personal_name_is_unchanged(pt, out):
+    assert translate(pt) == out
+
+
+@pytest.mark.parametrize("pt, out", [
     ("vou a Rio de Janeiro amanhã", "bou a Riu de Janeiro manhana"),
     ("chegou a Nova Iorque.", "chegou a Nuoba Iorque."),
 ])
