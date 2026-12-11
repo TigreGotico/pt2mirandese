@@ -89,6 +89,6 @@ def test_the_verb_list_is_current(tree):
 
 def test_the_place_list_has_places_and_no_given_name():
     from pt2mirandese import NAMES, PLACES
-    assert {"Lisboa", "Portugal", "Rio de Janeiro", "Miranda do Douro"} <= PLACES
-    assert not PLACES & NAMES
-    assert not {"Maria", "Teresa", "Lima"} & PLACES
+    assert {"Lisboa": "city", "Portugal": "country", "Rio de Janeiro": "city", "Miranda do Douro": "city"}.items() <= PLACES.items()
+    assert not set(PLACES) & NAMES
+    assert not {"Maria", "Teresa", "Lima"} & set(PLACES)

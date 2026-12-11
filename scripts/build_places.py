@@ -1,7 +1,8 @@
 """Write pt2mirandese/data/places.txt: place names in Portuguese spelling, one per line.
 
 The names are the Portuguese labels (pt and pt-BR) of Wikidata items (CC0): countries, municipalities of Portugal and
-Brazil, capital cities and cities of at least 500,000 inhabitants. A name that is also a given name in names.txt is
+Brazil, capital cities and cities of at least 500,000 inhabitants. The second column is "country" or "city"
+(every other class; a name in both is a city). A name that is also a given name in names.txt is
 dropped, because a name in both lists stays ambiguous (Teresa, Vitória). The translator reads a place after a verb
 of motion only when the whole name is in this list.
 
@@ -39,17 +40,21 @@ def query(selector):
 
 def main():
     names = {n.strip() for n in (ROOT / "pt2mirandese" / "data" / "names.txt").read_text(encoding="utf-8").split("\n")}
-    found = set()
+    found = {}
     for label, selector in CLASSES.items():
         got = query(selector)
         print(f"{label}: {len(got)}", file=sys.stderr)
-        found.update(got)
+        kind = "country" if label == "countries" else "city"
+        for n in got:
+            if found.get(n) != "city":
+                found[n] = kind
     places = {n for n in found if NAME.fullmatch(n)}
     ambiguous = sorted(n for n in places if n in names)
     kept = sorted(places - set(ambiguous))
     header = (f"# Place names in Portuguese spelling. Wikidata (CC0), scripts/build_places.py, query run {date.today()}.\n"
-              "# Names that are also given names in names.txt are left out.\n")
-    (ROOT / "pt2mirandese" / "data" / "places.txt").write_text(header + "".join(n + "\n" for n in kept), encoding="utf-8")
+              "# Columns: name, class (city or country). Names that are also given names in names.txt are left out.\n")
+    (ROOT / "pt2mirandese" / "data" / "places.txt").write_text(header + "".join(f"{n}\t{found[n]}\n" for n in kept), encoding="utf-8")
+    print(f"cities={sum(found[n] == 'city' for n in kept)} countries={sum(found[n] == 'country' for n in kept)}", file=sys.stderr)
     print(f"labels={len(found)} well-formed={len(places)} dropped={len(ambiguous)} out={len(kept)}", file=sys.stderr)
     print("dropped:", ", ".join(ambiguous), file=sys.stderr)
 

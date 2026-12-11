@@ -263,8 +263,8 @@ FEMININE = {"Beatriz", "Inês", "Isabel", "Raquel", "Carmen", "Mercedes", "Luz",
 
 
 # Names of countries, municipalities and large cities, Wikidata CC0 (scripts/build_places.py).
-PLACES = {n for n in (resources.files(__package__) / "data" / "places.txt").read_text(encoding="utf-8").split("\n")
-          if n and not n.startswith("#")}
+PLACES = dict(l.split("\t") for l in (resources.files(__package__) / "data" / "places.txt").read_text(encoding="utf-8").split("\n")
+              if l and not l.startswith("#"))
 
 
 def _object_of_giving(tokens, i):
@@ -607,7 +607,8 @@ def _starts_sentence(tokens, i):
 
 # Verb forms that only mean motion. foi, foram and fui are left out: ser shares them (foi a Primeira Guerra Mundial).
 MOTION = re.compile(r"vou|vais|vai|vamos|vão|ir|irei|irá|iremos|irão|cheg\w+|volt\w+|regress\w+|viaj\w+|desloc\w+")
-# Forms that ir shares with ser: a name in the place list after them is a place.
+# Forms that ir shares with ser: a city in the place list after them is a place. A country reads as a predicate
+# (foi a Rússia, em 1889).
 MOTION_OR_SER = re.compile(MOTION.pattern + r"|foi|foram|fui|fomos|foste")
 # A word after the name that shows a subject, a complement or an infinitive, not a place that ends the phrase.
 NAME_CONNECTOR = {"de", "do", "da", "dos", "das"}
@@ -670,7 +671,7 @@ def _preposition(tokens, i, nxt):
     if name[:1].isupper() and not name.isupper():
         if name.lower() not in COMMON and MOTION.fullmatch(before) and _place_ends(tokens, nxt):
             return True
-        if MOTION_OR_SER.fullmatch(before) and _place_name(tokens, nxt) in PLACES and _place_ends(tokens, nxt):
+        if MOTION_OR_SER.fullmatch(before) and PLACES.get(_place_name(tokens, nxt)) == "city" and _place_ends(tokens, nxt):
             return True
     w = name.lower()
     return w in PREP_A_BEFORE or (bool(INFINITIVE.search(w)) and w not in NOUN_IN_R)

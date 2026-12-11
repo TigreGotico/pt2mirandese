@@ -283,6 +283,11 @@ def test_a_stays_the_article_when_the_name_is_not_a_place(pt, start):
     ("foram a Lisboa", "fúrun a Lisboua"),
     ("foi a Lisboa", "fui a Lisboua"),
     ("fomos a Rio de Janeiro.", "fumos a Riu de Janeiro."),
+    ("Galileu foi a Roma para apresentar", "Galileu fui a Roma para apersentar"),
+    ("foi a Rússia, em 1889", "fui la Rússia, an 1889"),
+    ("foram a França e a Inglaterra", "fúrun la Fráncia i la Anglaterra"),
+    ("foi a Portugal em 1934", "fui la Pertual an 1934"),   # a country after foi reads as ser
+    ("vou a Portugal", "bou a Pertual"),
     ("foram a Primeira Guerra Mundial", "fúrun la Purmeira Guerra Mundial"),
     ("vai a Santa Teresa falar", "bai la Santa Teresa falar"),
     ("vai a Santa Tecla", "bai a Santa Tecla"),
