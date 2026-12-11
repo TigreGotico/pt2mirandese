@@ -111,6 +111,17 @@ A given name in `data/names.txt` takes no article. The contraction keeps only it
 'Dedicados a Symmachus.'
 ```
 
+## A place after a verb of motion
+
+*a* before a capitalised name after a verb of motion is the preposition, with no article: *Se fures a Miranda* (Vasconcellos 1901, vol. 2 p. 334). *foi*, *foram*, *fui*, *fomos* and *foste* are also forms of *ser*, so after them *a* is a preposition only when the whole name is in `data/places.txt`. The list holds Portuguese labels of Wikidata (CC0) for countries, capitals, municipalities of Portugal and Brazil, and cities of 500,000 inhabitants or more. A name that is also a given name in `data/names.txt` is left out. `scripts/build_places.py` writes the list.
+
+```python
+>>> translate("Foram a Lisboa.")
+'Fúrun a Lisboua.'
+>>> translate("Foi a Primeira Guerra Mundial.")
+'Fui la Purmeira Guerra Mundial.'
+```
+
 ## Title case
 
 `translate` sets an internal `title_case` flag when the line has two words or more and each word starts with a capital, as in a heading. It is not an argument: the caller cannot set it.

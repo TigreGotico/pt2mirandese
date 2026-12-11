@@ -74,7 +74,7 @@ w = re.sub(r"ário(s?)$", r"airo\1", w)
 
 `rules/citations.tsv` lists the rules of the Convenção with their pages and quotes, and `rules/README.md` explains the columns. `scripts/verify_citations.py` needs the text of the Convenção with page markers, which the repository does not hold.
 
-The other word lists have their own builders: `build_convencao.py`, `build_lh.py`, `build_names.py`, `build_common.py`, `build_wiktionary.py` and `fetch_lhenguabase.py`. Each docstring says what the script reads and writes.
+The other word lists have their own builders: `build_convencao.py`, `build_lh.py`, `build_names.py`, `build_places.py`, `build_common.py`, `build_wiktionary.py` and `fetch_lhenguabase.py`. Each docstring says what the script reads and writes.
 
 ---
 [← Sources](sources.md) · [Home](index.md)

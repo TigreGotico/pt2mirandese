@@ -262,7 +262,9 @@ CLAUSE_BREAK = {"que", "e", "quando", "se", "porque", "mas", "onde", "como", "ou
 FEMININE = {"Beatriz", "Inês", "Isabel", "Raquel", "Carmen", "Mercedes", "Luz", "Ester", "Lurdes", "Dolores"}
 
 
-PLACE_OPENING = {"santa", "santo", "são", "nova", "novo"}
+# Names of countries, municipalities and large cities, Wikidata CC0 (scripts/build_places.py).
+PLACES = {n for n in (resources.files(__package__) / "data" / "places.txt").read_text(encoding="utf-8").split("\n")
+          if n and not n.startswith("#")}
 
 
 def _object_of_giving(tokens, i):
@@ -510,16 +512,13 @@ def translate(text: str) -> str:
                 continue
             if low == "a" and _object_of_giving(tokens, i):
                 continue
-            # Santa Tecla, Nova Iorque: after a verb of motion a name that opens like a place is a place.
-            if (low == "a" and tokens[nxt].lower() in PLACE_OPENING
-                    and MOTION.fullmatch(next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower())):
+            motion = MOTION.fullmatch(next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower())
+            # A name in the place list after a verb of motion is a place: chegou a Nova Iorque, foram a Lisboa.
+            if low == "a" and motion and _place_name(tokens, nxt) in PLACES and _place_ends(tokens, nxt):
                 continue
-            # a place of several words after a verb of motion: chegou a Nova Iorque. The name starts with a common
-            # word and goes on with a word that is no given name, unlike Maria José or Ana Maria.
-            if (low == "a" and tokens[nxt].lower() in COMMON and tokens[nxt + 1:nxt + 2] == [" "]
-                    and tokens[nxt + 2:nxt + 3][:1] and tokens[nxt + 2][:1].isupper() and tokens[nxt + 2] not in NAMES
-                    and MOTION.fullmatch(next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower())
-                    and _place_ends(tokens, nxt)):
+            # Santa Tecla: after a verb of motion a name of a saint that ends the phrase is a place, in the list or not.
+            # A word after it (vai a Santa Teresa falar) shows a subject. Nova Era is a place only in the list.
+            if low == "a" and motion and tokens[nxt].lower() in SAINT and _place_ends(tokens, nxt):
                 continue
             out[i] = _case(tokens[i], BEFORE_NAME[low])
             if not out[i]:
@@ -608,9 +607,34 @@ def _starts_sentence(tokens, i):
 
 # Verb forms that only mean motion. foi, foram and fui are left out: ser shares them (foi a Primeira Guerra Mundial).
 MOTION = re.compile(r"vou|vais|vai|vamos|vão|ir|irei|irá|iremos|irão|cheg\w+|volt\w+|regress\w+|viaj\w+|desloc\w+")
+# Forms that ir shares with ser: a name in the place list after them is a place.
+MOTION_OR_SER = re.compile(MOTION.pattern + r"|foi|foram|fui|fomos|foste")
 # A word after the name that shows a subject, a complement or an infinitive, not a place that ends the phrase.
 NAME_CONNECTOR = {"de", "do", "da", "dos", "das"}
 NOT_AFTER_PLACE = {"a", "o", "as", "os", "de", "do", "da", "dos", "das", "que", "quem"}
+
+
+def _place_name(tokens, i):
+    """The name that starts at i: capitalised words and the connectors between them (Rio de Janeiro)."""
+    words = []
+    k = i
+    while k < len(tokens):
+        if tokens[k].isspace() and words and k + 1 < len(tokens):
+            k += 1
+            continue
+        t = tokens[k]
+        if not WORD.fullmatch(t):
+            break
+        if t[:1].isupper():
+            words.append(t)
+        elif t.lower() in NAME_CONNECTOR and words:
+            words.append(t)
+        else:
+            break
+        k += 1
+    while words and words[-1] in NAME_CONNECTOR:
+        words.pop()
+    return " ".join(words)
 
 
 def _place_ends(tokens, i):
@@ -643,8 +667,10 @@ def _preposition(tokens, i, nxt):
     # the masculine article), Vasconcellos vol. 2 p. 334. Elsewhere a capital also begins a common noun (a Astrologia).
     # The trigger also matches the nouns regresso, chegada and deslocação, which take the same preposition.
     before = next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower()
-    if name[:1].isupper() and not name.isupper() and name.lower() not in COMMON:
-        if MOTION.fullmatch(before) and _place_ends(tokens, nxt):
+    if name[:1].isupper() and not name.isupper():
+        if name.lower() not in COMMON and MOTION.fullmatch(before) and _place_ends(tokens, nxt):
+            return True
+        if MOTION_OR_SER.fullmatch(before) and _place_name(tokens, nxt) in PLACES and _place_ends(tokens, nxt):
             return True
     w = name.lower()
     return w in PREP_A_BEFORE or (bool(INFINITIVE.search(w)) and w not in NOUN_IN_R)

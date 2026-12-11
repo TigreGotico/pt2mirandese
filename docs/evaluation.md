@@ -26,7 +26,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/conven
 
 ## Scores
 
-The table holds the values of `bench/results.json`. The full-system columns are the scores of `scripts/evaluate.py` on the gold files. The rules-alone columns are the scores of the same command with `--no-lexicon`. That option switches off every word list in `pt2mirandese/data/`: the corpus and dictionary lexicon, the Convenção word list, the verbs, the native word list, the `lh` list, the names and the common words (`scripts/evaluate.py`).
+The table holds the values of `bench/results.json`. The full-system columns are the scores of `scripts/evaluate.py` on the gold files. The rules-alone columns are the scores of the same command with `--no-lexicon`. That option switches off every word list in `pt2mirandese/data/`: the corpus and dictionary lexicon, the Convenção word list, the verbs, the native word list, the `lh` list, the names, the places and the common words (`scripts/evaluate.py`).
 
 ![chrF2 by set: the full system scores from 63.8 on tatoeba.tsv to 96.1 on convencao.tsv, above the copy and the rules alone on every set.](img/scores.png)
 
@@ -72,7 +72,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikime
 The second row is the score to quote for unseen encyclopaedic text. Four things still reach it from the test file:
 
 - The rules were tuned on `wikimedia_dev.tsv`, and the test split was read after each round of tuning.
-- `scripts/build_names.py` and `scripts/build_common.py` build `names.txt` and `common.txt` from the Portuguese side of every gold file. Both lists stay loaded.
+- `scripts/build_names.py` and `scripts/build_common.py` build `names.txt` and `common.txt` from the Portuguese side of every gold file. Both lists stay loaded. `scripts/build_places.py` builds `places.txt` from Wikidata (CC0).
 - `scripts/build_wiktionary.py` leaves a word out of `wiktionary.tsv` and `lhenguabase.tsv` when the Portuguese side of the gold files, the test file included, writes it two times or more. The test file can only remove a word from these lists, so this lowers the score.
 - A test sentence that another file holds with a different wording on both sides is not left out. 24 pairs of `wikipedia_mined.tsv` and `wikipedia_backtranslated.tsv` are equal to a test sentence when punctuation and spaces are ignored.
 
