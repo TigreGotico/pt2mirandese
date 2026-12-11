@@ -39,6 +39,12 @@ def test_de_and_que_elide_before_a_lowercase_vowel_only():
     assert translate("o rei de Espanha") == "l rei de Spanha"
 
 
+def test_no_elision_before_an_accented_vowel():
+    # Corpus, mwl side of gold/*.tsv: la, l, de 4,428 against l', d' 30 before an accented vowel.
+    assert translate("a época") == "la época"
+    assert translate("o único") == "l único"
+
+
 def test_enclitic_pronouns_stay_after_the_hyphen():
     # p. 22: dá-me-lo; the indirect and the direct pronoun stay apart.
     assert translate("dá-mo") == "dá-me-lo"
@@ -89,6 +95,21 @@ def test_case_and_template_slots_are_kept():
     assert translate("O {name} vive em Lisboa.") == "L {name} bibe an Lisboua."
 
 
+@pytest.mark.parametrize("pt, mwl", [
+    ("vai a Santa Tecla", "bai a Santa Tecla"),               # a name, not tecla (boton)
+    ("Santa Tecla é bonita", "Santa Tecla ye guapa"),
+    ("Santo Agostinho", "Santo Agostico"),                  # a spelling of the name stays
+])
+def test_word_after_a_saint_is_a_name(pt, mwl):
+    assert translate(pt) == mwl
+
+
+def test_common_noun_is_still_translated():
+    assert translate("Tecla") == "Boton"
+    assert translate("A tecla está partida.") == "La boton stá partida."
+    assert translate("Lisboa é bonita") == "Lisboua ye guapa"
+
+
 def test_each_line_is_translated_on_its_own():
     assert translate("o livro\na casa") == "l lhibro\nla casa"
 
@@ -110,7 +131,7 @@ def test_neologisms_keep_l(pt, mwl):
 
 def test_personal_names_keep_v():
     # Convenção p. 17: proper names keep an official V (Virgílio). Place names in the word list keep their form.
-    assert translate("Falei com o Virgílio e a Vera.") == "Falei cun Virgílio i Vera."
+    assert translate("Falei com o Virgílio e a Vera.") == "Falei cun Virgílio i la Vera."
     assert translate("Vamos a Vimioso.").startswith("Bamos")
 
 
@@ -140,10 +161,10 @@ def test_native_speaker_corrections():
 
 
 def test_a_personal_name_takes_no_article():
-    # A native speaker: names take no article in Mirandese. Places keep theirs.
+    # After cun a name takes no article. As a subject it keeps the article (Isogloss 12(1)/8 p. 12). Places keep theirs.
     assert translate("Falei com o Virgílio.") == "Falei cun Virgílio."
-    assert translate("O João foi à casa da Maria.").startswith("João fui")
-    assert translate("O João foi à casa da Maria.") == "João fui a la casa de Marie."
+    assert translate("O João foi à casa da Maria.").startswith("L João fui")
+    assert translate("O João foi à casa da Maria.") == "L João fui a la casa de la Marie."
     assert "de la Ouropa" in translate("Ele gosta da Europa.")
 
 
@@ -173,12 +194,12 @@ def test_ali_is_eilhi():
 
 def test_a_given_name_follows_the_corpus_spelling():
     # The corpus adapts Constantino (Custantino 79 times) and keeps João (387 times against Joon once).
-    assert translate("Falei com o João e o Constantino.") == "Falei cun João i Custantino."
+    assert translate("Falei com o João e o Constantino.") == "Falei cun João i l Custantino."
 
 
 def test_a_before_a_masculine_name_is_the_preposition():
     assert translate("Escreveu a Marco Aurélio.") == "Screbiu a Marco Aurélio."
-    assert translate("Vi a Ana.") == "Bi Ana."
+    assert translate("Vi a Ana.") == "Bi la Ana."
 
 
 def test_a_verb_with_another_stem_keeps_it_in_every_form():
@@ -187,3 +208,170 @@ def test_a_verb_with_another_stem_keeps_it_in_every_form():
     assert word("ficaram") == "quedórun"
     assert word("continuaram") == "cuntinórun"
     assert word("estabeleceram") == "stablecírun"
+
+
+
+# The article follows the ending of the Mirandese noun, as in Spanish and Asturian. Vasconcelos, Estudos de Philologia
+# Mirandesa II: defender la tierra, comiu l caldo todo.
+@pytest.mark.parametrize("pt, mwl", [("o solo é bom", "la tierra ye buono"),
+                                     ("os solos", "las tierras"),
+                                     ("O solo", "La tierra"),
+                                     ("a criança", "l nino"),
+                                     ("as crianças", "ls ninos"),
+                                     ("o caldo", "l caldo")])
+def test_the_article_follows_the_gender_of_the_mirandese_noun(pt, mwl):
+    assert translate(pt) == mwl
+
+
+# A native speaker gives the gender of nouns whose ending does not show it: La fin, L'árble.
+@pytest.mark.parametrize("pt, mwl", [("O fim", "La fin"), ("os fins", "las fines"), ("a árvore grande", "l'arble grande"),
+                                     ("as árvores", "ls arbles"), ("O nariz", "Las narizes"),
+                                     ("os narizes", "las narizes"), ("nariz", "nariç"),
+                                     ("O calor", "La calor"), ("os calores", "las calores"), ("A cor", "L quelor"),
+                                     ("as cores", "ls quelores"), ("A dor", "L delor")])
+def test_a_listed_noun_takes_its_gender(pt, mwl):
+    assert translate(pt) == mwl
+
+
+# A contraction that ends in the article follows the noun too.
+@pytest.mark.parametrize("pt, mwl", [("do calor", "de la calor"), ("no nariz", "nas narizes"), ("pela cor", "pul quelor"),
+                                     ("da criança", "de l nino"), ("do solo", "de la tierra"), ("com o calor", "cula calor"),
+                                     ("do dia", "de l die"), ("ao fim", "a la fin"), ("ao solo", "a la tierra"),
+                                     ("aos solos", "a las tierras"), ("à dor", "al delor"), ("às dores", "als delores")])
+def test_a_contraction_follows_the_gender_of_the_noun(pt, mwl):
+    assert translate(pt) == mwl
+
+
+# Issue #16: a heading capitalises every word, so a common noun that is also a given name keeps its article.
+@pytest.mark.parametrize("pt, mwl", [("À Dor", "Al Delor"), ("falei com a Maria", "falei cun Marie"), ("à Maria", "a Marie")])
+def test_a_common_noun_in_title_case_keeps_its_article(pt, mwl):
+    assert translate(pt) == mwl
+
+
+def test_a_before_a_proper_name_is_a_preposition():
+    # Convenção p. 24: a contracts only with the masculine article (al, als); with the feminine it stays apart.
+    # Vasconcellos 1901, vol. 2 p. 334: «Se fures a Miranda», a before a place name after a motion verb.
+    out = translate("vou a Lisboa")
+    assert out.startswith("bou a ")
+    assert " la " not in out
+
+
+def test_a_before_a_capital_at_the_start_of_a_sentence_stays_an_article():
+    assert translate("A Lisboa é grande.").startswith("La ")
+
+
+def test_a_contracted_with_the_article_stays_after_a_motion_verb():
+    # RTP Ensina: «que mos lhebórun als Açores i a la Madeira».
+    assert " a la " in translate("foram à China")
+    assert translate("foram à Madeira").endswith("a la Madeira")
+    assert translate("foram aos Açores").startswith("fúrun als ")
+
+
+@pytest.mark.parametrize("pt, start", [
+    ("foi a Primeira Guerra Mundial", "fui la Purmeira"),               # gold m20015: foi is also ser
+    ("Foi a Chefe de Relações Internacionais", "Fui la Xefe"),          # gold w07285
+    ("foi a Carolina quem ganhou", "fui la Carolina"),
+    ("voltou a Assembleia a reunir", "boltou la "),           # a noun subject, not a place
+    ("voltou a Assembleia reunir", "boltou la "),
+])
+def test_a_stays_the_article_when_the_name_is_not_a_place(pt, start):
+    assert translate(pt).startswith(start)
+
+
+# #39: the forms ir shares with ser read as motion only when the whole name is in data/places.txt.
+@pytest.mark.parametrize("pt, mwl", [
+    ("foram a Lisboa", "fúrun a Lisboua"),
+    ("foi a Lisboa", "fui a Lisboua"),
+    ("fomos a Rio de Janeiro.", "fumos a Riu de Janeiro."),
+    ("Galileu foi a Roma para apresentar", "Galileu fui a Roma para apersentar"),
+    ("foi a Rússia, em 1889", "fui la Rússia, an 1889"),
+    ("foram a França e a Inglaterra", "fúrun la Fráncia i la Anglaterra"),
+    ("foi a Portugal em 1934", "fui la Pertual an 1934"),   # a country after foi reads as ser
+    ("vou a Portugal", "bou a Pertual"),
+    ("A pior derrota foi a Vitória.", "La pior derrota fui la Bitória."),
+    ("O prémio foi a Esperança.", "L prémio fui la Sperança."),
+    ("O prémio foi a Glória.", "L prémio fui la Glória."),
+    ("A capital foi a Luz.", "La capital fui la Lhuç."),
+    ("Foi a Paris de comboio.", "Fui a Paris de camboio."),
+    ("foram a Primeira Guerra Mundial", "fúrun la Purmeira Guerra Mundial"),
+    ("vai a Santa Teresa falar", "bai la Santa Teresa falar"),
+    ("vai a Santa Tecla", "bai a Santa Tecla"),
+    ("chegou a Nova Rainha.", "chegou la Nuoba Reina."),   # not in the place list
+    ("chegou a Nova Iorque.", "chegou a Nuoba Iorque."),   # in the place list
+])
+def test_a_place_needs_the_place_list(pt, mwl):
+    assert translate(pt) == mwl
+
+
+@pytest.mark.xfail(strict=True, reason="#39: Formosa is class city, so a after foi stays a preposition")
+def test_a_word_name_that_is_also_a_city_keeps_the_article():
+    assert translate("O vencedor foi a Formosa.") == "L bencedor fui la Formosa."
+
+
+def test_a_stays_the_article_before_a_name_of_several_words_and_an_infinitive():
+    assert translate("voltou a Câmara Municipal a decidir").startswith("boltou la Cámara Municipal")
+
+
+@pytest.mark.parametrize("pt, out", [
+    ("chegou a Maria José", "chegou la Marie José"),
+    ("vai a Ana Maria", "bai la Ana Marie"),
+    ("voltou a Maria José a cantar", "boltou la Marie José a cantar"),
+    ("voltou a Ana Maria.", "boltou la Ana Marie."),
+    ("chegou a Maria Silva ontem", "chegou la Marie Silba onte"),
+    ("chegou a Ana Rita e o Pedro", "chegou la Ana Rita i l Pedro"),
+])
+def test_a_subject_name_of_several_words_keeps_its_article(pt, out):
+    assert translate(pt) == out
+
+
+@pytest.mark.parametrize("pt, out", [
+    ("vou a Rio de Janeiro amanhã", "bou a Riu de Janeiro manhana"),
+    ("chegou a Nova Iorque.", "chegou a Nuoba Iorque."),
+])
+def test_a_stays_the_preposition_before_a_place_of_several_words(pt, out):
+    assert translate(pt) == out
+
+
+# Issue #39. Subject: the article stays, Guedes de Oliveira & Fernández Rei, Isogloss 12(1)/8 (2026) p. 12, «se la Marie
+# chegou depois de bós». Object of a verb of giving or saying: bare a, Vasconcellos 1901 II p. 41, «cumprei a Antonho
+# Grigúiro la caſa».
+@pytest.mark.parametrize("pt, mwl", [
+    ("chegou a Maria.", "chegou la Marie."),
+    ("A Maria chegou.", "La Marie chegou."),
+    ("foi a Maria quem ganhou", "fui la Marie quien ganhou"),
+    ("chegou o João", "chegou l João"),
+    ("chegou a Beatriz", "chegou la Beatriz"),
+    ("Disse que a Maria chegou", "Dixo que la Marie chegou"),
+    ("Disse-lhe a Maria", "Dixe-le la Marie"),
+    ("Levou a Maria a casa", "Lhebou la Marie la casa"),
+    ("deixou a Maria sair", "deixou la Marie salir"),
+    ("Deixou a Ana em casa", "Deixou la Ana an casa"),
+    ("casa da Maria", "casa de la Marie"),
+    ("filho do João", "filho de l João"),
+])
+def test_a_name_as_a_subject_keeps_its_article(pt, mwl):
+    assert translate(pt) == mwl
+
+
+@pytest.mark.parametrize("pt, mwl", [
+    ("Dei a Maria o livro.", "Dei a Marie l lhibro."),
+    ("Dei o livro a Maria", "Dei l lhibro a Marie"),
+    ("Escrevi a Ana.", "Screbi a Ana."),
+    ("Disse a Maria que sim", "Dixo a Marie que si"),
+    ("Pediu a Maria", "Pediu a Marie"),
+    ("Ensinei a Ana", "Ansinei a Ana"),
+    ("Paguei a Maria", "Paguei a Marie"),
+])
+def test_a_name_after_a_verb_of_giving_or_saying_takes_a_bare_a(pt, mwl):
+    assert translate(pt) == mwl
+
+
+# Issue #39: after a verb of motion a name that opens like a place keeps the bare preposition, Vasconcellos II p. 334.
+@pytest.mark.parametrize("pt, mwl", [("vai a Santa Tecla", "bai a Santa Tecla"), ("Vou a Santa Maria", "Bou a Santa Marie")])
+def test_a_place_that_opens_with_a_saint_keeps_the_bare_a(pt, mwl):
+    assert translate(pt) == mwl
+
+
+@pytest.mark.xfail(strict=True, reason="#39: deixar takes a direct or an indirect object, and the verb alone cannot tell")
+def test_a_name_after_deixar_as_an_indirect_object_takes_a_bare_a():
+    assert translate("Deixou a Átila o reino") == "Deixou a Átila l reino"

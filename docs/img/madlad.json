@@ -1,0 +1,22 @@
+{
+ "sets": [
+  "wikimedia_test.tsv",
+  "wikimedia_dev.tsv",
+  "tatoeba.tsv",
+  "convencao.tsv"
+ ],
+ "chrf2": {
+  "MADLAD": [
+   89.0,
+   88.4,
+   48.0,
+   55.9
+  ],
+  "Full system": [
+   94.8,
+   94.3,
+   63.8,
+   96.1
+  ]
+ }
+}

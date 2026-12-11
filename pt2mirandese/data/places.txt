@@ -1,0 +1,6570 @@
+# Place names in Portuguese spelling. Wikidata (CC0), scripts/build_places.py, query run 2026-12-11.
+# Columns: name, class (city, country or word). Names that are also given names in names.txt are left out.
+Abadia de Goiás	city
+Abadia dos Dourados	city
+Abadiânia	city
+Abaetetuba	city
+Abaeté	city
+Abaiara	city
+Abaré	city
+Abatiá	city
+Abaíra	city
+Abdon Batista	city
+Abel Figueiredo	city
+Abelardo Luz	city
+Abeokuta	city
+Abidjan	city
+Abidjã	city
+Abrantes	city
+Abre Campo	city
+Abreu e Lima	city
+Abreulândia	city
+Abu Dhabi	city
+Acaiaca	city
+Acajutiba	city
+Acapulco	city
+Acarape	city
+Acaraú	city
+Acari	city
+Acará	city
+Acauã	city
+Aceguá	city
+Acopiara	city
+Acorizal	city
+Acra	city
+Acrelândia	city
+Acreúna	city
+Adamantina	city
+Adelândia	city
+Adis Abeba	city
+Adrianópolis	city
+Adustina	city
+Afeganistão	country
+Afogados da Ingazeira	city
+Afonso Bezerra	city
+Afonso Cláudio	city
+Afonso Cunha	city
+Afuá	city
+Agadir	city
+Agartala	city
+Agra	city
+Agrestina	city
+Agricolândia	city
+Agrolândia	city
+Agronômica	city
+Aguada de Cima	city
+Aguanil	city
+Aguascalientes	city
+Aguaí	city
+Agudo	word
+Agudos	word
+Agudos do Sul	city
+Aguiar	city
+Aguiar da Beira	city
+Aguiarnópolis	city
+Ahmedabad	city
+Ahvaz	city
+Aimorés	city
+Aiquara	city
+Aiuaba	city
+Aiuruoca	city
+Ajmer	city
+Ajuricaba	city
+Akure	city
+Al Ain	city
+Al Hudaydah	city
+Al-Hillah	city
+Al-Mahalla Al-Kubra	city
+Al-Ubayyid	city
+Alagoa	city
+Alagoa Grande	city
+Alagoa Nova	city
+Alagoinha	city
+Alagoinha do Piauí	city
+Alagoinhas	city
+Alambari	city
+Alandroal	city
+Albergaria-a-Velha	city
+Albufeira	word
+Albuquerque	city
+Albânia	country
+Alcanena	city
+Alcantil	city
+Alcinópolis	city
+Alcobaça	city
+Alcochete	city
+Alcoutim	city
+Alcácer do Sal	city
+Alcântara	city
+Alcântaras	city
+Aldeias Altas	city
+Alecrim	city
+Alegrete	city
+Alegrete do Piauí	city
+Alegria	word
+Alemanha	country
+Alenquer	city
+Alepo	city
+Alexandria	city
+Alexânia	city
+Alfenas	city
+Alfredo Chaves	city
+Alfredo Marcondes	city
+Alfredo Vasconcelos	city
+Alfredo Wagner	city
+Alfândega da Fé	city
+Algodão de Jandaíra	city
+Alhandra	city
+Alhos Vedros	city
+Aliança	word
+Aliança do Tocantins	city
+Aligarh	city
+Alijó	city
+Aljezur	city
+Aljustrel	city
+Almada	city
+Almadina	city
+Almançora	city
+Almaty	city
+Almeirim	city
+Almenara	city
+Almino Afonso	city
+Almirante Tamandaré	city
+Almirante Tamandaré do Sul	city
+Almodôvar	city
+Aloândia	city
+Alpercata	city
+Alpestre	city
+Alpiarça	city
+Alpinópolis	city
+Alta Floresta	city
+Altair	city
+Altamira	city
+Altamira do Maranhão	city
+Altamira do Paraná	city
+Altaneira	city
+Alter do Chão	city
+Alterosa	city
+Altinho	city
+Altinópolis	city
+Alto Alegre	city
+Alto Alegre do Maranhão	city
+Alto Alegre do Pindaré	city
+Alto Alegre dos Parecis	city
+Alto Araguaia	city
+Alto Bela Vista	city
+Alto Boa Vista	city
+Alto Caparaó	city
+Alto Feliz	city
+Alto Garças	city
+Alto Horizonte	city
+Alto Jequitibá	city
+Alto Longá	city
+Alto Paraguai	city
+Alto Paraná	city
+Alto Paraíso	city
+Alto Paraíso de Goiás	city
+Alto Parnaíba	city
+Alto Piquiri	city
+Alto Rio Doce	city
+Alto Rio Novo	city
+Alto Santo	city
+Alto Taquari	city
+Alto do Rodrigues	city
+Altos	word
+Altônia	city
+Alumínio	word
+Alvaiázere	city
+Alvarenga	city
+Alvarães	city
+Alvinlândia	city
+Alvinópolis	city
+Alvito	city
+Alvorada	city
+Alvorada de Minas	city
+Alvorada do Gurgueia	city
+Alvorada do Gurguéia	city
+Alvorada do Norte	city
+Alvorada do Sul	city
+Além Paraíba	city
+Amadora	word
+Amajari	city
+Amambai	city
+Amaporã	city
+Amapá	city
+Amapá do Maranhão	city
+Amaraji	city
+Amaral Ferrador	city
+Amaralina	city
+Amarante	city
+Amarante do Maranhão	city
+Amares	city
+Amargosa	city
+Amaturá	city
+Americana	word
+Americano do Brasil	city
+Amesterdão	city
+Ametista do Sul	city
+Amontada	city
+Amorinópolis	city
+Amparo do Serra	city
+Amparo do São Francisco	city
+Ampére	city
+Amravati	city
+Amritsar	city
+Amsterdã	city
+Amã	city
+Amélia Rodrigues	city
+América Dourada	city
+Américo Brasiliense	city
+Américo de Campos	city
+An-Najaf	city
+Anadia	city
+Anagé	city
+Anajatuba	city
+Anajás	city
+Analândia	city
+Anamã	city
+Ananindeua	city
+Ananás	city
+Anapu	city
+Anapurus	city
+Anastácio	city
+Anaurilândia	city
+Ancara	city
+Anchieta	city
+Andaraí	city
+Andijon	city
+Andirá	city
+Andorinha	city
+Andorra	country
+Andradas	city
+Andradina	city
+Andrelândia	city
+André da Rocha	city
+Angatuba	city
+Angeja	city
+Angelim	city
+Angelândia	city
+Angical	city
+Angical do Piauí	city
+Angico	city
+Angicos	city
+Angra do Heroísmo	city
+Angra dos Reis	city
+Anguera	city
+Anhanguera	city
+Anhembi	city
+Anhumas	city
+Anicuns	city
+Anita Garibaldi	city
+Anitápolis	city
+Anori	city
+Anqing	city
+Ansan	city
+Anshan	city
+Anshun	city
+Ansião	city
+Anta Gorda	city
+Antananarivo	city
+Antas	word
+Antonina do Norte	city
+Antuérpia	city
+Antália	city
+Antígua e Barbuda	country
+Antônio Almeida	city
+Antônio Cardoso	city
+Antônio Carlos	city
+Antônio Dias	city
+Antônio Gonçalves	city
+Antônio João	city
+Antônio Martins	city
+Antônio Olinto	city
+Antônio Prado	city
+Antônio Prado de Minas	city
+Anyang	city
+Anápolis	city
+Anísio de Abreu	city
+Aparecida de Goiânia	city
+Aparecida do Rio Doce	city
+Aparecida do Rio Negro	city
+Aparecida do Taboado	city
+Aperibé	city
+Apiacá	city
+Apiacás	city
+Apiaí	city
+Apicum-Açu	city
+Apiúna	city
+Apodi	city
+Aporá	city
+Aporé	city
+Apuarema	city
+Apucarana	city
+Apuiarés	city
+Apuí	city
+Aquidabã	city
+Aquidauana	city
+Aquiraz	city
+Arabutã	city
+Aracaju	city
+Aracati	city
+Aracatu	city
+Araci	city
+Aracitaba	city
+Aracoiaba	city
+Aracruz	city
+Aragarças	city
+Aragoiânia	city
+Aragominas	city
+Araguacema	city
+Araguaiana	city
+Araguainha	city
+Araguanã	city
+Araguapaz	city
+Araguari	city
+Araguatins	city
+Araguaçu	city
+Araguaína	city
+Araioses	city
+Arak	city
+Aral Moreira	city
+Aramari	city
+Arambaré	city
+Arame	word
+Arandu	city
+Arantina	city
+Arapeí	city
+Arapiraca	city
+Arapoema	city
+Araponga	city
+Arapongas	city
+Araporã	city
+Arapoti	city
+Araputanga	city
+Arapuá	city
+Arapuã	city
+Araquari	city
+Arara	word
+Araranguá	city
+Araraquara	city
+Araras	word
+Ararendá	city
+Arari	city
+Araricá	city
+Araripe	city
+Araripina	city
+Araruama	city
+Araruna	city
+Arataca	city
+Aratiba	city
+Aratuba	city
+Aratuípe	city
+Araucária	word
+Arauá	city
+Araxá	city
+Araçagi	city
+Araçariguama	city
+Araçatuba	city
+Araçaí	city
+Araçoiaba	city
+Araçoiaba da Serra	city
+Araçu	city
+Araçuaí	city
+Araçás	city
+Araújos	city
+Arbil	city
+Arceburgo	city
+Arco-Íris	city
+Arcos	word
+Arcos de Valdevez	city
+Arcoverde	city
+Areado	city
+Areal	city
+Arealva	city
+Areia	word
+Areia Branca	city
+Areia de Baraúnas	city
+Areial	city
+Areias	word
+Areiópolis	city
+Arenápolis	city
+Arenópolis	city
+Arequipa	city
+Arez	city
+Arganil	city
+Argel	city
+Argentina	country
+Argirita	city
+Argélia	country
+Aricanduva	city
+Aripuanã	city
+Ariquemes	city
+Ariranha	city
+Ariranha do Ivaí	city
+Armamar	city
+Armazém	word
+Armação dos Búzios	city
+Arménia	word
+Armênia	country
+Arneiroz	city
+Aroazes	city
+Aroeiras	city
+Aroeiras do Itaim	city
+Arouca	city
+Arraial	word
+Arraial do Cabo	city
+Arraias	city
+Arraiolos	city
+Arroio Grande	city
+Arroio Trinta	city
+Arroio do Meio	city
+Arroio do Padre	city
+Arroio do Sal	city
+Arroio do Tigre	city
+Arroio dos Ratos	city
+Arronches	city
+Arruda dos Vinhos	city
+Artur Nogueira	city
+Aruanã	city
+Aruba	country
+Arujá	city
+Arvoredo	city
+Arvorezinha	city
+Arábia Saudita	country
+As-Sulaymaniyah	city
+Asaba	city
+Asansol	city
+Ascurra	city
+Asgabate	city
+Assaré	city
+Assaí	city
+Assis	city
+Assis Brasil	city
+Assis Chateaubriand	city
+Assiut	city
+Assu	city
+Assunção	city
+Assunção do Piauí	city
+Astana	city
+Astolfo Dutra	city
+Astorga	city
+Atalaia	city
+Atalaia do Norte	city
+Ataléia	city
+Atenas	city
+Atibaia	city
+Atílio Vivácqua	city
+Augustinópolis	city
+Augusto Corrêa	city
+Augusto Pestana	city
+Augusto de Lima	city
+Aurangabad	city
+Aurelino Leal	city
+Auriflama	city
+Aurilândia	city
+Aurora do Pará	city
+Aurora do Tocantins	city
+Austin	city
+Austrália	country
+Autazes	city
+Avanhandava	city
+Avaré	city
+Avaí	city
+Aveiro	city
+Avelino Lopes	city
+Avelinópolis	city
+Avraga	city
+Axixá	city
+Axixá do Tocantins	city
+Azambuja	city
+Azerbaijão	country
+Açailândia	city
+Açucena	city
+Babaçulândia	city
+Bac Ninh	city
+Bacabal	city
+Bacabeira	city
+Bacolod	city
+Bacoor	city
+Bacuri	city
+Bacurituba	city
+Bacôlod	city
+Bady Bassitt	city
+Baependi	city
+Bagdá	city
+Bagre	city
+Bagé	city
+Bahamas	country
+Bahawalpur	city
+Bahrein	country
+Baianópolis	city
+Baicheng	city
+Baise	city
+Baixa Grande	city
+Baixa Grande do Ribeiro	city
+Baixio	city
+Baixo Guandu	city
+Baião	word
+Baku	city
+Balbinos	city
+Baldim	city
+Balikpapan	city
+Baliquesir	city
+Baliza	word
+Balneário Arroio do Silva	city
+Balneário Barra do Sul	city
+Balneário Camboriú	city
+Balneário Gaivota	city
+Balneário Pinhal	city
+Balneário Piçarras	city
+Balneário Rincão	city
+Balsa Nova	city
+Balsas	city
+Baltimore	city
+Bamaco	city
+Bamako	city
+Bambuí	city
+Banabuiú	city
+Bananal	city
+Bananeiras	city
+Bancoque	city
+Bandar Abbas	city
+Bandar Lampung	city
+Bandar Seri Begawan	city
+Bandeira	word
+Bandeira do Sul	city
+Bandeirante	city
+Bandeirantes	word
+Bandeirantes do Tocantins	city
+Bandung	city
+Bangalore	city
+Bangladesh	country
+Banguecoque	city
+Bangui	city
+Banjarmasin	city
+Bannach	city
+Banzaê	city
+Baoding	city
+Baoji	city
+Baotou	city
+Baraúna	city
+Barbacena	city
+Barbados	country
+Barbalha	city
+Barbosa Ferraz	city
+Barcarena	city
+Barcelona	city
+Barcelos	city
+Bareli	city
+Barinas	city
+Bariri	city
+Barnaul	city
+Barquisimeto	city
+Barra	word
+Barra Bonita	city
+Barra Funda	city
+Barra Longa	city
+Barra Mansa	city
+Barra Velha	city
+Barra da Estiva	city
+Barra de Guabiraba	city
+Barra de Santa Rosa	city
+Barra de Santana	city
+Barra de Santo Antônio	city
+Barra de São Francisco	city
+Barra de São Miguel	city
+Barra do Bugres	city
+Barra do Chapéu	city
+Barra do Choça	city
+Barra do Corda	city
+Barra do Garças	city
+Barra do Guarita	city
+Barra do Jacaré	city
+Barra do Mendes	city
+Barra do Ouro	city
+Barra do Piraí	city
+Barra do Quaraí	city
+Barra do Ribeiro	city
+Barra do Rio Azul	city
+Barra do Rocha	city
+Barra do Turvo	city
+Barra dos Coqueiros	city
+Barracão	word
+Barrancos	city
+Barranquilla	city
+Barras	word
+Barreira	word
+Barreiras	word
+Barreiras do Piauí	city
+Barreirinha	city
+Barreirinhas	city
+Barreiro	city
+Barreiros	city
+Barretos	city
+Barrinha	city
+Barro	word
+Barro Alto	city
+Barro Duro	city
+Barro Preto	city
+Barrocas	word
+Barrolândia	city
+Barroquinha	city
+Barros Cassal	city
+Barroso	city
+Barueri	city
+Barão	word
+Barão de Antonina	city
+Barão de Cocais	city
+Barão de Cotegipe	city
+Barão de Grajaú	city
+Barão de Melgaço	city
+Barão de Monte Alto	city
+Barão do Triunfo	city
+Barém	country
+Bastos	city
+Bataguassu	city
+Batalha	word
+Batam	city
+Batatais	city
+Batayporã	city
+Baturité	city
+Bauchi	city
+Bauru	city
+Bayan Nur	city
+Bayeux	city
+Bazhong	city
+Baçorá	city
+Baía Formosa	city
+Baía da Traição	city
+Bebedouro	city
+Beberibe	city
+Beia	city
+Beihai	city
+Beira	word
+Beirute	city
+Bekasi	city
+Bela Cruz	city
+Bela Vista	city
+Bela Vista da Caroba	city
+Bela Vista de Goiás	city
+Bela Vista de Minas	city
+Bela Vista do Maranhão	city
+Bela Vista do Paraíso	city
+Bela Vista do Piauí	city
+Bela Vista do Toldo	city
+Belarus	country
+Belford Roxo	city
+Belgrado	city
+Belize	country
+Belmiro Braga	city
+Belmonte	city
+Belo Campo	city
+Belo Horizonte	city
+Belo Jardim	city
+Belo Monte	city
+Belo Oriente	city
+Belo Vale	city
+Belterra	city
+Belágua	city
+Belém	city
+Belém de Maria	city
+Belém do Brejo do Cruz	city
+Belém do Piauí	city
+Belém do São Francisco	city
+Benavente	city
+Beneditinos	word
+Benedito Leite	city
+Benedito Novo	city
+Benevides	city
+Bengalúru	city
+Bengasi	city
+Bengbu	city
+Benguela	city
+Benim	country
+Benjamin Constant	city
+Benjamin Constant do Sul	city
+Bento Fernandes	city
+Bento Gonçalves	city
+Bento de Abreu	city
+Benxi	city
+Bequimão	city
+Berilo	city
+Berizal	city
+Berlim	city
+Berlim Leste	city
+Bernardino Batista	city
+Bernardino de Campos	city
+Bernardo Sayão	city
+Bernardo do Mearim	city
+Bertioga	city
+Bertolínia	city
+Bertópolis	city
+Beruri	city
+Besteiros	word
+Betânia do Piauí	city
+Bezerros	city
+Bhilai	city
+Bhiwandi	city
+Bhopal	city
+Bhubaneswar	city
+Bias Fortes	city
+Bicas	city
+Bidhannagar	city
+Bielorrússia	country
+Bien Hoa	city
+Biguaçu	city
+Bikaner	city
+Bilac	city
+Binzhou	city
+Biquinhas	city
+Birigui	city
+Biritiba Mirim	city
+Biritinga	city
+Birmingham	city
+Birmânia	country
+Bisqueque	city
+Bituruna	city
+Biñan	city
+Blantyre	city
+Blumenau	city
+Boa Esperança	city
+Boa Esperança do Iguaçu	city
+Boa Esperança do Norte	city
+Boa Esperança do Sul	city
+Boa Hora	city
+Boa Nova	city
+Boa Saúde	city
+Boa Ventura	city
+Boa Ventura de São Roque	city
+Boa Viagem	city
+Boa Vista	city
+Boa Vista da Aparecida	city
+Boa Vista das Missões	city
+Boa Vista do Buricá	city
+Boa Vista do Cadeado	city
+Boa Vista do Gurupi	city
+Boa Vista do Incra	city
+Boa Vista do Ramos	city
+Boa Vista do Sul	city
+Boa Vista do Tupim	city
+Bobo Dioulasso	city
+Boca da Mata	city
+Boca do Acre	city
+Bocaina	city
+Bocaina de Minas	city
+Bocaina do Sul	city
+Bocaiuva	city
+Bocaiuva do Sul	city
+Bocaiúva do Sul	city
+Bodocó	city
+Bodoquena	city
+Bodó	city
+Bofete	city
+Bogor	city
+Bogotá	city
+Boituva	city
+Bolívia	country
+Bom Conselho	city
+Bom Despacho	city
+Bom Jardim	city
+Bom Jardim da Serra	city
+Bom Jardim de Goiás	city
+Bom Jardim de Minas	city
+Bom Jesus	city
+Bom Jesus da Lapa	city
+Bom Jesus da Penha	city
+Bom Jesus da Serra	city
+Bom Jesus das Selvas	city
+Bom Jesus de Goiás	city
+Bom Jesus do Amparo	city
+Bom Jesus do Araguaia	city
+Bom Jesus do Galho	city
+Bom Jesus do Itabapoana	city
+Bom Jesus do Norte	city
+Bom Jesus do Oeste	city
+Bom Jesus do Sul	city
+Bom Jesus do Tocantins	city
+Bom Jesus dos Perdões	city
+Bom Lugar	city
+Bom Princípio	city
+Bom Princípio do Piauí	city
+Bom Progresso	city
+Bom Repouso	city
+Bom Retiro	city
+Bom Retiro do Sul	city
+Bom Sucesso	city
+Bom Sucesso de Itararé	city
+Bom Sucesso do Sul	city
+Bombaim	city
+Bombarral	city
+Bombinhas	city
+Bonfim	city
+Bonfim do Piauí	city
+Bonfinópolis	city
+Bonfinópolis de Minas	city
+Boninal	city
+Bonito	word
+Bonito de Minas	city
+Bonito de Santa Fé	city
+Bonópolis	city
+Boqueirão	city
+Boqueirão do Leão	city
+Boqueirão do Piauí	city
+Boquim	city
+Boquira	city
+Boraceia	city
+Borba	city
+Borborema	city
+Borda da Mata	city
+Borebi	city
+Borrazópolis	city
+Borá	city
+Bossoroca	city
+Boston	city
+Botelhos	city
+Boticas	city
+Botsuana	country
+Botswana	country
+Botucatu	city
+Botumirim	city
+Botuporã	city
+Botuverá	city
+Bouaké	city
+Bouças	city
+Bozano	city
+Bozhou	city
+Braga	city
+Braganey	city
+Bragança	city
+Bragança Paulista	city
+Branquinha	city
+Brasil	country
+Brasil Novo	city
+Brasileira	word
+Brasilândia	city
+Brasilândia de Minas	city
+Brasilândia do Sul	city
+Brasilândia do Tocantins	city
+Brasiléia	city
+Brasnorte	city
+Brasília	city
+Brasília de Minas	city
+Brazabrantes	city
+Brazavile	city
+Brazópolis	city
+Braço do Norte	city
+Braço do Trombudo	city
+Braúna	city
+Braúnas	city
+Brejetuba	city
+Brejinho	city
+Brejinho de Nazaré	city
+Brejo	city
+Brejo Alegre	city
+Brejo Grande	city
+Brejo Grande do Araguaia	city
+Brejo Santo	city
+Brejo da Madre de Deus	city
+Brejo de Areia	city
+Brejo do Cruz	city
+Brejo do Piauí	city
+Brejo dos Santos	city
+Brejolândia	city
+Brejão	city
+Brejões	city
+Bremen	city
+Breslávia	city
+Breu Branco	city
+Breves	word
+Brisbane	city
+Britânia	city
+Brochier	city
+Brodowski	city
+Brotas	city
+Brotas de Macaúbas	city
+Brumadinho	city
+Brumado	city
+Brunei	country
+Brunópolis	city
+Brusque	city
+Brás Pires	city
+Bucaramanga	city
+Bucareste	city
+Bucavu	city
+Bucheon	city
+Buchimaie	city
+Budapeste	city
+Bueno Brandão	city
+Buenos Aires	city
+Buenópolis	city
+Buerarema	city
+Bugre	city
+Bujari	city
+Bujaru	city
+Bujumbura	city
+Bulavaio	city
+Bulawayo	city
+Bulgária	country
+Buri	city
+Buritama	city
+Buriti	city
+Buriti Alegre	city
+Buriti Bravo	city
+Buriti de Goiás	city
+Buriti do Tocantins	city
+Buriti dos Lopes	city
+Buriti dos Montes	city
+Buriticupu	city
+Buritinópolis	city
+Buritirama	city
+Buritirana	city
+Buritis	city
+Buritizal	city
+Buritizeiro	city
+Burquina Fasso	country
+Bursa	city
+Burundi	country
+Busan	city
+Butiá	city
+Butão	country
+Buíque	city
+Bálsamo	city
+Bélgica	country
+Bósnia	country
+Bósnia e Herzegovina	country
+Bôgor	city
+Caapiranga	city
+Caaporã	city
+Caarapó	city
+Caatiba	city
+Cabaceiras	city
+Cabaceiras do Paraguaçu	city
+Cabeceira Grande	city
+Cabeceiras	word
+Cabeceiras de Basto	city
+Cabeceiras do Piauí	city
+Cabedelo	city
+Cabinda	city
+Cabixi	city
+Cabo Frio	city
+Cabo Verde	city
+Cabo de Santo Agostinho	city
+Cabreúva	city
+Cabrobó	city
+Cabrália Paulista	city
+Cabul	city
+Cacaulândia	city
+Cacequi	city
+Cachoeira	city
+Cachoeira Alta	city
+Cachoeira Dourada	city
+Cachoeira Grande	city
+Cachoeira Paulista	city
+Cachoeira da Prata	city
+Cachoeira de Goiás	city
+Cachoeira de Minas	city
+Cachoeira de Pajeú	city
+Cachoeira do Arari	city
+Cachoeira do Piriá	city
+Cachoeira do Sul	city
+Cachoeira dos Índios	city
+Cachoeiras de Macacu	city
+Cachoeirinha	city
+Cachoeiro de Itapemirim	city
+Cacimba de Areia	city
+Cacimba de Dentro	city
+Cacimbas	city
+Cacimbinhas	city
+Cacique Doble	city
+Cacoal	city
+Caconde	city
+Caculé	city
+Cadaval	city
+Caetanos	city
+Caetanópolis	city
+Caetité	city
+Caeté	city
+Caetés	city
+Cafarnaum	city
+Cafeara	city
+Cafelândia	city
+Cafezal do Sul	city
+Cagayan de Oro	city
+Cagayan de Ouro	city
+Caiabu	city
+Caiana	city
+Caiapônia	city
+Caibaté	city
+Caibi	city
+Caicó	city
+Caieiras	city
+Cairo	city
+Cairu	city
+Caiseri	city
+Caiuá	city
+Caiçara	city
+Caiçara do Norte	city
+Caiçara do Rio do Vento	city
+Cajamar	city
+Cajapió	city
+Cajari	city
+Cajati	city
+Cajazeiras	city
+Cajazeiras do Piauí	city
+Cajazeirinhas	city
+Cajobi	city
+Cajueiro	city
+Cajueiro da Praia	city
+Cajuri	city
+Cajuru	city
+Calamba	city
+Calcutá	city
+Caldas	city
+Caldas Brandão	city
+Caldas Novas	city
+Caldas da Rainha	city
+Caldazinha	city
+Caldeirão Grande	city
+Caldeirão Grande do Piauí	city
+Calecute	city
+Calgary	city
+Calheta	city
+Califórnia	city
+Calmon	city
+Caloocan	city
+Calumbi	city
+Calçado	word
+Calçoene	city
+Camacan	city
+Camacho	city
+Camalaú	city
+Camamu	city
+Camanducaia	city
+Camapuã	city
+Camaquã	city
+Camaragibe	city
+Camargo	city
+Camarões	country
+Camaçari	city
+Cambará	city
+Cambará do Sul	city
+Cambira	city
+Camboja	country
+Camboriú	city
+Cambuci	city
+Cambuquira	city
+Cambuí	city
+Cambé	city
+Cametá	city
+Caminha	city
+Camocim	city
+Camocim de São Félix	city
+Campala	city
+Campanha	word
+Campanário	word
+Campestre	word
+Campestre da Serra	city
+Campestre de Goiás	city
+Campestre do Maranhão	city
+Campina Grande	city
+Campina Grande do Sul	city
+Campina Verde	city
+Campina da Lagoa	city
+Campina das Missões	city
+Campina do Monte Alegre	city
+Campina do Simão	city
+Campinas	city
+Campinas do Piauí	city
+Campinas do Sul	city
+Campinaçu	city
+Campinorte	city
+Campinápolis	city
+Campo Alegre	city
+Campo Alegre de Goiás	city
+Campo Alegre de Lourdes	city
+Campo Alegre do Fidalgo	city
+Campo Azul	city
+Campo Belo	city
+Campo Belo do Sul	city
+Campo Bom	city
+Campo Bonito	city
+Campo Erê	city
+Campo Florido	city
+Campo Formoso	city
+Campo Grande	city
+Campo Grande do Piauí	city
+Campo Largo	city
+Campo Largo do Piauí	city
+Campo Limpo Paulista	city
+Campo Limpo de Goiás	city
+Campo Magro	city
+Campo Maior	city
+Campo Mourão	city
+Campo Novo	city
+Campo Novo de Rondônia	city
+Campo Novo do Parecis	city
+Campo Redondo	city
+Campo Verde	city
+Campo do Brito	city
+Campo do Meio	city
+Campo do Tenente	city
+Campos Altos	city
+Campos Belos	city
+Campos Borges	city
+Campos Gerais	city
+Campos Lindos	city
+Campos Novos	city
+Campos Novos Paulista	city
+Campos Sales	city
+Campos Verdes	city
+Campos de Júlio	city
+Campos do Jordão	city
+Campos dos Goytacazes	city
+Camutanga	city
+Can Tho	city
+Cana Verde	city
+Canabrava do Norte	city
+Canadá	country
+Cananéia	city
+Canapi	city
+Canarana	city
+Canas	word
+Canavieira	word
+Canavieiras	city
+Canaã	city
+Canaã dos Carajás	city
+Cancún	city
+Candeal	city
+Candeias	city
+Candeias do Jamari	city
+Candelária	city
+Candiba	city
+Candiota	city
+Candói	city
+Canela	word
+Canelinha	city
+Canguaretama	city
+Canguçu	city
+Cangzhou	city
+Canhoba	city
+Canhotinho	city
+Canindé	city
+Canindé de São Francisco	city
+Canitar	city
+Canoas	word
+Canoinhas	city
+Cansanção	city
+Cantagalo	city
+Cantanhede	city
+Canto do Buriti	city
+Cantá	city
+Cantão	city
+Canudos	city
+Canudos do Vale	city
+Canutama	city
+Canápolis	city
+Capanema	city
+Caparaó	city
+Capela	word
+Capela Nova	city
+Capela de Santana	city
+Capela do Alto	city
+Capela do Alto Alegre	city
+Capelinha	word
+Capetinga	city
+Capim	city
+Capim Branco	city
+Capim Grosso	city
+Capinzal	city
+Capinzal do Norte	city
+Capinópolis	city
+Capistrano	city
+Capitão	word
+Capitão Andrade	city
+Capitão Enéas	city
+Capitão Gervásio Oliveira	city
+Capitão Leônidas Marques	city
+Capitão Poço	city
+Capitão de Campos	city
+Capitólio	city
+Capivari	city
+Capivari de Baixo	city
+Capivari do Sul	city
+Capixaba	city
+Capoeiras	city
+Caputira	city
+Capão Alto	city
+Capão Bonito	city
+Capão Bonito do Sul	city
+Capão da Canoa	city
+Capão do Cipó	city
+Capão do Leão	city
+Caracaraí	city
+Caracas	city
+Carachi	city
+Caracol	word
+Caraguatatuba	city
+Carambeí	city
+Caranaíba	city
+Carandaí	city
+Carangola	city
+Carapebus	city
+Carapicuíba	city
+Caratinga	city
+Carauari	city
+Caravelas	word
+Carazinho	city
+Caraá	city
+Caraí	city
+Caraíbas	city
+Caraúbas	city
+Caraúbas do Piauí	city
+Carbala	city
+Carbonita	city
+Carcóvia	city
+Cardeal da Silva	city
+Cardoso	city
+Cardoso Moreira	city
+Careaçu	city
+Careiro	city
+Careiro da Várzea	city
+Cariacica	city
+Caridade	word
+Caridade do Piauí	city
+Carinhanha	city
+Carira	city
+Cariri do Tocantins	city
+Caririaçu	city
+Cariré	city
+Cariús	city
+Carlinda	city
+Carlos Barbosa	city
+Carlos Chagas	city
+Carlos Gomes	city
+Carlópolis	city
+Carmo	city
+Carmo da Cachoeira	city
+Carmo da Mata	city
+Carmo de Minas	city
+Carmo do Cajuru	city
+Carmo do Paranaíba	city
+Carmo do Rio Claro	city
+Carmo do Rio Verde	city
+Carmolândia	city
+Carmésia	city
+Carmópolis	city
+Carmópolis de Minas	city
+Carnaubais	city
+Carnaubal	city
+Carnaubeira da Penha	city
+Carnaíba	city
+Carnaúba dos Dantas	city
+Carneirinho	city
+Carneiros	word
+Caroebe	city
+Carolina	city
+Carpina	city
+Carrancas	city
+Carrapateira	city
+Carrasco Bonito	city
+Carrazeda de Ansiães	city
+Carrefour	city
+Carregal do Sal	city
+Cartagena das Índias	city
+Cartaxo	city
+Cartum	word
+Cartum do Norte	city
+Caruaru	city
+Carutapera	city
+Carvalhos	word
+Carvalhópolis	city
+Casa Branca	city
+Casa Grande	city
+Casa Nova	city
+Casablanca	city
+Casca	word
+Cascais	city
+Cascalho Rico	city
+Cascavel	city
+Caseara	city
+Caseiros	word
+Casimiro de Abreu	city
+Casinhas	word
+Casserengue	city
+Cassilândia	city
+Castanhal	city
+Castanheira	city
+Castanheira de Pera	city
+Castanheiras	city
+Castelo	word
+Castelo Branco	city
+Castelo de Paiva	city
+Castelo de Vide	city
+Castelo do Piauí	city
+Castelândia	city
+Castilho	city
+Castro	city
+Castro Alves	city
+Castro Daire	city
+Castro Marim	city
+Castro Verde	city
+Cataguases	city
+Catalão	word
+Catanduva	city
+Catanduvas	city
+Catar	country
+Catas Altas	city
+Catas Altas da Noruega	city
+Catende	city
+Catia La Mar	city
+Catiguá	city
+Catingueira	city
+Catmandu	city
+Catolândia	city
+Catolé do Rocha	city
+Catu	city
+Catuji	city
+Catunda	city
+Caturama	city
+Caturaí	city
+Caturité	city
+Catuti	city
+Catuípe	city
+Caucaia	city
+Cavalcante	city
+Caxambu	city
+Caxambu do Sul	city
+Caxias	city
+Caxias do Sul	city
+Caxingó	city
+Cazaquistão	country
+Cazenga	city
+Cazã	city
+Caçador	word
+Caçapava	city
+Caçapava do Sul	city
+Caçu	city
+Caém	city
+Ceará-Mirim	city
+Cebu	city
+Cedral	city
+Cedro de São João	city
+Cedro do Abaeté	city
+Celorico da Beira	city
+Celorico de Basto	city
+Celso Ramos	city
+Centenário	word
+Centenário do Sul	city
+Central	word
+Central de Minas	city
+Central do Maranhão	city
+Centralina	city
+Centro Novo do Maranhão	city
+Centro do Guilherme	city
+Cerejeiras	word
+Ceres	city
+Cerqueira César	city
+Cerquilho	city
+Cerrito	city
+Cerro Azul	city
+Cerro Branco	city
+Cerro Corá	city
+Cerro Grande	city
+Cerro Grande do Sul	city
+Cerro Largo	city
+Cerro Negro	city
+Cesário Lange	city
+Cezarina	city
+Chade	country
+Chalé	city
+Chamdo	city
+Chamusca	city
+Chandigarh	city
+Changchun	city
+Changde	city
+Changsha	city
+Changwon	city
+Changzhou	city
+Chaoyang	city
+Chaozhou	city
+Chapada	city
+Chapada Gaúcha	city
+Chapada da Natividade	city
+Chapada de Areia	city
+Chapada do Norte	city
+Chapada dos Guimarães	city
+Chapadinha	city
+Chapadão do Céu	city
+Chapadão do Lageado	city
+Chapadão do Sul	city
+Chapecó	city
+Charqueada	city
+Charqueadas	city
+Charrua	city
+Chaval	city
+Chavantes	city
+Chaves	word
+Chengde	city
+Chengdu	city
+Cheniangue	city
+Chennai	city
+Chenzhou	city
+Cheonan	city
+Cheongju	city
+Cherapunjee	city
+Chiador	city
+Chiang Mai	city
+Chiapetta	city
+Chiba	city
+Chicago	city
+Chicapa	city
+Chiclayo	city
+Chifeng	city
+Chihuahua	city
+Chile	country
+China	country
+Chipre	country
+Chişinău	city
+Chișinău	city
+Chongjin	city
+Chongqing	city
+Chongzuo	city
+Chopinzinho	city
+Chorozinho	city
+Chorrochó	city
+Choró	city
+Chupinguaia	city
+Chuvisca	city
+Chuzhou	city
+Chuí	city
+Chácara	city
+Chã Grande	city
+Chã Preta	city
+Chã de Alegria	city
+Chéquia	country
+Cianorte	city
+Cidade Antiga de Lijiang	city
+Cidade Gaúcha	city
+Cidade Ocidental	city
+Cidade Quezon	city
+Cidade da Guatemala	city
+Cidade de Cebu	city
+Cidade de Ho Chi Minh	city
+Cidade de Xiaogan	city
+Cidade de Zamboanga	city
+Cidade do Benim	city
+Cidade do Cabo	city
+Cidade do México	city
+Cidade do Panamá	city
+Cidade do Ramadão	city
+Cidelândia	city
+Cidreira	city
+Cimahi	city
+Cinfães	city
+Cipotânea	city
+Cipó	city
+Ciríaco	city
+Ciudad Bolívar	city
+Ciudad Guayana	city
+Ciudad Juárez	city
+Claraval	city
+Claro dos Poções	city
+Clevelândia	city
+Coaraci	city
+Coari	city
+Cocaeli	city
+Cocal	city
+Cocal de Telha	city
+Cocal do Sul	city
+Cocal dos Alves	city
+Cocalinho	city
+Cocalzinho de Goiás	city
+Cochabamba	city
+Cochim	city
+Cococi	city
+Cocos	city
+Codajás	city
+Codó	city
+Coelho Neto	city
+Coimbatore	city
+Coimbra	city
+Coité do Noia	city
+Coivaras	city
+Colares	word
+Colatina	city
+Colina	word
+Colinas	word
+Colinas do Sul	city
+Colinas do Tocantins	city
+Colméia	city
+Colniza	city
+Colorado	city
+Colorado do Oeste	city
+Columbus	city
+Coluna	word
+Colíder	city
+Colónia	word
+Colômbia	city
+Colônia	word
+Colônia Leopoldina	city
+Colônia do Gurgueia	city
+Colônia do Piauí	city
+Combinado	word
+Comendador Gomes	city
+Comendador Levy Gasparian	city
+Comercinho	city
+Comodoro	city
+Comores	country
+Conacri	city
+Conceição	city
+Conceição da Aparecida	city
+Conceição da Barra	city
+Conceição da Barra de Minas	city
+Conceição da Feira	city
+Conceição das Alagoas	city
+Conceição das Pedras	city
+Conceição de Ipanema	city
+Conceição de Macabu	city
+Conceição do Almeida	city
+Conceição do Araguaia	city
+Conceição do Canindé	city
+Conceição do Castelo	city
+Conceição do Coité	city
+Conceição do Jacuípe	city
+Conceição do Lago-Açu	city
+Conceição do Mato Dentro	city
+Conceição do Pará	city
+Conceição do Rio Verde	city
+Conceição do Tocantins	city
+Conceição dos Ouros	city
+Conchal	city
+Conchas	word
+Concórdia	word
+Concórdia do Pará	city
+Condado	word
+Conde	word
+Condeixa-a-Nova	city
+Condeúba	city
+Condor	city
+Confins	word
+Confresa	city
+Congo	city
+Congonhal	city
+Congonhas	city
+Congonhas do Norte	city
+Congonhinhas	city
+Conquista	word
+Conselheiro Lafaiete	city
+Conselheiro Mairinck	city
+Conselheiro Pena	city
+Consolação	city
+Constância	word
+Contagem	word
+Contenda	word
+Contendas do Sincorá	city
+Copenhaga	city
+Copenhague	city
+Coqueiral	city
+Coqueiro Baixo	city
+Coqueiro Seco	city
+Coqueiros do Sul	city
+Coração de Jesus	city
+Coração de Maria	city
+Corbélia	city
+Cordeiro	city
+Cordeiros	city
+Cordeirópolis	city
+Cordilheira Alta	city
+Cordisburgo	city
+Cordislândia	city
+Coreaú	city
+Coreia do Norte	country
+Coreia do Sul	country
+Coremas	city
+Corguinho	city
+Coribe	city
+Corinto	city
+Cornélio Procópio	city
+Coroaci	city
+Coroados	word
+Coroatá	city
+Coroico	city
+Coromandel	city
+Coronel Barros	city
+Coronel Bicaco	city
+Coronel Domingos Soares	city
+Coronel Ezequiel	city
+Coronel Fabriciano	city
+Coronel Freitas	city
+Coronel José Dias	city
+Coronel João Pessoa	city
+Coronel João Sá	city
+Coronel Macedo	city
+Coronel Martins	city
+Coronel Murta	city
+Coronel Pacheco	city
+Coronel Pilar	city
+Coronel Sapucaia	city
+Coronel Vivida	city
+Coronel Xavier Chaves	city
+Correia Pinto	city
+Corrente	word
+Correntes	word
+Correntina	city
+Cortês	city
+Coruche	city
+Corumbataí	city
+Corumbataí do Sul	city
+Corumbaíba	city
+Corumbiara	city
+Corumbá	city
+Corumbá de Goiás	city
+Corupá	city
+Coruripe	city
+Cosmorama	city
+Cosmópolis	city
+Costa Marques	city
+Costa Rica	city
+Costa do Marfim	country
+Cotegipe	city
+Cotia	city
+Cotiporã	city
+Cotonu	city
+Cotriguaçu	city
+Couto Magalhães	city
+Couto de Magalhães de Minas	city
+Covilhã	city
+Coxilha	word
+Coxim	city
+Coxixola	city
+Cracóvia	city
+Crasnodar	city
+Crateús	city
+Crato	city
+Cravinhos	city
+Cravolândia	city
+Craíbas	city
+Criciúma	city
+Crissiumal	city
+Cristais	word
+Cristais Paulista	city
+Cristal do Sul	city
+Cristalina	word
+Cristalândia	city
+Cristalândia do Piauí	city
+Cristiano Otoni	city
+Cristianópolis	city
+Cristino Castro	city
+Cristinápolis	city
+Cristália	city
+Cristópolis	city
+Crisólita	city
+Crisópolis	city
+Crixás	city
+Crixás do Tocantins	city
+Croatá	city
+Cromínia	city
+Croácia	country
+Crucilândia	city
+Cruz	word
+Cruz Alta	city
+Cruz Machado	city
+Cruz das Almas	city
+Cruz do Espírito Santo	city
+Cruzaltense	city
+Cruzeiro	word
+Cruzeiro da Fortaleza	city
+Cruzeiro do Iguaçu	city
+Cruzeiro do Oeste	city
+Cruzeiro do Sul	city
+Cruzeta	city
+Cruzmaltina	city
+Cruzália	city
+Cruzília	city
+Ctesifonte	city
+Cuba	city
+Cubati	city
+Cubatão	city
+Cuiabá	city
+Cuitegi	city
+Cuité	city
+Cuité de Mamanguape	city
+Cujubim	city
+Culiacán	city
+Culna	city
+Cumari	city
+Cumaru	city
+Cumaru do Norte	city
+Cumbe	city
+Cunha	city
+Cunha Porã	city
+Cunhataí	city
+Cuparaque	city
+Cupira	city
+Curaçau	country
+Curaçá	city
+Curimatá	city
+Curionópolis	city
+Curitiba	city
+Curitibanos	city
+Curiúva	city
+Currais	city
+Currais Novos	city
+Curral Novo do Piauí	city
+Curral Velho	city
+Curral de Cima	city
+Curral de Dentro	city
+Curralinho	city
+Curralinhos	city
+Cururupu	city
+Curuá	city
+Curuçá	city
+Curvelo	city
+Curvelândia	city
+Custódia	word
+Cutias	city
+Cuttack	city
+Cáceres	city
+Cáli	city
+Cássia dos Coqueiros	city
+Câmara de Lobos	city
+Cândido Godói	city
+Cândido Mendes	city
+Cândido Mota	city
+Cândido Rodrigues	city
+Cândido Sales	city
+Cândido de Abreu	city
+Céu Azul	city
+Cícero Dantas	city
+Córdova	city
+Córrego Danta	city
+Córrego Fundo	city
+Córrego Novo	city
+Córrego do Bom Jesus	city
+Córrego do Ouro	city
+Cônego Marinho	city
+Cônia	city
+Daca	city
+Dacar	city
+Daegu	city
+Daejeon	city
+Dalian	city
+Damasco	city
+Damianópolis	city
+Dammam	city
+Damolândia	city
+Dandong	city
+Danzhou	city
+Daqing	city
+Darcinópolis	city
+Dasmariñas	city
+Datas	word
+Datong	city
+David Canabarro	city
+Davinópolis	city
+Dehradun	city
+Delfim Moreira	city
+Delfinópolis	city
+Deli	city
+Delmiro Gouveia	city
+Delta	word
+Demerval Lobão	city
+Dempassar	city
+Denizli	city
+Deodápolis	city
+Depok	city
+Deputado Irapuan Pinheiro	city
+Derrubadas	word
+Descalvado	city
+Descanso	word
+Descoberto	word
+Desterro	word
+Desterro de Entre Rios	city
+Desterro do Melo	city
+Detroit	city
+Deyang	city
+Dezesseis de Novembro	city
+Dezhou	city
+Diadema	city
+Diamante do Norte	city
+Diamante do Sul	city
+Dianópolis	city
+Dilermando de Aguiar	city
+Dinamarca	country
+Dingxi	city
+Diogo de Vasconcelos	city
+Dionísio Cerqueira	city
+Diorama	city
+Dirce Reis	city
+Dirceu Arcoverde	city
+Dispur	city
+Divina Pastora	city
+Divino	word
+Divino das Laranjeiras	city
+Divino de São Lourenço	city
+Divinolândia	city
+Divinolândia de Minas	city
+Divinésia	city
+Divinópolis	city
+Divinópolis de Goiás	city
+Divinópolis do Tocantins	city
+Divisa Alegre	city
+Divisa Nova	city
+Divisópolis	city
+Diyarbakır	city
+Djibouti	city
+Djibuti	city
+Dnipro	city
+Dobrada	word
+Dois Córregos	city
+Dois Irmãos	city
+Dois Irmãos das Missões	city
+Dois Irmãos do Buriti	city
+Dois Irmãos do Tocantins	city
+Dois Lajeados	city
+Dois Riachos	city
+Dois Vizinhos	city
+Dolcinópolis	city
+Dom Aquino	city
+Dom Basílio	city
+Dom Bosco	city
+Dom Cavati	city
+Dom Eliseu	city
+Dom Expedito Lopes	city
+Dom Feliciano	city
+Dom Inocêncio	city
+Dom Joaquim	city
+Dom Macedo Costa	city
+Dom Pedrito	city
+Dom Pedro	city
+Dom Pedro de Alcântara	city
+Dom Silvério	city
+Dom Viçoso	city
+Domingos Martins	city
+Domingos Mourão	city
+Dona Emma	city
+Dona Euzébia	city
+Dona Francisca	city
+Dona Inês	city
+Donetsk	city
+Dongguan	city
+Dongying	city
+Dores de Campos	city
+Dores de Guanhães	city
+Dores do Indaiá	city
+Dores do Rio Preto	city
+Dores do Turvo	city
+Doresópolis	city
+Dormentes	word
+Dortmund	city
+Douradina	city
+Dourado	word
+Douradoquara	city
+Dourados	word
+Doutor Camargo	city
+Doutor Maurício Cardoso	city
+Doutor Pedrinho	city
+Doutor Ricardo	city
+Doutor Severiano	city
+Doutor Ulysses	city
+Doverlândia	city
+Dracena	city
+Dresden	city
+Duala	city
+Duartina	city
+Duas Barras	city
+Duas Estradas	city
+Dubai	city
+Dublin	city
+Duchambe	city
+Dueré	city
+Duisburgo	city
+Dumont	city
+Duque Bacelar	city
+Duque de Caxias	city
+Durandé	city
+Durban	city
+Durgapur	city
+Duxambé	city
+Dábau	city
+Dário Meira	city
+Díli	city
+Düsseldorf	city
+Ecaterimburgo	city
+Echaporã	city
+Ecoporanga	city
+Edealina	city
+Edmonton	city
+Edéia	city
+Egito	country
+Eirunepé	city
+El Alto	city
+El Callao	city
+El Paso	city
+El Salvador	country
+Eldorado	city
+Eldorado do Carajás	city
+Eldorado do Sul	city
+Elesbão Veloso	city
+Elias Fausto	city
+Eliseu Martins	city
+Elisiário	city
+Elvas	city
+Elísio Medrado	city
+Elói Mendes	city
+Emas	city
+Embaúba	city
+Embu das Artes	city
+Embu-Guaçu	city
+Emilianópolis	city
+Emirados Árabes Unidos	country
+Encantado	word
+Encanto	word
+Encruzilhada	word
+Encruzilhada do Sul	city
+Engenheiro Beltrão	city
+Engenheiro Caldas	city
+Engenheiro Coelho	city
+Engenheiro Navarro	city
+Engenheiro Paulo de Frontin	city
+Engenho Velho	city
+Ensenada	city
+Entre Folhas	city
+Entre Rios	city
+Entre Rios de Minas	city
+Entre Rios do Oeste	city
+Entre Rios do Sul	city
+Entre-Ijuís	city
+Entroncamento	word
+Enugu	city
+Envira	city
+Enéas Marques	city
+Epitaciolândia	city
+Equador	word
+Erebango	city
+Erechim	city
+Ereré	city
+Erevan	city
+Erevã	city
+Eritreia	country
+Erval Grande	city
+Erval Seco	city
+Erval Velho	city
+Ervália	city
+Erzurum	city
+Escada	word
+Eslováquia	country
+Eslovénia	country
+Eslovênia	country
+Esmeraldas	city
+Esmirna	city
+Espanha	country
+Espera Feliz	city
+Esperantina	city
+Esperantinópolis	city
+Esperança	word
+Esperança Nova	city
+Esperança do Sul	city
+Espigão Alto do Iguaçu	city
+Espinho	city
+Espinosa	city
+Esplanada	word
+Esposende	city
+Espumoso	city
+Espírito Santo	city
+Espírito Santo do Dourado	city
+Espírito Santo do Pinhal	city
+Espírito Santo do Turvo	city
+Esquixequir	city
+Essen	city
+Essuatíni	country
+Estado da Palestina	country
+Estados Unidos	country
+Estarreja	city
+Estação	word
+Esteio	city
+Estiva Gerbi	city
+Estocolmo	city
+Estreito	word
+Estrela	word
+Estrela Dalva	city
+Estrela Velha	city
+Estrela de Alagoas	city
+Estrela do Indaiá	city
+Estrela do Norte	city
+Estrela do Sul	city
+Estremoz	city
+Estugarda	city
+Estância	word
+Estância Velha	city
+Estónia	country
+Estônia	country
+Etiópia	country
+Euclides da Cunha	city
+Euclides da Cunha Paulista	city
+Eugenópolis	city
+Eugénio de Castro	city
+Eugênio de Castro	city
+Eunápolis	city
+Ewbank da Câmara	city
+Extrema	word
+Extremoz	city
+Exu	city
+Fafe	city
+Fagundes	city
+Fagundes Varela	city
+Faisalabad	city
+Faium	city
+Fama	word
+Fangchenggang	city
+Faria Lemos	city
+Farias Brito	city
+Faridabad	city
+Faro	city
+Farol	word
+Farroupilha	city
+Fartura	word
+Fartura do Piauí	city
+Faxinal	city
+Faxinal do Soturno	city
+Faxinal dos Guedes	city
+Faxinalzinho	city
+Fazenda Nova	city
+Fazenda Rio Grande	city
+Fazenda Vilanova	city
+Feijó	city
+Feira Grande	city
+Feira Nova	city
+Feira Nova do Maranhão	city
+Feira da Mata	city
+Feira de Santana	city
+Felgueiras	city
+Felipe Guerra	city
+Felisburgo	city
+Felixlândia	city
+Feliz Deserto	city
+Feliz Natal	city
+Felício dos Santos	city
+Fernandes Pinheiro	city
+Fernandes Tourinho	city
+Fernando Falcão	city
+Fernando Pedroza	city
+Fernando Prestes	city
+Fernandópolis	city
+Ferraz de Vasconcelos	city
+Ferreira Gomes	city
+Ferreira do Alentejo	city
+Ferreira do Zêzere	city
+Ferreiros	word
+Ferros	word
+Fervedouro	city
+Fez	word
+Figueira	city
+Figueira da Foz	city
+Figueira de Castelo Rodrigo	city
+Figueirão	city
+Figueiró dos Vinhos	city
+Figueirópolis	city
+Fiji	country
+Filadélfia	city
+Filipinas	country
+Finlândia	country
+Firmino Alves	city
+Firminópolis	city
+Flexeiras	city
+Flor da Serra do Sul	city
+Flor do Sertão	city
+Flora Rica	city
+Floraí	city
+Flores	word
+Flores da Cunha	city
+Flores de Goiás	city
+Flores do Piauí	city
+Floresta	word
+Floresta Azul	city
+Floresta do Araguaia	city
+Floresta do Piauí	city
+Florestal	word
+Florestópolis	city
+Floriano Peixoto	city
+Florianópolis	city
+Florânia	city
+Florínea	city
+Flórida	city
+Flórida Paulista	city
+Fonte Boa	city
+Fontoura Xavier	city
+Formiga	word
+Formigueiro	city
+Formosa	city
+Formosa da Serra Negra	city
+Formosa do Oeste	city
+Formosa do Rio Preto	city
+Formosa do Sul	city
+Formoso	city
+Formoso do Araguaia	city
+Fornos de Algodres	city
+Forquetinha	city
+Forquilha	word
+Forquilhinha	city
+Fort Worth	city
+Fortaleza	word
+Fortaleza de Minas	city
+Fortaleza dos Nogueiras	city
+Fortaleza dos Valos	city
+Fortim	city
+Fortuna de Minas	city
+Foshan	city
+Foz do Iguaçu	city
+Foz do Jordão	city
+Fraiburgo	city
+Francinópolis	city
+Francisco Alves	city
+Francisco Ayres	city
+Francisco Badaró	city
+Francisco Beltrão	city
+Francisco Dantas	city
+Francisco Dumont	city
+Francisco Macedo	city
+Francisco Morato	city
+Francisco Santos	city
+Francisco Sá	city
+Franciscópolis	city
+Franco da Rocha	city
+França	country
+Frecheirinha	city
+Frederico Westphalen	city
+Freetown	city
+Frei Gaspar	city
+Frei Inocêncio	city
+Frei Lagonegro	city
+Frei Martinho	city
+Frei Miguelinho	city
+Frei Paulo	city
+Frei Rogério	city
+Fresno	word
+Fronteira	word
+Fronteira dos Vales	city
+Fronteiras	word
+Fruta de Leite	city
+Frutal	city
+Frutuoso Gomes	city
+Fucheu	city
+Fukuoka	city
+Funabashi	city
+Funchal	city
+Fundão	city
+Funilândia	city
+Fushun	city
+Fuxin	city
+Fuzhou	city
+Fátima do Sul	city
+Fénix	city
+Fênix	city
+Gabriel Monteiro	city
+Gabão	country
+Gado Bravo	city
+Galileia	city
+Galinhos	city
+Galvão	city
+Gameleira	city
+Gameleira de Goiás	city
+Gameleiras	city
+Gana	country
+Gandu	city
+Ganzhou	city
+Garanhuns	city
+Gararu	city
+Garoowe	city
+Garopaba	city
+Garopada	city
+Garoua	city
+Garrafão do Norte	city
+Garruchos	city
+Garuva	city
+Garça	city
+Gastão Vidigal	city
+Gaurama	city
+Gavião	city
+Gavião Peixoto	city
+Gaza	city
+Gaziantepe	city
+Gaúcha do Norte	city
+General Carneiro	city
+General Câmara	city
+General Maynard	city
+General Salgado	city
+General Sampaio	city
+General Santos	city
+Gentio do Ouro	city
+George Town	city
+Getulina	city
+Getúlio Vargas	city
+Geórgia	country
+Ghaziabad	city
+Gidá	city
+Gilbués	city
+Gimhae	city
+Girau do Ponciano	city
+Giruá	city
+Gizé	city
+Glasgow	city
+Glaucilândia	city
+Glicério	city
+Glorinha	city
+Glória	word
+Glória de Dourados	city
+Glória do Goitá	city
+Godofredo Viana	city
+Godoy Moreira	city
+Goiabeira	city
+Goiana	city
+Goiandira	city
+Goianinha	city
+Goianira	city
+Goianorte	city
+Goianá	city
+Goianápolis	city
+Goianésia	city
+Goianésia do Pará	city
+Goiatins	city
+Goiatuba	city
+Goioerê	city
+Goioxim	city
+Goiás	city
+Goiânia	city
+Gold Coast	city
+Golegã	city
+Gondomar	city
+Gongogi	city
+Gongyi	city
+Gonçalves	city
+Gonçalves Dias	city
+Gotemburgo	city
+Gouveia	city
+Gouvelândia	city
+Governador Archer	city
+Governador Celso Ramos	city
+Governador Dix-Sept Rosado	city
+Governador Edison Lobão	city
+Governador Eugénio Barros	city
+Governador Eugênio Barros	city
+Governador Jorge Teixeira	city
+Governador Lindenberg	city
+Governador Luiz Rocha	city
+Governador Mangabeira	city
+Governador Newton Bello	city
+Governador Nunes Freire	city
+Governador Valadares	city
+Goyang	city
+Graccho Cardoso	city
+Gracho Cardoso	city
+Grajaú	city
+Gramado	word
+Gramado Xavier	city
+Gramado dos Loureiros	city
+Granada	word
+Grande Buenos Aires	city
+Grande Manila	city
+Grandes Rios	city
+Granito	word
+Granja	word
+Granjeiro	city
+Gravatal	city
+Gravataí	city
+Gravatá	city
+Graça	word
+Graça Aranha	city
+Groaíras	city
+Grossos	word
+Grupiara	city
+Grândola	city
+Grão Mogol	city
+Grão-Pará	city
+Grécia	country
+Guabiju	city
+Guabiruba	city
+Guadalajara	city
+Guaiaquil	city
+Guaimbê	city
+Guairaçá	city
+Guaiuba	city
+Guaiçara	city
+Guaiúba	city
+Guajará	city
+Guajará-Mirim	city
+Guajeru	city
+Guamaré	city
+Guamiranga	city
+Guanambi	city
+Guangyuan	city
+Guanhães	city
+Guapiara	city
+Guapiaçu	city
+Guapimirim	city
+Guapirama	city
+Guaporema	city
+Guaporé	city
+Guapé	city
+Guapó	city
+Guarabira	city
+Guaraci	city
+Guaraciaba	city
+Guaraciaba do Norte	city
+Guaraciama	city
+Guaramiranga	city
+Guaramirim	city
+Guarani	word
+Guarani das Missões	city
+Guarani de Goiás	city
+Guaraniaçu	city
+Guarantã	city
+Guarantã do Norte	city
+Guaranésia	city
+Guarapari	city
+Guarapuava	city
+Guaraqueçaba	city
+Guararapes	city
+Guararema	city
+Guarará	city
+Guaratinga	city
+Guaratinguetá	city
+Guaratuba	city
+Guaraçaí	city
+Guaraí	city
+Guaraíta	city
+Guarda	word
+Guarda-Mor	city
+Guareí	city
+Guariba	city
+Guaribas	city
+Guarinos	city
+Guarujá	city
+Guarujá do Sul	city
+Guarulhos	city
+Guará	city
+Guatambu	city
+Guatapará	city
+Guatemala	country
+Guaxupé	city
+Guaçuí	city
+Guaíba	city
+Guaíra	city
+Guia Lopes da Laguna	city
+Guiana	country
+Guidoval	city
+Guigang	city
+Guilin	city
+Guimarânia	city
+Guimarães	city
+Guiné	country
+Guiné Equatorial	country
+Guiné-Bissau	country
+Guiratinga	city
+Guiricema	city
+Guiyang	city
+Gujranwala	city
+Gurgaon	city
+Gurinhatã	city
+Gurinhém	city
+Gurjão	city
+Gurupi	city
+Gurupá	city
+Guwahati	city
+Guzolândia	city
+Gwalior	city
+Gwangju	city
+Gália	city
+Gâmbia	country
+Génova	city
+Gênova	city
+Góis	city
+Hachioji	city
+Haia	city
+Haikou	city
+Haiphong	city
+Haiti	country
+Hamadã	city
+Hamamatsu	city
+Hamburgo	city
+Hamhung	city
+Hangzhou	city
+Hanzhong	city
+Hanói	city
+Hanôver	city
+Harare	city
+Harbin	city
+Hargeisa	city
+Hebi	city
+Hechi	city
+Hefei	city
+Hegang	city
+Heitoraí	city
+Heliópolis	city
+Helsinque	city
+Helsínquia	city
+Heluã	city
+Hengshui	city
+Hengyang	city
+Herat	city
+Herculândia	city
+Hermosillo	city
+Heroica Matamoros	city
+Herval	city
+Herveiras	city
+Heyuan	city
+Heze	city
+Hezhou	city
+Hidrolina	city
+Hidrolândia	city
+Himeji	city
+Hiroshima	city
+Hodeida	city
+Hohhot	city
+Holambra	city
+Honduras	country
+Hong Kong	city
+Honório Serpa	city
+Horizonte	word
+Horizontina	city
+Horta	word
+Hortolândia	city
+Houston	city
+Huaibei	city
+Huaihua	city
+Huainan	city
+Huambo	city
+Huanggang	city
+Huangshi	city
+Hue	city
+Hugo Napoleão	city
+Huizhou	city
+Hulha Negra	city
+Huludão	city
+Hulunbuir	city
+Humaitá	city
+Humberto de Campos	city
+Hungria	country
+Huzhou	city
+Hwaseong	city
+Hyderabad	city
+Hómece	city
+Iacanga	city
+Iaciara	city
+Iacri	city
+Iapu	city
+Iaras	city
+Iaroslavl	city
+Iati	city
+Iaundé	city
+Iaçu	city
+Ibadã	city
+Ibagué	city
+Ibaiti	city
+Ibarama	city
+Ibaretama	city
+Ibateguara	city
+Ibatiba	city
+Ibaté	city
+Ibema	city
+Ibertioga	city
+Ibiam	city
+Ibiapina	city
+Ibiara	city
+Ibiassucê	city
+Ibiaçá	city
+Ibiaí	city
+Ibicaraí	city
+Ibicaré	city
+Ibicoara	city
+Ibicuitinga	city
+Ibicuí	city
+Ibimirim	city
+Ibipeba	city
+Ibipitanga	city
+Ibiporã	city
+Ibiquera	city
+Ibiracatu	city
+Ibiraci	city
+Ibiraiaras	city
+Ibirajuba	city
+Ibirama	city
+Ibirapitanga	city
+Ibirapuitã	city
+Ibirapuã	city
+Ibirarema	city
+Ibirataia	city
+Ibiraçu	city
+Ibirité	city
+Ibirubá	city
+Ibirá	city
+Ibitiara	city
+Ibitinga	city
+Ibitirama	city
+Ibititá	city
+Ibitiúra de Minas	city
+Ibituruna	city
+Ibiá	city
+Ibiúna	city
+Ibotirama	city
+Icapuí	city
+Icaraí de Minas	city
+Icaraíma	city
+Icatu	city
+Ichu	city
+Iconha	city
+Icém	city
+Icó	city
+Idanha-a-Nova	city
+Ielmo Marinho	city
+Iepê	city
+Ifé	city
+Igaci	city
+Igaporã	city
+Igaracy	city
+Igarapava	city
+Igarapé	city
+Igarapé Grande	city
+Igarapé do Meio	city
+Igarapé-Açu	city
+Igarapé-Miri	city
+Igarassu	city
+Igaratinga	city
+Igaratá	city
+Igaraçu do Tietê	city
+Igrapiúna	city
+Igreja Nova	city
+Igrejinha	city
+Iguaba Grande	city
+Iguape	city
+Iguaraci	city
+Iguaracy	city
+Iguaraçu	city
+Iguatama	city
+Iguatemi	city
+Iguatu	city
+Iguaí	city
+Ijaci	city
+Ijevsk	city
+Ijuí	city
+Ikeja	city
+Ilha Comprida	city
+Ilha Grande	city
+Ilha Solteira	city
+Ilha das Flores	city
+Ilha de Itamaracá	city
+Ilhabela	city
+Ilhas Cook	country
+Ilhas Marshall	country
+Ilhas Salomão	country
+Ilhota	city
+Ilhéus	word
+Ilicínea	city
+Ilorin	city
+Ilópolis	city
+Imaculada	city
+Imaruí	city
+Imbaú	city
+Imbituba	city
+Imbituva	city
+Imbuia	city
+Imbé	city
+Imbé de Minas	city
+Imigrante	word
+Imperatriz	word
+Inaciolândia	city
+Inajá	city
+Incheon	city
+Inconfidentes	word
+Indaiabira	city
+Indaial	city
+Indaiatuba	city
+Independência	word
+Indianápolis	city
+Indianópolis	city
+Indiaporã	city
+Indiara	city
+Indiaroba	city
+Indiavaí	city
+Indonésia	country
+Ingazeira	city
+Ingaí	city
+Inhacorá	city
+Inhambupe	city
+Inhangapi	city
+Inhapi	city
+Inhapim	city
+Inhaúma	city
+Inhuma	city
+Inhumas	city
+Inimutaba	city
+Inácio Martins	city
+Inúbia Paulista	city
+Iomerê	city
+Ipaba	city
+Ipameri	city
+Ipanema	city
+Ipanguaçu	city
+Ipaporanga	city
+Ipatinga	city
+Ipaumirim	city
+Ipaussu	city
+Ipecaetá	city
+Iperó	city
+Ipeúna	city
+Ipiaçu	city
+Ipiaú	city
+Ipiguá	city
+Ipira	city
+Ipiranga	city
+Ipiranga de Goiás	city
+Ipiranga do Norte	city
+Ipiranga do Piauí	city
+Ipiranga do Sul	city
+Ipirá	city
+Ipixuna	city
+Ipixuna do Pará	city
+Ipoh	city
+Ipojuca	city
+Iporanga	city
+Iporá	city
+Iporã	city
+Iporã do Oeste	city
+Ipuaçu	city
+Ipubi	city
+Ipueira	city
+Ipueiras	city
+Ipuiuna	city
+Ipumirim	city
+Ipupiara	city
+Ipuã	city
+Ipê	city
+Iracema do Oeste	city
+Iraceminha	city
+Iracemápolis	city
+Irajuba	city
+Iramaia	city
+Iranduba	city
+Irani	city
+Irapuato	city
+Irapuru	city
+Irapuã	city
+Iraquara	city
+Iraque	country
+Irará	city
+Irauçuba	city
+Iraí	city
+Iraí de Minas	city
+Irbid	city
+Irecê	city
+Iretama	city
+Irineópolis	city
+Irituia	city
+Irkutsk	city
+Irlanda	country
+Irupi	city
+Irã	country
+Irã Pahlavi	country
+Irão	word
+Isaías Coelho	city
+Isfahan	city
+Islamabad	city
+Islamabade	city
+Islândia	country
+Israel	country
+Israelândia	city
+Istambul	city
+Itaara	city
+Itabaiana	city
+Itabaianinha	city
+Itabela	city
+Itaberaba	city
+Itaberaí	city
+Itaberá	city
+Itabi	city
+Itabira	city
+Itabirinha	city
+Itabirito	city
+Itaboraí	city
+Itabuna	city
+Itacajá	city
+Itacambira	city
+Itacarambi	city
+Itacaré	city
+Itacoatiara	city
+Itacuruba	city
+Itacurubi	city
+Itaeté	city
+Itaetê	city
+Itagi	city
+Itagibá	city
+Itagimirim	city
+Itaguajé	city
+Itaguara	city
+Itaguari	city
+Itaguaru	city
+Itaguatins	city
+Itaguaçu	city
+Itaguaçu da Bahia	city
+Itaguaí	city
+Itainópolis	city
+Itaipava do Grajaú	city
+Itaipulândia	city
+Itaipé	city
+Itaitinga	city
+Itaituba	city
+Itaiçaba	city
+Itaiópolis	city
+Itajaí	city
+Itajobi	city
+Itaju	city
+Itaju do Colônia	city
+Itajubá	city
+Itajuípe	city
+Itajá	city
+Italva	city
+Itamaraju	city
+Itamarandiba	city
+Itamarati	city
+Itamarati de Minas	city
+Itamari	city
+Itambacuri	city
+Itambaracá	city
+Itambé	city
+Itambé do Mato Dentro	city
+Itamogi	city
+Itamonte	city
+Itanagra	city
+Itanhandu	city
+Itanhangá	city
+Itanhaém	city
+Itanhomi	city
+Itanhém	city
+Itaobim	city
+Itaoca	city
+Itaocara	city
+Itapaci	city
+Itapagipe	city
+Itapajé	city
+Itaparica	city
+Itapebi	city
+Itapecerica	city
+Itapecerica da Serra	city
+Itapecuru-Mirim	city
+Itapema	city
+Itapemirim	city
+Itaperuna	city
+Itaperuçu	city
+Itapetim	city
+Itapetinga	city
+Itapetininga	city
+Itapeva	city
+Itapevi	city
+Itapicuru	city
+Itapipoca	city
+Itapira	city
+Itapiranga	city
+Itapirapuã	city
+Itapirapuã Paulista	city
+Itapiratins	city
+Itapissuma	city
+Itapitanga	city
+Itapiúna	city
+Itaporanga	city
+Itapororoca	city
+Itaporã	city
+Itaporã do Tocantins	city
+Itapoá	city
+Itapuca	city
+Itapura	city
+Itapuranga	city
+Itapuã do Oeste	city
+Itapuí	city
+Itapé	city
+Itaquaquecetuba	city
+Itaquara	city
+Itaqui	city
+Itaquiraí	city
+Itaquitinga	city
+Itarana	city
+Itarantim	city
+Itararé	city
+Itarema	city
+Itariri	city
+Itarumã	city
+Itati	city
+Itatiaia	city
+Itatiaiuçu	city
+Itatiba	city
+Itatiba do Sul	city
+Itatim	city
+Itatinga	city
+Itatira	city
+Itatuba	city
+Itaubal	city
+Itaueira	city
+Itauçu	city
+Itaverava	city
+Itaí	city
+Itaíba	city
+Itaú	city
+Itaú de Minas	city
+Itaúba	city
+Itaúna	city
+Itaúna do Sul	city
+Itinga	city
+Itinga do Maranhão	city
+Itiquira	city
+Itirapina	city
+Itirapuã	city
+Itiruçu	city
+Itiúba	city
+Itobi	city
+Itororó	city
+Itu	city
+Ituaçu	city
+Ituberá	city
+Itueta	city
+Ituiutaba	city
+Itumbiara	city
+Itumirim	city
+Itupeva	city
+Itupiranga	city
+Ituporanga	city
+Iturama	city
+Itutinga	city
+Ituverava	city
+Itá	city
+Itália	country
+Itápolis	city
+Iuiú	city
+Ivaiporã	city
+Ivatuba	city
+Ivaté	city
+Ivaí	city
+Ivinhema	city
+Ivolândia	city
+Ivorá	city
+Ivoti	city
+Içara	city
+Iémen	country
+Iêmen	country
+Iúna	city
+Jabalpur	city
+Jaboatão dos Guararapes	city
+Jaborandi	city
+Jaborá	city
+Jaboti	city
+Jaboticaba	city
+Jaboticabal	city
+Jaboticatubas	city
+Jacaraci	city
+Jacaraú	city
+Jacareacanga	city
+Jacarezinho	city
+Jacareí	city
+Jacarta	city
+Jacaré dos Homens	city
+Jaciara	city
+Jacinto Machado	city
+Jacobina do Piauí	city
+Jacuizinho	city
+Jacundá	city
+Jacupiranga	city
+Jacutinga	city
+Jacuí	city
+Jacuípe	city
+Jaguapitã	city
+Jaguaquara	city
+Jaguarari	city
+Jaguaraçu	city
+Jaguaretama	city
+Jaguari	city
+Jaguariaíva	city
+Jaguaribara	city
+Jaguaribe	city
+Jaguaripe	city
+Jaguariúna	city
+Jaguaruana	city
+Jaguaruna	city
+Jaguarão	city
+Jaguaré	city
+Jaicós	city
+Jaipur	city
+Jalandhar	city
+Jales	city
+Jalingo	city
+Jamaica	country
+Jambeiro	city
+Jambi	city
+Jamena	city
+Jammu	city
+Jamnagar	city
+Jampruca	city
+Jamshedpur	city
+Janaúba	city
+Jandaia	city
+Jandaia do Sul	city
+Jandaíra	city
+Janduís	city
+Jangada	city
+Janiópolis	city
+Januária	city
+Japaratinga	city
+Japaratuba	city
+Japaraíba	city
+Japeri	city
+Japi	city
+Japira	city
+Japoatã	city
+Japonvar	city
+Japorã	city
+Japurá	city
+Japão	country
+Jaqueira	city
+Jaquirana	city
+Jaraguari	city
+Jaraguá	city
+Jaraguá do Sul	city
+Jaramataia	city
+Jardim	word
+Jardim Alegre	city
+Jardim Olinda	city
+Jardim de Angicos	city
+Jardim de Piranhas	city
+Jardim do Mulato	city
+Jardim do Seridó	city
+Jardinópolis	city
+Jarinu	city
+Jaru	city
+Jataizinho	city
+Jataí	city
+Jataúba	city
+Jateí	city
+Jati	city
+Jatobá	city
+Jatobá do Piauí	city
+Jaupaci	city
+Jauru	city
+Jaçanã	city
+Jaíba	city
+Jaú	city
+Jaú do Tocantins	city
+Jeceaba	city
+Jefferson City	city
+Jeju	city
+Jenipapo de Minas	city
+Jenipapo dos Vieiras	city
+Jeonju	city
+Jequeri	city
+Jequitaí	city
+Jequitibá	city
+Jequitinhonha	city
+Jequiá da Praia	city
+Jequié	city
+Jeremoabo	city
+Jericó	city
+Jeriquara	city
+Jerumenha	city
+Jerusalém	city
+Jerônimo Monteiro	city
+Jesuânia	city
+Jesuítas	word
+Jesúpolis	city
+Jhansi	city
+Ji'an	city
+Ji-Paraná	city
+Jiamusi	city
+Jiangmen	city
+Jiaozuo	city
+Jiaxing	city
+Jidá	city
+Jieyang	city
+Jijoca de Jericoacoara	city
+Jilin	city
+Jincheng	city
+Jingdezhen	city
+Jingmen	city
+Jingzhou	city
+Jining	city
+Jinzhong	city
+Jinzhou	city
+Jiquiriçá	city
+Jitaúna	city
+Jiujiang	city
+Jiuquan	city
+Jixi	city
+Jiyuan	city
+Joanesburgo	city
+Joanésia	city
+Joanópolis	city
+Joaquim Felício	city
+Joaquim Gomes	city
+Joaquim Nabuco	city
+Joaquim Pires	city
+Joaquim Távora	city
+Joaçaba	city
+Joaíma	city
+Joca Claudino	city
+Joca Marques	city
+Jodhpur	city
+Johor Bahru	city
+Joinville	city
+Jor Baru	city
+Jordânia	city
+Jordão	city
+Joselândia	city
+Josenópolis	city
+José Boiteux	city
+José Bonifácio	city
+José Gonçalves de Minas	city
+José Raydan	city
+José da Penha	city
+José de Freitas	city
+Joviânia	city
+João Alfredo	city
+João Costa	city
+João Câmara	city
+João Dias	city
+João Dourado	city
+João Lisboa	city
+João Monlevade	city
+João Neiva	city
+João Pessoa	city
+João Pinheiro	city
+João Ramalho	city
+Juara	city
+Juarez Távora	city
+Juarina	city
+Juatuba	city
+Juazeirinho	city
+Juazeiro	city
+Juazeiro do Norte	city
+Juazeiro do Piauí	city
+Juba	word
+Jucati	city
+Jucurutu	city
+Jucuruçu	city
+Jucás	city
+Juiz de Fora	city
+Jumirim	city
+Junco do Maranhão	city
+Junco do Seridó	city
+Jundiaí	city
+Jundiaí do Sul	city
+Jundiá	city
+Junqueiro	city
+Junqueirópolis	city
+Jupi	city
+Jupiá	city
+Juquitiba	city
+Juquiá	city
+Juramento	word
+Juranda	city
+Juripiranga	city
+Juruaia	city
+Juruena	city
+Juruti	city
+Juruá	city
+Juscimeira	city
+Jussari	city
+Jussiape	city
+Jutaí	city
+Juti	city
+Juvenília	city
+Juína	city
+Jóia	word
+Júlio Borges	city
+Júlio Mesquita	city
+Júlio de Castilhos	city
+Kabinda	city
+Kaduna	city
+Kagoshima	city
+Kaifeng	city
+Kaloré	city
+Kampala	city
+Kananga	city
+Kandahar	city
+Kangar	city
+Kano	city
+Kanpur	city
+Kansas City	city
+Karbala	city
+Kashgar	city
+Kassala	city
+Kawasaki	city
+Kemerovo	city
+Kenitra	city
+Kermanshah	city
+Khabarovsk	city
+Kiev	city
+Kigali	city
+Kirkuk	city
+Kitakyushu	city
+Kitwe	city
+Klang	city
+Kosovo	country
+Krasnoyarsk	city
+Kryvyi Rih	city
+Kuala Lumpur	city
+Kuantan	city
+Kumamoto	city
+Kumasi	city
+Kumul	city
+Kunming	city
+Kuwait	city
+Kōbe	city
+La Guaira	city
+La Paz	city
+La Plata	city
+Lacerdópolis	city
+Ladainha	city
+Lafaiete Coutinho	city
+Lagamar	city
+Lagarto	word
+Lagedo do Tabocal	city
+Lages	city
+Lago Verde	city
+Lago da Pedra	city
+Lago do Junco	city
+Lago dos Rodrigues	city
+Lagoa	word
+Lagoa Alegre	city
+Lagoa Bonita do Sul	city
+Lagoa Dourada	city
+Lagoa Formosa	city
+Lagoa Grande	city
+Lagoa Grande do Maranhão	city
+Lagoa Nova	city
+Lagoa Real	city
+Lagoa Salgada	city
+Lagoa Santa	city
+Lagoa Seca	city
+Lagoa Vermelha	city
+Lagoa da Canoa	city
+Lagoa da Confusão	city
+Lagoa da Prata	city
+Lagoa de Dentro	city
+Lagoa de Itaenga	city
+Lagoa de Pedras	city
+Lagoa de São Francisco	city
+Lagoa de Velhos	city
+Lagoa do Barro do Piauí	city
+Lagoa do Carro	city
+Lagoa do Mato	city
+Lagoa do Ouro	city
+Lagoa do Piauí	city
+Lagoa do Sítio	city
+Lagoa do Tocantins	city
+Lagoa dos Gatos	city
+Lagoa dos Patos	city
+Lagoa dos Três Cantos	city
+Lagoinha	city
+Lagoinha do Piauí	city
+Lagos	word
+Lagoão	city
+Laguna	word
+Laguna Carapã	city
+Laibin	city
+Laiyang	city
+Laje	city
+Laje do Muriaé	city
+Lajeado	city
+Lajeado Grande	city
+Lajeado Novo	city
+Lajeado do Bugre	city
+Lajedinho	city
+Lajedo	city
+Lajedo do Tabocal	city
+Lajedão	city
+Lajes	word
+Lajes Pintadas	city
+Lajes das Flores	city
+Lajes do Pico	city
+Lajinha	city
+Lamarão	city
+Lambari	city
+Lamego	city
+Lamim	city
+Landri Sales	city
+Langfang	city
+Lanzhou	city
+Laore	city
+Laos	country
+Lapa	city
+Lapão	city
+Laranja da Terra	city
+Laranjal	city
+Laranjal Paulista	city
+Laranjal do Jari	city
+Laranjeiras	city
+Laranjeiras do Sul	city
+Las Piñas	city
+Las Vegas	city
+Lassa	city
+Lassance	city
+Lastro	word
+Lataquia	city
+Lauro Müller	city
+Lauro de Freitas	city
+Lavandeira	city
+Lavras	city
+Lavras da Mangabeira	city
+Lavras do Sul	city
+Lavrinhas	city
+Leandro Ferreira	city
+Lebon Régis	city
+Leeds	city
+Leipzig	city
+Leiria	city
+Leme	city
+Leme do Prado	city
+Lençóis	word
+Lençóis Paulista	city
+Leoberto Leal	city
+Leopoldo de Bulhões	city
+Leshan	city
+Lesoto	country
+Letónia	country
+Letônia	country
+León de Los Aldama	city
+Leópolis	city
+Lianyungang	city
+Liaocheng	city
+Liaoyang	city
+Liaoyuan	city
+Liberato Salzano	city
+Liberdade	word
+Libreville	city
+Libéria	country
+Licínio de Almeida	city
+Lidianópolis	city
+Liechtenstein	country
+Lilongué	city
+Lima Campos	city
+Lima Duarte	city
+Limeira	city
+Limeira do Oeste	city
+Limoeiro	city
+Limoeiro de Anadia	city
+Limoeiro do Ajuru	city
+Limoeiro do Norte	city
+Lincang	city
+Lindoeste	city
+Lindolfo Collor	city
+Lindóia	city
+Lindóia do Sul	city
+Linfen	city
+Linha Nova	city
+Linhares	city
+Lins	city
+Linyi	city
+Lisboa	city
+Lishui	city
+Lituânia	country
+Liupanshui	city
+Liuzhou	city
+Liverpool	city
+Livramento	city
+Livramento de Nossa Senhora	city
+Lizarda	city
+Loanda	city
+Lobato	city
+Logradouro	word
+Lokoja	city
+Lomé	city
+Londres	city
+Londrina	word
+Longyan	city
+Lontra	word
+Lontras	city
+Loudi	city
+Loulé	city
+Loures	city
+Lourinhã	city
+Lousada	city
+Lousã	city
+Louveira	city
+Luanda	city
+Lubango	city
+Lubumbashi	city
+Lucas do Rio Verde	city
+Lucena	city
+Lucianópolis	city
+Luciara	city
+Lucknow	city
+Lucrécia	city
+Ludhiana	city
+Lufeng	city
+Luisburgo	city
+Luislândia	city
+Luiz Alves	city
+Luiz Antônio	city
+Luiziana	city
+Luiziânia	city
+Luminárias	city
+Lunardelli	city
+Luoyang	city
+Lupionópolis	city
+Lupércio	city
+Lusaca	city
+Lutécia	city
+Luxemburgo	city
+Luz	word
+Luzerna	city
+Luzhou	city
+Luzilândia	city
+Luzinópolis	city
+Luziânia	city
+Luís Correia	city
+Luís Domingues	city
+Luís Eduardo Magalhães	city
+Luís Gomes	city
+Lviv	city
+Lyon	city
+Lábrea	city
+Líbano	country
+Líbia	country
+Lüliang	city
+Maanshan	city
+Macajuba	city
+Macambira	city
+Macaparana	city
+Macapá	city
+Macarani	city
+Macatuba	city
+Macau	city
+Macaubal	city
+Macaé	city
+Macaíba	city
+Macaúbas	city
+Macedo de Cavaleiros	city
+Macedónia do Norte	country
+Macedônia	city
+Macedônia do Norte	country
+Maceió	city
+Machacalis	city
+Machadinho	city
+Machado	city
+Machados	word
+Machico	city
+Macieira	word
+Macuco	city
+Macururé	city
+Macáçar	city
+Madagascar	country
+Madagáscar	country
+Madeiro	city
+Madre de Deus	city
+Madre de Deus de Minas	city
+Madurai	city
+Maetinga	city
+Mafra	city
+Magalhães Barata	city
+Magalhães de Almeida	city
+Magé	city
+Mahackala	city
+Maia	word
+Maiduguri	city
+Maiquinique	city
+Mairinque	city
+Mairiporã	city
+Mairipotaba	city
+Major Gercino	city
+Major Izidoro	city
+Major Sales	city
+Major Vieira	city
+Makurdi	city
+Malabo	city
+Malacacheta	city
+Malanje	city
+Malawi	country
+Maldivas	country
+Malegaon	city
+Malhada	city
+Malhada de Pedras	city
+Malhada dos Bois	city
+Malhador	city
+Mali	country
+Malta	city
+Malásia	country
+Mamanguape	city
+Mambaí	city
+Mamborê	city
+Mamonas	city
+Mampituba	city
+Manacapuru	city
+Managua	city
+Manaquiri	city
+Manari	city
+Manaus	city
+Manaíra	city
+Mandaguari	city
+Mandaguaçu	city
+Mandalay	city
+Mandirituba	city
+Manduri	city
+Manfrinópolis	city
+Mangalor	city
+Mangaratiba	city
+Mangualde	city
+Mangueirinha	city
+Manhuaçu	city
+Manhumirim	city
+Manicoré	city
+Manila	city
+Manoel Emídio	city
+Manoel Ribas	city
+Manoel Urbano	city
+Manoel Viana	city
+Manoel Vitorino	city
+Mansidão	city
+Manteigas	word
+Mantena	city
+Mantenópolis	city
+Maputo	city
+Maquiné	city
+Mar Vermelho	city
+Mar de Espanha	city
+Mara Rosa	city
+Marabá	city
+Marabá Paulista	city
+Maracaibo	city
+Maracaju	city
+Maracajá	city
+Maracanaú	city
+Maracanã	city
+Maracay	city
+Maracaçumé	city
+Maracaí	city
+Maracás	city
+Maragogi	city
+Maragogipe	city
+Maraial	city
+Marajá do Sena	city
+Maranguape	city
+Maranhãozinho	city
+Marapanim	city
+Marapoama	city
+Marataízes	city
+Maratá	city
+Marau	city
+Maravilha	word
+Maravilhas	word
+Maraã	city
+Maraú	city
+Marcação	word
+Marcelino Ramos	city
+Marcelino Vieira	city
+Marcelândia	city
+Marcionílio Souza	city
+Marco de Canaveses	city
+Marcolândia	city
+Marcos Parente	city
+Marechal Cândido Rondon	city
+Marechal Deodoro	city
+Marechal Floriano	city
+Marechal Thaumaturgo	city
+Marema	city
+Maria Helena	city
+Maria da Fé	city
+Marialva	city
+Mariana Pimentel	city
+Mariano Moro	city
+Marianópolis do Tocantins	city
+Maribondo	city
+Maricá	city
+Marilac	city
+Marilândia	city
+Marilândia do Sul	city
+Maringá	city
+Marinha Grande	city
+Marinópolis	city
+Maripá	city
+Maripá de Minas	city
+Marituba	city
+Marizópolis	city
+Mariápolis	city
+Mariópolis	city
+Marliéria	city
+Marmeleiro	city
+Marmelópolis	city
+Marques de Souza	city
+Marquinho	city
+Marraquexe	city
+Marrocos	country
+Marselha	city
+Martinho Campos	city
+Martins Soares	city
+Martinópole	city
+Martinópolis	city
+Maruim	city
+Marumbi	city
+Marvão	city
+Marzagão	city
+Mascate	city
+Mascate e Omã	country
+Mascote	word
+Massapê	city
+Massapê do Piauí	city
+Massaranduba	city
+Masvingo	city
+Mata	word
+Mata Grande	city
+Mata Roma	city
+Mata Verde	city
+Mata de São João	city
+Mata-Utu	city
+Mataraca	city
+Mateiros	city
+Matelândia	city
+Materlândia	city
+Mateus Leme	city
+Mathias Lobato	city
+Matias Barbosa	city
+Matias Cardoso	city
+Matias Olímpio	city
+Matinha	city
+Matinhas	city
+Matinhos	city
+Matipó	city
+Mato Castelhano	city
+Mato Grosso	city
+Mato Leitão	city
+Mato Queimado	city
+Mato Rico	city
+Mato Verde	city
+Matola	city
+Matos Costa	city
+Matosinhos	city
+Matozinhos	city
+Matrinchã	city
+Matriz de Camaragibe	city
+Matsuyama	city
+Matupá	city
+Matureia	city
+Maturín	city
+Matutina	city
+Matão	city
+Matões	city
+Matões do Norte	city
+Maurilândia	city
+Maurilândia do Tocantins	city
+Mauriti	city
+Mauritânia	country
+Maurícia	country
+Mauá	city
+Mauá da Serra	city
+Maués	city
+Maxaranguape	city
+Maximiliano de Almeida	city
+Mazagão	city
+Mazatlán	city
+Maçambara	city
+Maçambará	city
+Mação	city
+Mbale	city
+Mealhada	city
+Medan	city
+Medeiros	city
+Medeiros Neto	city
+Medellín	city
+Medianeira	city
+Medicilândia	city
+Medina	city
+Meerut	city
+Meishan	city
+Meizhou	city
+Meknès	city
+Meleiro	city
+Melgaço	city
+Mendes	city
+Mendes Pimentel	city
+Mendonça	city
+Mercês	city
+Meridiano	word
+Mersim	city
+Meruoca	city
+Mesa	word
+Mesquita	word
+Messias	city
+Messias Targino	city
+Mesão Frio	city
+Mesópolis	city
+Mexicali	city
+Mianyang	city
+Micronésia	country
+Miguel Alves	city
+Miguel Calmon	city
+Miguel Leão	city
+Miguel Pereira	city
+Miguelópolis	city
+Milagres	word
+Milagres do Maranhão	city
+Milhã	city
+Milton Brandão	city
+Milwaukee	city
+Milão	city
+Mimoso de Goiás	city
+Mimoso do Sul	city
+Minador do Negrão	city
+Minas Novas	city
+Minas do Leão	city
+Minaçu	city
+Minduri	city
+Mineiros	word
+Mineiros do Tietê	city
+Ministro Andreazza	city
+Minsk	city
+Mira Estrela	city
+Mira-Bhayandar	city
+Miracatu	city
+Miracema	city
+Miracema do Tocantins	city
+Mirador	city
+Miradouro	word
+Miraguaí	city
+Miranda	city
+Miranda do Corvo	city
+Miranda do Douro	city
+Miranda do Norte	city
+Mirandela	city
+Mirandiba	city
+Mirandópolis	city
+Mirangaba	city
+Miranorte	city
+Mirante	city
+Mirante da Serra	city
+Mirante do Paranapanema	city
+Miraselva	city
+Mirassol	city
+Mirassolândia	city
+Miravânia	city
+Miraí	city
+Miraíma	city
+Mirim Doce	city
+Mirinzal	city
+Missal	city
+Mississauga	city
+Missão Velha	city
+Mixco	city
+Mocajuba	city
+Mococa	city
+Modelo	word
+Moeda	word
+Mogadixo	city
+Mogadouro	city
+Mogadíscio	city
+Mogeiro	city
+Mogi Guaçu	city
+Mogi Mirim	city
+Mogi das Cruzes	city
+Moimenta da Beira	city
+Moiporá	city
+Moita	city
+Moita Bonita	city
+Moju	city
+Mojuí dos Campos	city
+Moldávia	country
+Mombaça	city
+Mombuca	city
+Monchique	city
+Mondaí	city
+Mondim de Basto	city
+Monforte	city
+Mongaguá	city
+Mongólia	country
+Monjolos	city
+Monróvia	city
+Monsenhor Gil	city
+Monsenhor Hipólito	city
+Monsenhor Paulo	city
+Monsenhor Tabosa	city
+Montadas	word
+Montalegre	city
+Montalvânia	city
+Montanha	word
+Montanhas	word
+Montauri	city
+Monte Alegre	city
+Monte Alegre de Goiás	city
+Monte Alegre de Minas	city
+Monte Alegre de Sergipe	city
+Monte Alegre do Piauí	city
+Monte Alegre do Sul	city
+Monte Alegre dos Campos	city
+Monte Alto	city
+Monte Aprazível	city
+Monte Azul	city
+Monte Azul Paulista	city
+Monte Belo	city
+Monte Belo do Sul	city
+Monte Carlo	city
+Monte Carmelo	city
+Monte Castelo	city
+Monte Formoso	city
+Monte Horebe	city
+Monte Mor	city
+Monte Negro	city
+Monte Santo	city
+Monte Santo de Minas	city
+Monte Santo do Tocantins	city
+Monte Sião	city
+Monte das Gameleiras	city
+Monte do Carmo	city
+Monteiro Lobato	city
+Monteirópolis	city
+Montemor-o-Novo	city
+Montemor-o-Velho	city
+Montenegro	city
+Monterrei	city
+Monterrey	city
+Montes Altos	city
+Montes Claros	city
+Montes Claros de Goiás	city
+Montevidéu	city
+Montezuma	city
+Montijo	city
+Montividiu	city
+Montividiu do Norte	city
+Montreal	city
+Monção	word
+Monções	word
+Morada Nova	city
+Morada Nova de Minas	city
+Moradabad	city
+Moraújo	city
+Moreilândia	city
+Moreira Sales	city
+Mormaço	city
+Morpará	city
+Morretes	city
+Morrinhos	city
+Morrinhos do Sul	city
+Morro Agudo	city
+Morro Agudo de Goiás	city
+Morro Grande	city
+Morro Redondo	city
+Morro Reuter	city
+Morro da Fumaça	city
+Morro da Garça	city
+Morro do Chapéu	city
+Morro do Chapéu do Piauí	city
+Morro do Pilar	city
+Morros	word
+Mortugaba	city
+Mortágua	city
+Morungaba	city
+Moscou	city
+Moscovo	city
+Mossoró	city
+Mossul	city
+Mossâmedes	city
+Mostardas	city
+Motuca	city
+Moura	city
+Mourão	city
+Mozarlândia	city
+Moçambique	country
+Muaná	city
+Mucajaí	city
+Mucambo	city
+Mucugê	city
+Mucuri	city
+Mucurici	city
+Mudanjiang	city
+Muitos Capões	city
+Muliterno	city
+Multan	city
+Mulungu	city
+Mulungu do Morro	city
+Mundo Novo	city
+Munhoz	city
+Munhoz de Mello	city
+Munhoz de Melo	city
+Município do Corvo	city
+Munique	city
+Muniz Ferreira	city
+Muniz Freire	city
+Muntinlupa	city
+Muqui	city
+Muquém do São Francisco	city
+Muriaé	city
+Muribeca	city
+Murici	city
+Murici dos Portelas	city
+Muricilândia	city
+Muritiba	city
+Murtosa	city
+Murutinga do Sul	city
+Murça	city
+Mutum	city
+Mutunópolis	city
+Mutuípe	city
+Muzambinho	city
+Muçum	city
+Mwanza	city
+Myanmar	country
+Málaga	city
+Mário Campos	city
+Mâncio Lima	city
+Mãe do Rio	city
+Mérida	city
+Mértola	city
+Métropole de Lyon	city
+México	country
+Mêda	city
+Mónaco	country
+Mônaco	country
+Naberejnye Chelny	city
+Nacip Raydan	city
+Nagoia	city
+Nagpur	city
+Nairóbi	city
+Namangan	city
+Nampula	city
+Namyangju	city
+Namíbia	country
+Nanchang	city
+Nanchong	city
+Nanning	city
+Nanping	city
+Nanquim	city
+Nantong	city
+Nanuque	city
+Nanyang	city
+Naoero	country
+Naque	city
+Narandiba	city
+Narayanganj	city
+Nashik	city
+Nashville	city
+Nassíria	city
+Natal	word
+Natalândia	city
+Natividade	city
+Natividade da Serra	city
+Natuba	city
+Natércia	city
+Nauru	country
+Navegantes	word
+Navi Mumbai	city
+Naviraí	city
+Naypyidaw	city
+Nazarezinho	city
+Nazaré Paulista	city
+Nazaré da Mata	city
+Nazaré do Piauí	city
+Nazária	city
+Nazário	city
+Ndola	city
+Neijiang	city
+Nelas	word
+Nellore	city
+Nepal	country
+Nerópolis	city
+Neves Paulista	city
+Neópolis	city
+Nhamundá	city
+Nhandeara	city
+Niamey	city
+Nicarágua	country
+Nicolau Vergueiro	city
+Nigéria	country
+Niigata	city
+Nilo Peçanha	city
+Nilópolis	city
+Nina Rodrigues	city
+Ningbo	city
+Ningde	city
+Ninheira	city
+Nioaque	city
+Nipoã	city
+Niquelândia	city
+Niterói	city
+Niue	country
+Nobres	word
+Noida	city
+Nonoai	city
+Nordeste	word
+Nordestina	word
+Normandia	city
+Nortelândia	city
+Noruega	country
+Nossa Senhora Aparecida	city
+Nossa Senhora da Glória	city
+Nossa Senhora das Dores	city
+Nossa Senhora das Graças	city
+Nossa Senhora de Lourdes	city
+Nossa Senhora de Nazaré	city
+Nossa Senhora do Livramento	city
+Nossa Senhora do Socorro	city
+Nossa Senhora dos Remédios	city
+Nouakchott	city
+Nova Aliança	city
+Nova Aliança do Ivaí	city
+Nova Alvorada	city
+Nova Alvorada do Sul	city
+Nova América	city
+Nova América da Colina	city
+Nova Andradina	city
+Nova Araçá	city
+Nova Aurora	city
+Nova Bandeirantes	city
+Nova Bassano	city
+Nova Belém	city
+Nova Boa Vista	city
+Nova Brasilândia	city
+Nova Bréscia	city
+Nova Campina	city
+Nova Canaã	city
+Nova Canaã Paulista	city
+Nova Canaã do Norte	city
+Nova Candelária	city
+Nova Cantu	city
+Nova Castilho	city
+Nova Colinas	city
+Nova Crixás	city
+Nova Cruz	city
+Nova Era	city
+Nova Erechim	city
+Nova Esperança	city
+Nova Esperança do Piriá	city
+Nova Esperança do Sudoeste	city
+Nova Esperança do Sul	city
+Nova Europa	city
+Nova Floresta	city
+Nova Friburgo	city
+Nova Fátima	city
+Nova Glória	city
+Nova Granada	city
+Nova Guarita	city
+Nova Guataporanga	city
+Nova Hartz	city
+Nova Ibiá	city
+Nova Iguaçu	city
+Nova Iguaçu de Goiás	city
+Nova Independência	city
+Nova Iorque	city
+Nova Ipixuna	city
+Nova Itaberaba	city
+Nova Itarana	city
+Nova Lacerda	city
+Nova Laranjeiras	city
+Nova Lima	city
+Nova Londrina	city
+Nova Luzitânia	city
+Nova Mamoré	city
+Nova Marilândia	city
+Nova Maringá	city
+Nova Monte Verde	city
+Nova Mutum	city
+Nova Módica	city
+Nova Nazaré	city
+Nova Odessa	city
+Nova Olinda	city
+Nova Olinda do Maranhão	city
+Nova Olinda do Norte	city
+Nova Olímpia	city
+Nova Palma	city
+Nova Palmeira	city
+Nova Petrópolis	city
+Nova Ponte	city
+Nova Porteirinha	city
+Nova Prata	city
+Nova Prata do Iguaçu	city
+Nova Pádua	city
+Nova Ramada	city
+Nova Redenção	city
+Nova Resende	city
+Nova Roma	city
+Nova Roma do Sul	city
+Nova Rosalândia	city
+Nova Russas	city
+Nova Santa Bárbara	city
+Nova Santa Helena	city
+Nova Santa Rita	city
+Nova Santa Rosa	city
+Nova Serrana	city
+Nova Soure	city
+Nova Tebas	city
+Nova Timboteua	city
+Nova Trento	city
+Nova Ubiratã	city
+Nova União	city
+Nova Veneza	city
+Nova Venécia	city
+Nova Viçosa	city
+Nova Xavantina	city
+Nova Zelândia	country
+Novais	city
+Novo Acordo	city
+Novo Airão	city
+Novo Alegre	city
+Novo Aripuanã	city
+Novo Barreiro	city
+Novo Brasil	city
+Novo Cabrais	city
+Novo Cairo	city
+Novo Cruzeiro	city
+Novo Gama	city
+Novo Hamburgo	city
+Novo Horizonte	city
+Novo Horizonte do Norte	city
+Novo Horizonte do Oeste	city
+Novo Horizonte do Sul	city
+Novo Itacolomi	city
+Novo Jardim	city
+Novo Lino	city
+Novo Machado	city
+Novo Mundo	city
+Novo Oriente	city
+Novo Oriente de Minas	city
+Novo Oriente do Piauí	city
+Novo Planalto	city
+Novo Progresso	city
+Novo Repartimento	city
+Novo Santo Antônio	city
+Novo São Joaquim	city
+Novo Taipé	city
+Novo Tiradentes	city
+Novo Triunfo	city
+Novo Xingu	city
+Novorizonte	city
+Novosibirsk	city
+Nuporanga	city
+Nuremberg	city
+Nuremberga	city
+Nápoles	city
+Não-Me-Toque	city
+Níger	country
+Níjni Novgorod	city
+Nísia Floresta	city
+Ocara	city
+Ocauçu	city
+Odemira	city
+Odivelas	city
+Oeiras	city
+Oeiras do Pará	city
+Ogbomosho	city
+Oiapoque	city
+Okayama	city
+Oklahoma City	city
+Oleiros	city
+Olho-d'Água do Borges	city
+Olhos-d'Água	city
+Olhão	city
+Olinda Nova do Maranhão	city
+Olindina	city
+Olivedos	city
+Oliveira Fortes	city
+Oliveira de Azeméis	city
+Oliveira de Frades	city
+Oliveira de Fátima	city
+Oliveira do Bairro	city
+Oliveira do Hospital	city
+Oliveira dos Brejinhos	city
+Olivença	city
+Olímpia	city
+Olímpio Noronha	city
+Omdurman	city
+Omsk	city
+Omã	country
+Onda Verde	city
+Onitsha	city
+Onça de Pitangui	city
+Oratórios	word
+Ordos	city
+Oremburgo	city
+Oriente	city
+Orindiúva	city
+Oriximiná	city
+Orizona	city
+Orizânia	city
+Orleans	city
+Orlândia	city
+Orobó	city
+Orocó	city
+Ortigueira	city
+Orã	city
+Orós	city
+Osaka	city
+Oscar Bressane	city
+Osogbo	city
+Osvaldo Cruz	city
+Otacílio Costa	city
+Ottawa	city
+Oujda	city
+Ouricuri	city
+Ourilândia do Norte	city
+Ourinhos	city
+Ourique	city
+Ourizona	city
+Ouriçangas	city
+Ouro	word
+Ouro Branco	city
+Ouro Fino	city
+Ouro Preto	city
+Ouro Preto do Oeste	city
+Ouro Velho	city
+Ouro Verde	city
+Ouro Verde de Goiás	city
+Ouro Verde de Minas	city
+Ouro Verde do Oeste	city
+Ouroeste	city
+Ourolândia	city
+Ourém	city
+Ouvidor	word
+Ovar	city
+Owerri	city
+Pacaembu	city
+Pacajus	city
+Pacajá	city
+Pacaraima	city
+Pacatuba	city
+Pacoti	city
+Pacujá	city
+Padang	city
+Padre Bernardo	city
+Padre Carvalho	city
+Padre Marcos	city
+Padre Paraíso	city
+Paes Landim	city
+Pai Pedro	city
+Paial	city
+Paim Filho	city
+Paineiras	city
+Painel	word
+Pains	city
+Paiva	city
+Paiçandu	city
+Pajeú do Piauí	city
+Palau	country
+Palestina	city
+Palestina de Goiás	city
+Palestina do Pará	city
+Palhano	city
+Palhoça	city
+Palimbão	city
+Palma	word
+Palma Sola	city
+Palmares	city
+Palmares Paulista	city
+Palmares do Sul	city
+Palmas	word
+Palmas de Monte Alto	city
+Palmeira	word
+Palmeira das Missões	city
+Palmeira do Piauí	city
+Palmeira dos Índios	city
+Palmeirais	city
+Palmeirante	city
+Palmeiras	word
+Palmeiras de Goiás	city
+Palmeiras do Tocantins	city
+Palmeirina	city
+Palmeirândia	city
+Palmeirópolis	city
+Palmela	city
+Palmelo	city
+Palminópolis	city
+Palmital	city
+Palmitinho	city
+Palmitos	city
+Palmácia	city
+Palmópolis	city
+Palotina	city
+Pampilhosa da Serra	city
+Panambi	city
+Panamá	city
+Pancas	city
+Panelas	word
+Panorama	word
+Pantano Grande	city
+Panzhihua	city
+Papagaios	word
+Papanduva	city
+Papremis	city
+Papua-Nova Guiné	country
+Paquetá	city
+Paquistão	country
+Paracambi	city
+Paracatu	city
+Parachinar	city
+Paracuru	city
+Paragominas	city
+Paraguai	country
+Paraguaçu	city
+Paraguaçu Paulista	city
+Paraibano	word
+Paraibuna	city
+Paraipaba	city
+Paraisópolis	city
+Parambu	city
+Paramirim	city
+Paramoti	city
+Paranacity	city
+Paranaguá	city
+Paranaiguara	city
+Paranapanema	city
+Paranapoema	city
+Paranapuã	city
+Paranatama	city
+Paranatinga	city
+Paranavaí	city
+Paranaíba	city
+Paranaíta	city
+Paranhos	city
+Paraná	city
+Paranã	city
+Paraopeba	city
+Parapuã	city
+Parari	city
+Paratinga	city
+Paraty	city
+Parauapebas	city
+Parazinho	city
+Paraí	city
+Paraíba do Sul	city
+Paraíso	word
+Paraíso das Águas	city
+Paraíso do Norte	city
+Paraíso do Sul	city
+Paraíso do Tocantins	city
+Paraú	city
+Paraúna	city
+Pardinho	city
+Pareci Novo	city
+Parecis	city
+Paredes	word
+Paredes de Coura	city
+Parelhas	word
+Pariconha	city
+Parintins	city
+Paripiranga	city
+Paripueira	city
+Pariquera-Açu	city
+Paris	city
+Parisi	city
+Parnaguá	city
+Parnamirim	city
+Parnarama	city
+Parnaíba	city
+Parobé	city
+Pará de Minas	city
+Pasig	city
+Passa Quatro	city
+Passa Tempo	city
+Passa-Sete	city
+Passa-Vinte	city
+Passa-e-Fica	city
+Passabém	city
+Passagem	word
+Passagem Franca	city
+Passagem Franca do Piauí	city
+Passira	city
+Passo Fundo	city
+Passo de Camaragibe	city
+Passo de Torres	city
+Passo do Sobrado	city
+Passos	word
+Passos Maia	city
+Pastos Bons	city
+Patan	city
+Patna	city
+Pato Bragado	city
+Pato Branco	city
+Patos	word
+Patos de Minas	city
+Patos do Piauí	city
+Patrocínio	word
+Patrocínio Paulista	city
+Patrocínio do Muriaé	city
+Paty do Alferes	city
+Pau Brasil	city
+Pau dos Ferros	city
+Pau-d'Arco	city
+Paudalho	city
+Pauini	city
+Paula Cândido	city
+Paula Freitas	city
+Pauliceia	city
+Paulicéia	city
+Paulino Neves	city
+Paulista	word
+Paulistana	word
+Paulistas	word
+Paulistânia	city
+Paulo Afonso	city
+Paulo Bento	city
+Paulo Frontin	city
+Paulo Jacinto	city
+Paulo Lopes	city
+Paulo Ramos	city
+Paulo de Faria	city
+Paulínia	city
+Paverama	city
+Pavussu	city
+Pavão	city
+Paço do Lumiar	city
+Paços de Ferreira	city
+Países Baixos	country
+Peabiru	city
+Pederneiras	word
+Pedra	word
+Pedra Azul	city
+Pedra Bela	city
+Pedra Bonita	city
+Pedra Branca	city
+Pedra Branca do Amapari	city
+Pedra Dourada	city
+Pedra Grande	city
+Pedra Lavrada	city
+Pedra Mole	city
+Pedra Preta	city
+Pedra do Anta	city
+Pedra do Indaiá	city
+Pedralva	city
+Pedranópolis	city
+Pedras Altas	city
+Pedras Grandes	city
+Pedras de Fogo	city
+Pedras de Maria da Cruz	city
+Pedregulho	city
+Pedreira	word
+Pedreiras	word
+Pedrinhas	word
+Pedrinhas Paulista	city
+Pedrinópolis	city
+Pedro Afonso	city
+Pedro Alexandre	city
+Pedro Avelino	city
+Pedro Canário	city
+Pedro Gomes	city
+Pedro II	city
+Pedro Laurentino	city
+Pedro Leopoldo	city
+Pedro Osório	city
+Pedro Régis	city
+Pedro Teixeira	city
+Pedro Velho	city
+Pedro de Toledo	city
+Pedro do Rosário	city
+Pedrão	city
+Pedrógão Grande	city
+Peixe	word
+Peixe-Boi	city
+Peixoto de Azevedo	city
+Pejuçara	city
+Pekanbaru	city
+Pelotas	city
+Penacova	city
+Penafiel	city
+Penaforte	city
+Penalva	city
+Penalva do Castelo	city
+Penamacor	city
+Pendências	city
+Penedo	word
+Penedono	city
+Penela	city
+Penha	city
+Peniche	city
+Penápolis	city
+Pequeri	city
+Pequi	city
+Pequim	city
+Pequizeiro	city
+Perdigão	city
+Perdizes	city
+Perdões	city
+Pereira	city
+Pereira Barreto	city
+Pereiras	city
+Pereiro	city
+Peri Mirim	city
+Periquito	city
+Peritiba	city
+Peritoró	city
+Perm	city
+Perobal	city
+Perolândia	city
+Perth	city
+Peru	country
+Peruíbe	city
+Pescador	word
+Pescaria Brava	city
+Peshawar	city
+Peso da Régua	city
+Pesqueira	word
+Petaling Jaya	city
+Petrolina	city
+Petrolina de Goiás	city
+Petrolândia	city
+Petrópolis	city
+Pexauar	city
+Peçanha	city
+Phnom Penh	city
+Phoenix	city
+Piacatu	city
+Piancó	city
+Piatã	city
+Piau	city
+Piaçabuçu	city
+Picada Café	city
+Picos	word
+Picuí	city
+Piedade	word
+Piedade de Caratinga	city
+Piedade de Ponte Nova	city
+Piedade do Rio Grande	city
+Piedade dos Gerais	city
+Pikine	city
+Pilar de Goiás	city
+Pilar do Sul	city
+Pilão Arcado	city
+Pilões	city
+Pilõezinhos	city
+Pimenta	word
+Pimenta Bueno	city
+Pimenteiras	city
+Pimenteiras do Oeste	city
+Pindamonhangaba	city
+Pindaré-Mirim	city
+Pindaí	city
+Pindoba	city
+Pindobaçu	city
+Pindorama	city
+Pindorama do Tocantins	city
+Pindoretama	city
+Pingdingshan	city
+Pingliang	city
+Pingo-d'Água	city
+Pingxiang	city
+Pinhais	word
+Pinhal	city
+Pinhal Grande	city
+Pinhal da Serra	city
+Pinhal de São Bento	city
+Pinhalzinho	city
+Pinhalão	city
+Pinheiral	word
+Pinheirinho do Vale	city
+Pinheiro	city
+Pinheiro Machado	city
+Pinheiro Preto	city
+Pinheiros	word
+Pinhel	city
+Pinhão	city
+Pintadas	word
+Pinto Bandeira	city
+Pintópolis	city
+Pio IX	city
+Pio XII	city
+Piquerobi	city
+Piquet Carneiro	city
+Piquete	city
+Piracaia	city
+Piracanjuba	city
+Piracema	city
+Piracicaba	city
+Piracuruca	city
+Piraju	city
+Pirajuba	city
+Pirajuí	city
+Pirambu	city
+Piranga	city
+Pirangi	city
+Piranguinho	city
+Piranguçu	city
+Piranhas	city
+Pirapemas	city
+Pirapetinga	city
+Pirapora	city
+Pirapora do Bom Jesus	city
+Pirapozinho	city
+Pirapó	city
+Piraquara	city
+Piraquê	city
+Pirassununga	city
+Piratini	city
+Piratininga	city
+Piratuba	city
+Piraí	city
+Piraí do Norte	city
+Piraí do Sul	city
+Piraúba	city
+Pirenópolis	city
+Pires Ferreira	city
+Pires do Rio	city
+Piripiri	city
+Piripá	city
+Piritiba	city
+Pirpirituba	city
+Pitanga	word
+Pitangueiras	city
+Pitangui	city
+Pitimbu	city
+Pium	city
+Piumhi	city
+Piçarra	city
+Piên	city
+Piúma	city
+Placas	word
+Planaltina	city
+Planaltina do Paraná	city
+Planaltino	city
+Planalto	word
+Planalto Alegre	city
+Planalto da Serra	city
+Planura	city
+Plácido de Castro	city
+Pocinhos	city
+Poconé	city
+Pocrane	city
+Pohang	city
+Pointe-Noire	city
+Pojuca	city
+Poloni	city
+Polónia	country
+Polônia	country
+Pombal	city
+Pombos	word
+Pomerode	city
+Pompéu	city
+Pongaí	city
+Ponta Delgada	city
+Ponta Grossa	city
+Ponta Porã	city
+Ponta de Pedras	city
+Ponta do Sol	city
+Pontal	city
+Pontal do Araguaia	city
+Pontal do Paraná	city
+Pontalina	city
+Pontalinda	city
+Ponte Alta	city
+Ponte Alta do Bom Jesus	city
+Ponte Alta do Norte	city
+Ponte Alta do Tocantins	city
+Ponte Branca	city
+Ponte Nova	city
+Ponte Preta	city
+Ponte Serrada	city
+Ponte da Barca	city
+Ponte de Lima	city
+Ponte de Sor	city
+Pontes Gestal	city
+Pontes e Lacerda	city
+Pontianak	city
+Ponto Belo	city
+Ponto Chique	city
+Ponto Novo	city
+Ponto dos Volantes	city
+Pontão	city
+Populina	city
+Poranga	city
+Porangaba	city
+Porangatu	city
+Porciúncula	city
+Porecatu	city
+Port Harcourt	city
+Portalegre	city
+Porteiras	city
+Porteirinha	city
+Porteirão	city
+Portel	city
+Portelândia	city
+Portimão	city
+Portland	city
+Porto	word
+Porto Acre	city
+Porto Alegre	city
+Porto Alegre do Norte	city
+Porto Alegre do Piauí	city
+Porto Alegre do Tocantins	city
+Porto Amazonas	city
+Porto Barreiro	city
+Porto Belo	city
+Porto Calvo	city
+Porto Esperidião	city
+Porto Estrela	city
+Porto Feliz	city
+Porto Ferreira	city
+Porto Firme	city
+Porto Franco	city
+Porto Grande	city
+Porto Lucena	city
+Porto Mauá	city
+Porto Moniz	city
+Porto Murtinho	city
+Porto Nacional	city
+Porto Príncipe	city
+Porto Real	city
+Porto Real do Colégio	city
+Porto Rico	city
+Porto Rico do Maranhão	city
+Porto Said	city
+Porto Santo	city
+Porto Seguro	city
+Porto Sudão	city
+Porto União	city
+Porto Velho	city
+Porto Vera Cruz	city
+Porto Vitória	city
+Porto Walter	city
+Porto Xavier	city
+Porto da Folha	city
+Porto de Moz	city
+Porto de Mós	city
+Porto de Pedras	city
+Porto do Mangue	city
+Porto dos Gaúchos	city
+Portugal	country
+Portão	word
+Posse	word
+Potengi	city
+Potim	city
+Potiraguá	city
+Potirendaba	city
+Potiretama	city
+Poté	city
+Pouso Alegre	city
+Pouso Alto	city
+Pouso Novo	city
+Pouso Redondo	city
+Povoação	word
+Poxoréu	city
+Poá	city
+Poço Branco	city
+Poço Dantas	city
+Poço Fundo	city
+Poço Redondo	city
+Poço Verde	city
+Poço das Antas	city
+Poço das Trincheiras	city
+Poço de José de Moura	city
+Poços de Caldas	city
+Poção	word
+Poção de Pedras	city
+Poções	word
+Pracinha	city
+Pracuúba	city
+Prado	city
+Prado Ferreira	city
+Prados	word
+Pradópolis	city
+Praga	word
+Praia Grande	city
+Praia Norte	city
+Praia da Vitória	city
+Prainha	city
+Pranchita	city
+Prata	word
+Prata do Piauí	city
+Pratinha	city
+Pratápolis	city
+Pratânia	city
+Prayagraj	city
+Presidente Alves	city
+Presidente Bernardes	city
+Presidente Castello Branco	city
+Presidente Castelo Branco	city
+Presidente Dutra	city
+Presidente Epitácio	city
+Presidente Figueiredo	city
+Presidente Getúlio	city
+Presidente Juscelino	city
+Presidente Jânio Quadros	city
+Presidente Kennedy	city
+Presidente Kubitschek	city
+Presidente Lucena	city
+Presidente Médici	city
+Presidente Nereu	city
+Presidente Olegário	city
+Presidente Prudente	city
+Presidente Sarney	city
+Presidente Tancredo Neves	city
+Presidente Vargas	city
+Presidente Venceslau	city
+Pretória	city
+Primavera	word
+Primavera de Rondônia	city
+Primavera do Leste	city
+Primeira Cruz	city
+Primeiro de Maio	city
+Princesa	word
+Princesa Isabel	city
+Principado de Waldeck	country
+Proença-a-Nova	city
+Professor Jamil	city
+Progresso	word
+Promissão	city
+Propriá	city
+Protásio Alves	city
+Prudente de Morais	city
+Prudentópolis	city
+Pu'er	city
+Pudong	city
+Puente Alto	city
+Pugmil	city
+Pune	city
+Pureza	word
+Putian	city
+Putinga	city
+Puxinanã	city
+Pyeongtaek	city
+Pyongyang	city
+Pão de Açúcar	city
+Pé de Serra	city
+Pérola	city
+Póvoa de Lanhoso	city
+Póvoa de Varzim	city
+Qaraghandy	city
+Qingdao	city
+Qinhuangdao	city
+Qinzhou	city
+Qiqihar	city
+Qitaihe	city
+Quadra	word
+Quang Ninh	city
+Quanzhou	city
+Quaraí	city
+Quartel Geral	city
+Quarto Centenário	city
+Quatiguá	city
+Quatipuru	city
+Quatis	city
+Quatro Barras	city
+Quatro Irmãos	city
+Quatro Pontes	city
+Quatá	city
+Quebec	city
+Quebrangulo	city
+Quedas do Iguaçu	city
+Queimada Nova	city
+Queimadas	word
+Queimados	word
+Queiroz	city
+Queluz	city
+Queluzito	city
+Querência	city
+Querência do Norte	city
+Quetta	city
+Quevedos	city
+Quigali	city
+Quijingue	city
+Quilamba Quiaxi	city
+Quilombo	city
+Quinta do Sol	city
+Quinxassa	city
+Quinze de Novembro	city
+Quioto	city
+Quipapá	city
+Quirguistão	country
+Quiribáti	country
+Quirinópolis	city
+Quissamã	city
+Quissangane	city
+Quitandinha	city
+Quiterianópolis	city
+Quito	city
+Quixaba	city
+Quixabeira	city
+Quixadá	city
+Quixelô	city
+Quixeramobim	city
+Quixeré	city
+Quzhou	city
+Quénia	country
+Quênia	country
+Rabat	city
+Rafael Fernandes	city
+Rafael Godeiro	city
+Rafael Jambeiro	city
+Rafard	city
+Raipur	city
+Rajkot	city
+Ramadi	city
+Ramilândia	city
+Rancharia	city
+Ranchi	city
+Rancho Alegre	city
+Rancho Queimado	city
+Rangum	city
+Raposa	word
+Raposos	city
+Raul Soares	city
+Rawalpindi	city
+Realeza	word
+Rebouças	city
+Recife	city
+Recreio	word
+Recursolândia	city
+Redentora	word
+Redenção	word
+Redenção da Serra	city
+Redenção do Gurgueia	city
+Redondo	word
+Reduto	word
+Regeneração	word
+Regente Feijó	city
+Reginópolis	city
+Registro	word
+Região Metropolitana da Cidade do México	city
+Região Metropolitana de Nova Iorque	city
+Região Metropolitana do Rio de Janeiro	city
+Reguengos de Monsaraz	city
+Reino Unido	country
+Reino da Dinamarca	country
+Reino dos Países Baixos	country
+Relvado	word
+Remanso	word
+Remígio	city
+Renascença	city
+República Centro-Africana	country
+República Democrática do Congo	country
+República Dominicana	country
+República Popular da China	country
+República Turca de Chipre do Norte	country
+República Turca do Chipre do Norte	country
+República da Irlanda	country
+República do Congo	country
+República do Vietname do Sul	country
+Reriutaba	city
+Resende	city
+Resende Costa	city
+Reserva	word
+Reserva do Cabaçal	city
+Reserva do Iguaçu	city
+Resht	city
+Resplendor	city
+Ressaquinha	city
+Restinga	city
+Restinga Sêca	city
+Retirolândia	city
+Reykjavík	city
+Reynosa	city
+Riachinho	city
+Riacho Frio	city
+Riacho da Cruz	city
+Riacho das Almas	city
+Riacho de Santana	city
+Riacho de Santo Antônio	city
+Riacho dos Cavalos	city
+Riacho dos Machados	city
+Riachuelo	city
+Riachão	city
+Riachão das Neves	city
+Riachão do Bacamarte	city
+Riachão do Dantas	city
+Riachão do Jacuípe	city
+Riachão do Poço	city
+Riade	city
+Rialma	city
+Rianápolis	city
+Riazan	city
+Riba de Vizela	city
+Ribamar Fiquene	city
+Ribas do Rio Pardo	city
+Ribeira	word
+Ribeira Brava	city
+Ribeira Grande	city
+Ribeira de Pena	city
+Ribeira de Soaz	city
+Ribeira do Amparo	city
+Ribeira do Piauí	city
+Ribeira do Pombal	city
+Ribeiro Gonçalves	city
+Ribeirão	city
+Ribeirão Bonito	city
+Ribeirão Branco	city
+Ribeirão Cascalheira	city
+Ribeirão Claro	city
+Ribeirão Corrente	city
+Ribeirão Grande	city
+Ribeirão Pires	city
+Ribeirão Preto	city
+Ribeirão Vermelho	city
+Ribeirão das Neves	city
+Ribeirão do Largo	city
+Ribeirão do Pinhal	city
+Ribeirão do Sul	city
+Ribeirão dos Índios	city
+Ribeirãozinho	city
+Ribeirópolis	city
+Rifaina	city
+Rincão	city
+Rinópolis	city
+Rio Acima	city
+Rio Azul	city
+Rio Bananal	city
+Rio Bom	city
+Rio Bonito	city
+Rio Bonito do Iguaçu	city
+Rio Branco	city
+Rio Branco do Ivaí	city
+Rio Branco do Sul	city
+Rio Brilhante	city
+Rio Casca	city
+Rio Claro	city
+Rio Crespo	city
+Rio Doce	city
+Rio Espera	city
+Rio Formoso	city
+Rio Fortuna	city
+Rio Grande	city
+Rio Grande da Serra	city
+Rio Grande do Piauí	city
+Rio Largo	city
+Rio Maior	city
+Rio Manso	city
+Rio Maria	city
+Rio Negrinho	city
+Rio Negro	city
+Rio Novo	city
+Rio Novo do Sul	city
+Rio Paranaíba	city
+Rio Pardo	city
+Rio Pardo de Minas	city
+Rio Piracicaba	city
+Rio Pomba	city
+Rio Preto	city
+Rio Preto da Eva	city
+Rio Quente	city
+Rio Real	city
+Rio Rufino	city
+Rio Sono	city
+Rio Tinto	city
+Rio Verde	city
+Rio Verde de Mato Grosso	city
+Rio Vermelho	city
+Rio da Conceição	city
+Rio das Antas	city
+Rio das Flores	city
+Rio das Ostras	city
+Rio das Pedras	city
+Rio de Contas	city
+Rio de Janeiro	city
+Rio do Antônio	city
+Rio do Campo	city
+Rio do Fogo	city
+Rio do Oeste	city
+Rio do Pires	city
+Rio do Prado	city
+Rio do Sul	city
+Rio dos Bois	city
+Rio dos Cedros	city
+Rio dos Índios	city
+Riolândia	city
+Riozinho	city
+Riqueza	word
+Ritápolis	city
+Riversul	city
+Rizhao	city
+Roca Sales	city
+Rochedo	word
+Rochedo de Minas	city
+Rodeio	city
+Rodeio Bonito	city
+Rodeiro	city
+Rodelas	city
+Rodolfo Fernandes	city
+Rodrigues Alves	city
+Rolador	city
+Rolante	city
+Rolim de Moura	city
+Rolândia	city
+Roma	city
+Romaria	word
+Romelândia	city
+Roménia	country
+Romênia	country
+Roncador	city
+Ronda Alta	city
+Rondinha	city
+Rondolândia	city
+Rondon	city
+Rondon do Pará	city
+Rondonópolis	city
+Roque Gonzales	city
+Rorainópolis	city
+Roseira	city
+Rostov do Don	city
+Rosário	city
+Rosário Oeste	city
+Rosário da Limeira	city
+Rosário do Catete	city
+Rosário do Ivaí	city
+Rosário do Sul	city
+Roteiro	word
+Roterdã	city
+Roterdão	city
+Rourkela	city
+Ruanda	country
+Rubelita	city
+Rubiataba	city
+Rubim	city
+Rubineia	city
+Rubiácea	city
+Rurópolis	city
+Russas	word
+Ruy Barbosa	city
+Rússia	country
+Sabará	city
+Sabinópolis	city
+Saboeiro	city
+Sabrosa	city
+Sabugal	city
+Sabáudia	city
+Sacramento	word
+Sagamihara	city
+Sagrada Família	city
+Sagres	city
+Saharanpur	city
+Sahiwal	city
+Sairé	city
+Saitama	city
+Sakai	city
+Saldanha Marinho	city
+Sales	city
+Sales Oliveira	city
+Salesópolis	city
+Salete	city
+Salgadinho	city
+Salgado	word
+Salgado Filho	city
+Salgado de São Félix	city
+Salgueiro	city
+Salinas	word
+Salinas da Margarida	city
+Salinópolis	city
+Salitre	word
+Salmourão	city
+Saloá	city
+Salta	word
+Saltillo	city
+Saltinho	city
+Salto	word
+Salto Grande	city
+Salto Veloso	city
+Salto da Divisa	city
+Salto de Pirapora	city
+Salto do Céu	city
+Salto do Itararé	city
+Salto do Jacuí	city
+Salto do Lontra	city
+Salvador	city
+Salvador das Missões	city
+Salvador do Sul	city
+Salvaterra	city
+Salvaterra de Magos	city
+Salé	city
+Samarcanda	city
+Samarinda	city
+Sambaíba	city
+Samessum	city
+Samoa	country
+Sampaio	city
+San Andrés	city
+San Diego	city
+San Luis Potosí	city
+San Marino	country
+San Miguel de Tucumán	city
+San Pedro Sula	city
+Sananduva	city
+Sanclerlândia	city
+Sandolândia	city
+Sandovalina	city
+Sangão	city
+Sanharó	city
+Sanmenxia	city
+Sanming	city
+Sant'Ana do Livramento	city
+Santa Adélia	city
+Santa Albertina	city
+Santa Amélia	city
+Santa Branca	city
+Santa Brígida	city
+Santa Bárbara	city
+Santa Bárbara de Goiás	city
+Santa Bárbara do Leste	city
+Santa Bárbara do Monte Verde	city
+Santa Bárbara do Pará	city
+Santa Bárbara do Sul	city
+Santa Bárbara do Tugúrio	city
+Santa Carmem	city
+Santa Cecília	city
+Santa Cecília do Pavão	city
+Santa Cecília do Sul	city
+Santa Clara do Sul	city
+Santa Comba Dão	city
+Santa Cruz	city
+Santa Cruz Cabrália	city
+Santa Cruz da Baixa Verde	city
+Santa Cruz da Conceição	city
+Santa Cruz da Esperança	city
+Santa Cruz da Graciosa	city
+Santa Cruz da Vitória	city
+Santa Cruz das Flores	city
+Santa Cruz das Palmeiras	city
+Santa Cruz de Goiás	city
+Santa Cruz de Minas	city
+Santa Cruz de Monte Castelo	city
+Santa Cruz de Salinas	city
+Santa Cruz do Arari	city
+Santa Cruz do Capibaribe	city
+Santa Cruz do Escalvado	city
+Santa Cruz do Piauí	city
+Santa Cruz do Rio Pardo	city
+Santa Cruz do Sul	city
+Santa Cruz do Xingu	city
+Santa Cruz dos Milagres	city
+Santa Efigênia de Minas	city
+Santa Ernestina	city
+Santa Filomena	city
+Santa Filomena do Maranhão	city
+Santa Fé	city
+Santa Fé de Goiás	city
+Santa Fé de Minas	city
+Santa Fé do Araguaia	city
+Santa Fé do Sul	city
+Santa Gertrudes	city
+Santa Helena	city
+Santa Helena de Goiás	city
+Santa Helena de Minas	city
+Santa Inês	city
+Santa Isabel	city
+Santa Isabel do Ivaí	city
+Santa Isabel do Pará	city
+Santa Isabel do Rio Negro	city
+Santa Izabel do Oeste	city
+Santa Izabel do Pará	city
+Santa Juliana	city
+Santa Leopoldina	city
+Santa Luz	city
+Santa Luzia	city
+Santa Luzia do Itanhy	city
+Santa Luzia do Norte	city
+Santa Luzia do Paruá	city
+Santa Luzia do Pará	city
+Santa Lúcia	city
+Santa Margarida	city
+Santa Margarida do Sul	city
+Santa Maria	city
+Santa Maria Madalena	city
+Santa Maria da Boa Vista	city
+Santa Maria da Feira	city
+Santa Maria da Serra	city
+Santa Maria da Vitória	city
+Santa Maria das Barreiras	city
+Santa Maria de Itabira	city
+Santa Maria de Jetibá	city
+Santa Maria do Cambucá	city
+Santa Maria do Herval	city
+Santa Maria do Oeste	city
+Santa Maria do Pará	city
+Santa Maria do Salto	city
+Santa Maria do Suaçuí	city
+Santa Maria do Tocantins	city
+Santa Mariana	city
+Santa Marta	city
+Santa Marta de Penaguião	city
+Santa Mercedes	city
+Santa Mônica	city
+Santa Quitéria	city
+Santa Quitéria do Maranhão	city
+Santa Rita	city
+Santa Rita de Caldas	city
+Santa Rita de Cássia	city
+Santa Rita de Ibitipoca	city
+Santa Rita de Jacutinga	city
+Santa Rita de Minas	city
+Santa Rita do Araguaia	city
+Santa Rita do Itueto	city
+Santa Rita do Novo Destino	city
+Santa Rita do Pardo	city
+Santa Rita do Passa Quatro	city
+Santa Rita do Sapucaí	city
+Santa Rita do Tocantins	city
+Santa Rita do Trivelato	city
+Santa Rosa	city
+Santa Rosa da Serra	city
+Santa Rosa de Goiás	city
+Santa Rosa de Lima	city
+Santa Rosa de Viterbo	city
+Santa Rosa do Piauí	city
+Santa Rosa do Purus	city
+Santa Rosa do Sul	city
+Santa Rosa do Tocantins	city
+Santa Salete	city
+Santa Teresa	city
+Santa Teresinha	city
+Santa Tereza	city
+Santa Tereza de Goiás	city
+Santa Tereza do Oeste	city
+Santa Tereza do Tocantins	city
+Santa Terezinha	city
+Santa Terezinha de Goiás	city
+Santa Terezinha de Itaipu	city
+Santa Terezinha do Progresso	city
+Santa Terezinha do Tocantins	city
+Santa Vitória	city
+Santa Vitória do Palmar	city
+Santaluz	city
+Santana da Boa Vista	city
+Santana da Ponte Pensa	city
+Santana da Vargem	city
+Santana de Cataguases	city
+Santana de Mangueira	city
+Santana de Parnaíba	city
+Santana de Pirapama	city
+Santana do Acaraú	city
+Santana do Araguaia	city
+Santana do Cariri	city
+Santana do Deserto	city
+Santana do Garambéu	city
+Santana do Ipanema	city
+Santana do Itararé	city
+Santana do Jacaré	city
+Santana do Livramento	city
+Santana do Manhuaçu	city
+Santana do Maranhão	city
+Santana do Matos	city
+Santana do Mundaú	city
+Santana do Paraíso	city
+Santana do Piauí	city
+Santana do Riacho	city
+Santana do Seridó	city
+Santana do São Francisco	city
+Santana dos Garrotes	city
+Santana dos Montes	city
+Santanópolis	city
+Santarém	city
+Santarém Novo	city
+Santiago	city
+Santiago de Cuba	city
+Santiago de Querétaro	city
+Santiago do Cacém	city
+Santiago do Sul	city
+Santo Afonso	city
+Santo Amaro	city
+Santo Amaro da Imperatriz	city
+Santo Amaro das Brotas	city
+Santo Amaro do Maranhão	city
+Santo Anastácio	city
+Santo André	city
+Santo Antônio	city
+Santo Antônio da Alegria	city
+Santo Antônio da Barra	city
+Santo Antônio da Patrulha	city
+Santo Antônio da Platina	city
+Santo Antônio das Missões	city
+Santo Antônio de Goiás	city
+Santo Antônio de Jesus	city
+Santo Antônio de Leverger	city
+Santo Antônio de Lisboa	city
+Santo Antônio de Posse	city
+Santo Antônio de Pádua	city
+Santo Antônio do Amparo	city
+Santo Antônio do Aracanguá	city
+Santo Antônio do Aventureiro	city
+Santo Antônio do Caiuá	city
+Santo Antônio do Descoberto	city
+Santo Antônio do Grama	city
+Santo Antônio do Itambé	city
+Santo Antônio do Içá	city
+Santo Antônio do Jacinto	city
+Santo Antônio do Jardim	city
+Santo Antônio do Leste	city
+Santo Antônio do Monte	city
+Santo Antônio do Palma	city
+Santo Antônio do Paraíso	city
+Santo Antônio do Pinhal	city
+Santo Antônio do Planalto	city
+Santo Antônio do Retiro	city
+Santo Antônio do Rio Abaixo	city
+Santo Antônio do Sudoeste	city
+Santo Antônio do Tauá	city
+Santo Antônio dos Lopes	city
+Santo Antônio dos Milagres	city
+Santo Augusto	city
+Santo Cristo	city
+Santo Domingo	city
+Santo Estêvão	city
+Santo Expedito	city
+Santo Expedito do Sul	city
+Santo Hipólito	city
+Santo Inácio	city
+Santo Inácio do Piauí	city
+Santo Tirso	city
+Santo Ângelo	city
+Santos	word
+Santos Dumont	city
+Santópolis do Aguapeí	city
+Sapeaçu	city
+Sapezal	city
+Sapiranga	city
+Sapopema	city
+Sapporo	city
+Sapucaia	city
+Sapucaia do Sul	city
+Sapucaí-Mirim	city
+Sapé	city
+Saquarema	city
+Saragoça	city
+Sarandi	city
+Sarapuí	city
+Saratov	city
+Sardoal	city
+Sardoá	city
+Sargodha	city
+Sarutaiá	city
+Sarzedo	city
+Satuba	city
+Satubinha	city
+Saubara	city
+Saudade do Iguaçu	city
+Saudades	word
+Saúde	word
+Schroeder	city
+Seabra	city
+Seara	city
+Seattle	city
+Sebastianópolis do Sul	city
+Sebastião Barros	city
+Sebastião Laranjeiras	city
+Sebastião Leal	city
+Seberi	city
+Sede Nova	city
+Segredo	word
+Seia	city
+Seicheles	country
+Seixal	city
+Sekondi-Takoradi	city
+Selbach	city
+Selvíria	city
+Sem-Peixe	city
+Semarang	city
+Sena Madureira	city
+Senador Alexandre Costa	city
+Senador Amaral	city
+Senador Canedo	city
+Senador Cortes	city
+Senador Elói de Souza	city
+Senador Firmino	city
+Senador Georgino Avelino	city
+Senador Guiomard	city
+Senador José Bento	city
+Senador José Porfírio	city
+Senador La Rocque	city
+Senador Modestino Gonçalves	city
+Senador Pompeu	city
+Senador Rui Palmeira	city
+Senador Salgado Filho	city
+Senador Sá	city
+Sendai	city
+Senegal	country
+Sengés	city
+Senhor do Bonfim	city
+Senhora de Oliveira	city
+Senhora do Porto	city
+Senhora dos Remédios	city
+Sentinela do Sul	city
+Sento Sé	city
+Seongnam	city
+Serafina Corrêa	city
+Sericita	city
+Seridó	city
+Seringueiras	word
+Seritinga	city
+Sernancelhe	city
+Seropédica	city
+Serpa	city
+Serra	word
+Serra Alta	city
+Serra Azul	city
+Serra Azul de Minas	city
+Serra Branca	city
+Serra Caiada	city
+Serra Dourada	city
+Serra Grande	city
+Serra Leoa	country
+Serra Negra	city
+Serra Negra do Norte	city
+Serra Nova Dourada	city
+Serra Preta	city
+Serra Redonda	city
+Serra Talhada	city
+Serra da Raiz	city
+Serra da Saudade	city
+Serra de São Bento	city
+Serra do Mel	city
+Serra do Navio	city
+Serra do Ramalho	city
+Serra do Salitre	city
+Serra dos Aimorés	city
+Serrana	word
+Serrania	city
+Serrano do Maranhão	city
+Serranos	city
+Serranópolis	city
+Serranópolis de Minas	city
+Serranópolis do Iguaçu	city
+Serraria	city
+Serrinha	city
+Serrinha dos Pintos	city
+Serrita	city
+Serro	city
+Serrolândia	city
+Sertaneja	word
+Sertanópolis	city
+Sertânia	city
+Sertã	city
+Sertão	word
+Sertão Santana	city
+Sertãozinho	city
+Sesimbra	city
+Sete Barras	city
+Sete Lagoas	city
+Sete Quedas	city
+Sete de Setembro	city
+Setubinha	city
+Setúbal	city
+Seul	city
+Sever do Vouga	city
+Severiano Melo	city
+Severiano de Almeida	city
+Severínia	city
+Sevilla	city
+Seychelles	country
+Shah Alam	city
+Shangqiu	city
+Shangrao	city
+Shantou	city
+Shanwei	city
+Shaoguan	city
+Shaoxing	city
+Shaoyang	city
+Sheffield	city
+Shenyang	city
+Shenzhen	city
+Shihezi	city
+Shijiazhuang	city
+Shiyan	city
+Shizuishan	city
+Shizuoka	city
+Sholapur	city
+Shuangyashan	city
+Shubra El-Kheima	city
+Shuozhou	city
+Shymkent	city
+Sialkot	city
+Siderópolis	city
+Sidrolândia	city
+Sigefredo Pacheco	city
+Siheung	city
+Silva Jardim	city
+Silvanópolis	city
+Silveira Martins	city
+Silveiras	city
+Silveirânia	city
+Silves	city
+Silvianópolis	city
+Silvânia	city
+Simolândia	city
+Simonésia	city
+Simplício Mendes	city
+Simão Dias	city
+Simão Pereira	city
+Simões	city
+Simões Filho	city
+Sines	city
+Singapura	city
+Sinimbu	city
+Sinop	city
+Sintra	city
+Siping	city
+Siqueira Campos	city
+Sirinhaém	city
+Siriri	city
+Skopje	city
+Soajo	city
+Sobradinho	city
+Sobrado	city
+Sobral	city
+Sobral de Monte Agraço	city
+Sobrália	city
+Socorro	word
+Socorro do Piauí	city
+Sodo	city
+Soledade	city
+Soledade de Minas	city
+Solidão	word
+Solonópole	city
+Solânea	city
+Somalilândia	country
+Sombrio	word
+Somália	country
+Songyuan	city
+Sooretama	city
+Sorocaba	city
+Sorriso	word
+Sossêgo	city
+Soure	city
+Sousa	city
+Sousel	city
+Souto Soares	city
+Soweto	city
+Sri Lanka	country
+Srinagar	city
+Stuttgart	city
+Subang Jaya	city
+Sucupira	city
+Sucupira do Norte	city
+Sucupira do Riachão	city
+Sud Mennucci	city
+Sudão	country
+Sudão do Sul	country
+Suez	city
+Suihua	city
+Suining	city
+Suizhou	city
+Sul Brasil	city
+Suleimânia	city
+Sulina	city
+Sumaré	city
+Sumidouro	city
+Sumé	city
+Suqian	city
+Surabaia	city
+Surakarta	city
+Surate	city
+Suriname	country
+Surubim	city
+Sussuapara	city
+Suwon	city
+Suzano	city
+Suzanápolis	city
+Suzhou	city
+Suécia	country
+Suíça	country
+Sydney	city
+Sátiro Dias	city
+Sátão	city
+São Benedito	city
+São Benedito do Rio Preto	city
+São Benedito do Sul	city
+São Bentinho	city
+São Bento	city
+São Bento Abade	city
+São Bento do Norte	city
+São Bento do Sapucaí	city
+São Bento do Sul	city
+São Bento do Tocantins	city
+São Bento do Trairi	city
+São Bento do Una	city
+São Bernardino	city
+São Bernardo	city
+São Bernardo do Campo	city
+São Bonifácio	city
+São Borja	city
+São Braz do Piauí	city
+São Brás	city
+São Brás de Alportel	city
+São Brás do Suaçuí	city
+São Caetano	city
+São Caetano de Odivelas	city
+São Caetano do Sul	city
+São Carlos	city
+São Carlos do Ivaí	city
+São Cristóvão	city
+São Cristóvão do Sul	city
+São Cristóvão e Neves	country
+São Desidério	city
+São Domingos	city
+São Domingos das Dores	city
+São Domingos do Araguaia	city
+São Domingos do Azeitão	city
+São Domingos do Capim	city
+São Domingos do Cariri	city
+São Domingos do Maranhão	city
+São Domingos do Norte	city
+São Domingos do Prata	city
+São Domingos do Sul	city
+São Felipe	city
+São Fernando	city
+São Fidélis	city
+São Francisco	city
+São Francisco de Assis	city
+São Francisco de Assis do Piauí	city
+São Francisco de Goiás	city
+São Francisco de Itabapoana	city
+São Francisco de Paula	city
+São Francisco de Sales	city
+São Francisco do Brejão	city
+São Francisco do Conde	city
+São Francisco do Glória	city
+São Francisco do Guaporé	city
+São Francisco do Maranhão	city
+São Francisco do Oeste	city
+São Francisco do Pará	city
+São Francisco do Piauí	city
+São Francisco do Sul	city
+São Félix	city
+São Félix de Balsas	city
+São Félix de Minas	city
+São Félix do Araguaia	city
+São Félix do Coribe	city
+São Félix do Piauí	city
+São Félix do Tocantins	city
+São Félix do Xingu	city
+São Gabriel	city
+São Gabriel da Cachoeira	city
+São Gabriel da Palha	city
+São Gabriel do Oeste	city
+São Geraldo	city
+São Geraldo da Piedade	city
+São Geraldo do Araguaia	city
+São Geraldo do Baixio	city
+São Gonçalo	city
+São Gonçalo do Abaeté	city
+São Gonçalo do Amarante	city
+São Gonçalo do Gurgueia	city
+São Gonçalo do Pará	city
+São Gonçalo do Piauí	city
+São Gonçalo do Rio Abaixo	city
+São Gonçalo do Rio Preto	city
+São Gonçalo do Sapucaí	city
+São Gonçalo dos Campos	city
+São Gotardo	city
+São Jerônimo	city
+São Jerônimo da Serra	city
+São Joaquim	city
+São Joaquim da Barra	city
+São Joaquim de Bicas	city
+São Joaquim do Monte	city
+São Jorge	city
+São Jorge do Ivaí	city
+São Jorge do Patrocínio	city
+São José	city
+São José da Barra	city
+São José da Bela Vista	city
+São José da Boa Vista	city
+São José da Coroa Grande	city
+São José da Lagoa Tapada	city
+São José da Laje	city
+São José da Lapa	city
+São José da Safira	city
+São José da Tapera	city
+São José da Varginha	city
+São José da Vitória	city
+São José das Missões	city
+São José das Palmeiras	city
+São José de Caiana	city
+São José de Espinharas	city
+São José de Mipibu	city
+São José de Piranhas	city
+São José de Princesa	city
+São José de Ribamar	city
+São José de Ubá	city
+São José do Alegre	city
+São José do Barreiro	city
+São José do Belmonte	city
+São José do Bonfim	city
+São José do Brejo do Cruz	city
+São José do Calçado	city
+São José do Campestre	city
+São José do Cedro	city
+São José do Cerrito	city
+São José do Divino	city
+São José do Egito	city
+São José do Goiabal	city
+São José do Herval	city
+São José do Hortêncio	city
+São José do Inhacorá	city
+São José do Jacuri	city
+São José do Jacuípe	city
+São José do Mantimento	city
+São José do Norte	city
+São José do Ouro	city
+São José do Peixe	city
+São José do Piauí	city
+São José do Povo	city
+São José do Rio Claro	city
+São José do Rio Pardo	city
+São José do Rio Preto	city
+São José do Sabugi	city
+São José do Seridó	city
+São José do Sul	city
+São José do Vale do Rio Preto	city
+São José do Xingu	city
+São José dos Ausentes	city
+São José dos Basílios	city
+São José dos Campos	city
+São José dos Cordeiros	city
+São José dos Pinhais	city
+São José dos Quatro Marcos	city
+São José dos Ramos	city
+São João	city
+São João Batista	city
+São João Batista do Glória	city
+São João Evangelista	city
+São João Nepomuceno	city
+São João da Baliza	city
+São João da Barra	city
+São João da Boa Vista	city
+São João da Canabrava	city
+São João da Fronteira	city
+São João da Lagoa	city
+São João da Madeira	city
+São João da Mata	city
+São João da Paraúna	city
+São João da Pesqueira	city
+São João da Ponta	city
+São João da Ponte	city
+São João da Serra	city
+São João da Urtiga	city
+São João da Varjota	city
+São João das Duas Pontes	city
+São João das Missões	city
+São João de Iracema	city
+São João de Meriti	city
+São João de Pirabas	city
+São João do Araguaia	city
+São João do Arraial	city
+São João do Caiuá	city
+São João do Cariri	city
+São João do Caru	city
+São João do Itaperiú	city
+São João do Ivaí	city
+São João do Jaguaribe	city
+São João do Manhuaçu	city
+São João do Manteninha	city
+São João do Oeste	city
+São João do Oriente	city
+São João do Pacuí	city
+São João do Paraíso	city
+São João do Pau-d'Alho	city
+São João do Piauí	city
+São João do Polêsine	city
+São João do Rio do Peixe	city
+São João do Sabugi	city
+São João do Soter	city
+São João do Sul	city
+São João do Tigre	city
+São João do Triunfo	city
+São João dos Patos	city
+São Julião	city
+São Leopoldo	city
+São Lourenço	city
+São Lourenço da Mata	city
+São Lourenço da Serra	city
+São Lourenço do Oeste	city
+São Lourenço do Piauí	city
+São Lourenço do Sul	city
+São Ludgero	city
+São Luiz Gonzaga	city
+São Luiz do Anauá	city
+São Luiz do Norte	city
+São Luiz do Paraitinga	city
+São Luís	city
+São Luís Gonzaga do Maranhão	city
+São Luís de Montes Belos	city
+São Luís do Curu	city
+São Luís do Piauí	city
+São Luís do Quitunde	city
+São Luíz do Norte	city
+São Mamede	city
+São Manoel do Paraná	city
+São Manuel	city
+São Marcos	city
+São Martinho	city
+São Martinho da Serra	city
+São Mateus	city
+São Mateus do Maranhão	city
+São Mateus do Sul	city
+São Miguel	city
+São Miguel Arcanjo	city
+São Miguel da Baixa Grande	city
+São Miguel da Boa Vista	city
+São Miguel das Matas	city
+São Miguel das Missões	city
+São Miguel de Taipu	city
+São Miguel de Tucumã	city
+São Miguel do Aleixo	city
+São Miguel do Anta	city
+São Miguel do Araguaia	city
+São Miguel do Fidalgo	city
+São Miguel do Gostoso	city
+São Miguel do Guamá	city
+São Miguel do Guaporé	city
+São Miguel do Iguaçu	city
+São Miguel do Oeste	city
+São Miguel do Passa-Quatro	city
+São Miguel do Tapuio	city
+São Miguel do Tocantins	city
+São Miguel dos Campos	city
+São Miguel dos Milagres	city
+São Nicolau	city
+São Patrício	city
+São Paulo	city
+São Paulo das Missões	city
+São Paulo de Olivença	city
+São Paulo do Potengi	city
+São Pedro	city
+São Pedro da Aldeia	city
+São Pedro da Cipa	city
+São Pedro da Serra	city
+São Pedro da União	city
+São Pedro da Água Branca	city
+São Pedro das Missões	city
+São Pedro de Alcântara	city
+São Pedro do Butiá	city
+São Pedro do Iguaçu	city
+São Pedro do Ivaí	city
+São Pedro do Paraná	city
+São Pedro do Piauí	city
+São Pedro do Suaçuí	city
+São Pedro do Sul	city
+São Pedro do Turvo	city
+São Pedro dos Crentes	city
+São Pedro dos Ferros	city
+São Petersburgo	city
+São Rafael	city
+São Raimundo Nonato	city
+São Raimundo das Mangabeiras	city
+São Raimundo do Doca Bezerra	city
+São Roberto	city
+São Romão	city
+São Roque	city
+São Roque de Minas	city
+São Roque do Canaã	city
+São Roque do Pico	city
+São Salvador do Tocantins	city
+São Sebastião	city
+São Sebastião da Amoreira	city
+São Sebastião da Bela Vista	city
+São Sebastião da Boa Vista	city
+São Sebastião da Grama	city
+São Sebastião da Vargem Alegre	city
+São Sebastião de Lagoa de Roça	city
+São Sebastião do Alto	city
+São Sebastião do Anta	city
+São Sebastião do Caí	city
+São Sebastião do Maranhão	city
+São Sebastião do Oeste	city
+São Sebastião do Paraíso	city
+São Sebastião do Passé	city
+São Sebastião do Rio Preto	city
+São Sebastião do Rio Verde	city
+São Sebastião do Tocantins	city
+São Sebastião do Uatumã	city
+São Sebastião do Umbuzeiro	city
+São Sepé	city
+São Simão	city
+São Tiago	city
+São Tomás de Aquino	city
+São Tomé	city
+São Tomé das Letras	city
+São Tomé e Príncipe	country
+São Valentim	city
+São Valentim do Sul	city
+São Valério	city
+São Valério do Sul	city
+São Vendelino	city
+São Vicente	city
+São Vicente Ferrer	city
+São Vicente Férrer	city
+São Vicente de Minas	city
+São Vicente do Seridó	city
+São Vicente do Sul	city
+São Vicente e Granadinas	country
+Sério	word
+Sérvia	country
+Síria	country
+Sítio Novo	city
+Sítio Novo do Tocantins	city
+Sítio do Mato	city
+Sítio do Quinto	city
+Sófia	city
+Ta'izz	city
+Tabaporã	city
+Tabapuã	city
+Tabatinga	city
+Tabaí	city
+Tabira	city
+Tabocas do Brejo Velho	city
+Tabocão	city
+Taboleiro Grande	city
+Taboão da Serra	city
+Tabuaço	city
+Tabuk	city
+Tabuleiro	word
+Tabuleiro do Norte	city
+Tacaimbó	city
+Tacaratu	city
+Taciba	city
+Tacima	city
+Tacuru	city
+Taguatinga	city
+Taguaí	city
+Taguig	city
+Tai'an	city
+Taiaçu	city
+Taichung	city
+Tailândia	city
+Tainan	city
+Taiobeiras	city
+Taipas do Tocantins	city
+Taipu	city
+Taipé	city
+Taiuva	city
+Taiyuan	city
+Taizhou	city
+Taió	city
+Tajiquistão	country
+Talismã	city
+Tamale	city
+Tamandaré	city
+Tamarana	city
+Tambaú	city
+Tamboara	city
+Tamboril	city
+Tamboril do Piauí	city
+Tanabi	city
+Tangará	city
+Tangará da Serra	city
+Tangerang	city
+Tangerang do Sul	city
+Tangshan	city
+Tanguá	city
+Tanhaçu	city
+Tanque Novo	city
+Tanque do Piauí	city
+Tanquinho	city
+Tanzânia	country
+Taná	city
+Taoyuan	city
+Taparuba	city
+Tapauá	city
+Tapejara	city
+Tapera	city
+Taperoá	city
+Tapes	city
+Tapira	city
+Tapiramutá	city
+Tapiratiba	city
+Tapiraí	city
+Tapurah	city
+Taquara	city
+Taquaral	city
+Taquaral de Goiás	city
+Taquarana	city
+Taquaraçu de Minas	city
+Taquari	city
+Taquaritinga	city
+Taquaritinga do Norte	city
+Taquarituba	city
+Taquarivaí	city
+Taquarussu	city
+Taquaruçu do Sul	city
+Tarabai	city
+Tarauacá	city
+Tarouca	city
+Tarrafas	city
+Tartarugalzinho	city
+Tarumirim	city
+Tarumã	city
+Tashkent	city
+Tasikmalaya	city
+Tasquente	city
+Tasso Fragoso	city
+Tatuí	city
+Taubaté	city
+Tauá	city
+Tavares	city
+Tavira	city
+Tchéquia	country
+Teerã	city
+Teerão	city
+Tefé	city
+Tegucigalpa	city
+Teixeira Soares	city
+Teixeira de Freitas	city
+Teixeiras	city
+Teixeirópolis	city
+Tejupá	city
+Tejuçuoca	city
+Telha	word
+Telêmaco Borba	city
+Tenente Ananias	city
+Tenente Laurentino Cruz	city
+Tenente Portela	city
+Tenório	city
+Teodoro Sampaio	city
+Teofilândia	city
+Teolândia	city
+Teotônio Vilela	city
+Terenos	city
+Teresina de Goiás	city
+Teresópolis	city
+Terezópolis de Goiás	city
+Terra Alta	city
+Terra Boa	city
+Terra Nova	city
+Terra Nova do Norte	city
+Terra Rica	city
+Terra Roxa	city
+Terra Santa	city
+Terra de Areia	city
+Terras de Bouro	city
+Tesouro	word
+Teutônia	city
+Teófilo Otoni	city
+Theobroma	city
+Thiruvananthapuram	city
+Tianguá	city
+Tianjin	city
+Tianshui	city
+Tibagi	city
+Tibau	city
+Tibau do Sul	city
+Tiblíssi	city
+Tieling	city
+Tietê	city
+Tigrinhos	city
+Tijucas	city
+Tijucas do Sul	city
+Timbaúba	city
+Timbaúba dos Batistas	city
+Timbiras	city
+Timburi	city
+Timbé do Sul	city
+Timbó	city
+Timbó Grande	city
+Timor-Leste	country
+Tio Hugo	city
+Tiradentes	city
+Tiradentes do Sul	city
+Tirana	city
+Tiros	word
+Tiruchirappalli	city
+Tlaquepaque	city
+Tobias Barreto	city
+Tocantins	city
+Tocantinópolis	city
+Tocantínia	city
+Tocos do Moji	city
+Togliatti	city
+Togo	country
+Toledo	city
+Tomar	word
+Tomar do Geru	city
+Tombos	city
+Tomsk	city
+Tomé-Açu	city
+Tonantins	city
+Tondela	city
+Tongchuan	city
+Tonghua	city
+Tongren	city
+Toritama	city
+Torixoréu	city
+Toronto	city
+Toropi	city
+Torre de Moncorvo	city
+Torre de Pedra	city
+Torres	word
+Torres Novas	city
+Torres Vedras	city
+Torreón	city
+Torrinha	city
+Touba	city
+Toulouse	city
+Touros	word
+Trabiju	city
+Tracuateua	city
+Tracunhaém	city
+Traipu	city
+Trairi	city
+Trairão	city
+Trajano de Moraes	city
+Tramandaí	city
+Trancoso	city
+Travesseiro	word
+Trebizonda	city
+Tremedal	city
+Tremembé	city
+Treviso	city
+Treze Tílias	city
+Treze de Maio	city
+Trindade	city
+Trindade do Sul	city
+Trindade e Tobago	country
+Triunfo	word
+Triunfo Potiguar	city
+Trizidela do Vale	city
+Trofa	city
+Trombas	city
+Trombudo Central	city
+Trujillo	city
+Três Arroios	city
+Três Barras	city
+Três Barras do Paraná	city
+Três Cachoeiras	city
+Três Corações	city
+Três Coroas	city
+Três Forquilhas	city
+Três Fronteiras	city
+Três Lagoas	city
+Três Marias	city
+Três Palmeiras	city
+Três Passos	city
+Três Pontas	city
+Três Ranchos	city
+Três Rios	city
+Três de Maio	city
+Trípoli	city
+Tshwane	city
+Tubarão	word
+Tucano	city
+Tucson	city
+Tucumã	city
+Tucunduva	city
+Tucuruí	city
+Tufilândia	city
+Tuiuti	city
+Tumiritinga	city
+Tunas	city
+Tunas do Paraná	city
+Tuneiras do Oeste	city
+Tunes	city
+Tuntum	city
+Tunápolis	city
+Tunísia	country
+Tupaciguara	city
+Tupanatinga	city
+Tupanci do Sul	city
+Tupanciretã	city
+Tupandi	city
+Tuparendi	city
+Tuparetama	city
+Tupi Paulista	city
+Tupirama	city
+Tupiratins	city
+Tupã	city
+Tupãssi	city
+Turcomenistão	country
+Turiaçu	city
+Turilândia	city
+Turim	city
+Turiúba	city
+Turmalina	city
+Turpan	city
+Turquemenistão	country
+Turquia	country
+Tururu	city
+Turuçu	city
+Turvelândia	city
+Turvo	city
+Turvolândia	city
+Turvânia	city
+Tutóia	city
+Tuvalu	country
+Tuxtla Gutiérrez	city
+Tábua	word
+Tânger	city
+Tóquio	city
+Túnis	city
+Uagadugu	city
+Uarini	city
+Uauá	city
+Ubaitaba	city
+Ubajara	city
+Ubaporanga	city
+Ubarana	city
+Ubatuba	city
+Ubatã	city
+Ubaí	city
+Ubaíra	city
+Uberaba	city
+Uberlândia	city
+Ubiratã	city
+Ubiretama	city
+Ubá	city
+Uchoa	city
+Ucrânia	country
+Uganda	country
+Uibaí	city
+Uiramutã	city
+Uirapuru	city
+Uiraúna	city
+Ujjain	city
+Ulan Bator	city
+Ulhasnagar	city
+Ulianovsk	city
+Ulianópolis	city
+Ulsan	city
+Ulã Bator	city
+Umari	city
+Umarizal	city
+Umbaúba	city
+Umburanas	city
+Umburatiba	city
+Umbuzeiro	word
+Umirim	city
+Umuarama	city
+Unaí	city
+Uniflor	city
+Unistalda	city
+União	word
+União Paulista	city
+União da Serra	city
+União da Vitória	city
+União de Minas	city
+União do Oeste	city
+União do Sul	city
+União dos Palmares	city
+Upanema	city
+Urandi	city
+Uraí	city
+Urbano Santos	city
+Urmia	city
+Uru	city
+Uruana	city
+Uruana de Minas	city
+Uruará	city
+Uruaçu	city
+Urubici	city
+Uruburetama	city
+Urucará	city
+Urucuia	city
+Urucurituba	city
+Urucânia	city
+Uruguai	country
+Uruguaiana	city
+Uruoca	city
+Urupema	city
+Urupá	city
+Urupês	city
+Urussanga	city
+Urutaí	city
+Uruçuca	city
+Uruçuí	city
+Usbequistão	country
+Utinga	city
+Utsunomiya	city
+Uzbequistão	country
+Vacaria	city
+Vadodara	city
+Vagos	word
+Vale Real	city
+Vale Verde	city
+Vale de Cambra	city
+Vale de São Domingos	city
+Vale do Anari	city
+Vale do Paraíso	city
+Vale do Sol	city
+Valentim Gentil	city
+Valença	city
+Valença do Piauí	city
+Valinhos	city
+Valledupar	city
+Valongo	city
+Valparaíso	city
+Valparaíso de Goiás	city
+Valpaços	city
+Valência	city
+Vancouver	city
+Vanini	city
+Vanuatu	country
+Varanasi	city
+Vargem	city
+Vargem Alegre	city
+Vargem Alta	city
+Vargem Bonita	city
+Vargem Grande	city
+Vargem Grande Paulista	city
+Vargem Grande do Rio Pardo	city
+Vargem Grande do Sul	city
+Vargeão	city
+Varginha	city
+Varjota	city
+Varjão	city
+Varjão de Minas	city
+Varre-Sai	city
+Varsóvia	city
+Varzedo	city
+Varzelândia	city
+Vasai-Virar	city
+Vassouras	city
+Vaticano	country
+Vazante	city
+Velas	word
+Venda Nova do Imigrante	city
+Vendas Novas	city
+Venezuela	country
+Venha-Ver	city
+Ventania	word
+Venturosa	city
+Venâncio Aires	city
+Vera Cruz	city
+Vera Cruz do Oeste	city
+Vera Mendes	city
+Veracruz	city
+Veranópolis	city
+Verdejante	city
+Verdelândia	city
+Vereda	word
+Veredinha	city
+Vermelho Novo	city
+Vertente do Lério	city
+Vertentes	word
+Verê	city
+Vespasiano Corrêa	city
+Viadutos	word
+Viamão	city
+Viana	city
+Viana do Alentejo	city
+Viana do Castelo	city
+Vianópolis	city
+Vicente Dutra	city
+Vicentinópolis	city
+Victor Graeff	city
+Victoria de Durango	city
+Vidal Ramos	city
+Videira	word
+Vidigueira	city
+Vieira do Minho	city
+Vieiras	city
+Vieirópolis	city
+Viena	city
+Vienciana	city
+Vietname	country
+Vietnã	country
+Vigia	word
+Vijayawada	city
+Vila Bela da Santíssima Trindade	city
+Vila Boa	city
+Vila Flor	city
+Vila Flores	city
+Vila Franca de Xira	city
+Vila Franca do Campo	city
+Vila Lângaro	city
+Vila Maria	city
+Vila Nova da Barquinha	city
+Vila Nova de Cerveira	city
+Vila Nova de Famalicão	city
+Vila Nova de Foz Côa	city
+Vila Nova de Gaia	city
+Vila Nova de Paiva	city
+Vila Nova de Poiares	city
+Vila Nova do Piauí	city
+Vila Nova do Sul	city
+Vila Nova dos Martírios	city
+Vila Pavão	city
+Vila Pouca de Aguiar	city
+Vila Propício	city
+Vila Real	city
+Vila Real de Santo António	city
+Vila Rica	city
+Vila Valério	city
+Vila Velha	city
+Vila Velha de Ródão	city
+Vila Verde	city
+Vila Viçosa	city
+Vila de Rei	city
+Vila do Bispo	city
+Vila do Conde	city
+Vila do Porto	city
+Vilhena	city
+Villavicencio	city
+Vilnius	city
+Vimioso	city
+Vinhais	city
+Vinhedo	word
+Viradouro	city
+Virgem da Lapa	city
+Virginópolis	city
+Virgolândia	city
+Virgínia	city
+Virmond	city
+Visconde do Rio Branco	city
+Viseu	city
+Vishakhapatnam	city
+Vista Alegre	city
+Vista Alegre do Alto	city
+Vista Alegre do Prata	city
+Vista Gaúcha	city
+Vista Serrana	city
+Vitor Meireles	city
+Vitorino Freire	city
+Vitória	word
+Vitória Brasil	city
+Vitória da Conquista	city
+Vitória das Missões	city
+Vitória de Santo Antão	city
+Vitória do Jari	city
+Vitória do Mearim	city
+Vitória do Xingu	city
+Vizela	city
+Viçosa	city
+Viçosa do Ceará	city
+Vladivostok	city
+Volgogrado	city
+Volta Grande	city
+Volta Redonda	city
+Voronej	city
+Votorantim	city
+Votuporanga	city
+Vouzela	city
+Várzea	word
+Várzea Alegre	city
+Várzea Branca	city
+Várzea Grande	city
+Várzea Nova	city
+Várzea Paulista	city
+Várzea da Palma	city
+Várzea da Roça	city
+Várzea do Poço	city
+Vã	word
+Wall Ferraz	city
+Wanderlândia	city
+Waqooyi Bari	city
+Warangal	city
+Weifang	city
+Weihai	city
+Wenceslau Braz	city
+Wenceslau Guimarães	city
+Wenling	city
+Wenzhou	city
+Westfália	city
+Window Rock	city
+Winnipeg	city
+Witmarsum	city
+Wuhai	city
+Wuhan	city
+Wuhu	city
+Wuwei	city
+Wuxi	city
+Wuzhou	city
+Xambioá	city
+Xambrê	city
+Xangai	city
+Xangri-lá	city
+Xanleurfa	city
+Xanxerê	city
+Xapuri	city
+Xarja	city
+Xavantina	city
+Xaxim	city
+Xexéu	city
+Xiamen	city
+Xiangtan	city
+Xiangyang	city
+Xianning	city
+Xianyang	city
+Xingtai	city
+Xinguara	city
+Xining	city
+Xinxiang	city
+Xinyang	city
+Xinyu	city
+Xinzhou	city
+Xique-Xique	city
+Xuzhou	city
+Yan	city
+Yan'an	city
+Yancheng	city
+Yangchun	city
+Yangquan	city
+Yangzhou	city
+Yantai	city
+Yazd	city
+Yibin	city
+Yichang	city
+Yichun	city
+Yinchuan	city
+Yingde	city
+Yingkou	city
+Yingtan	city
+Yiyang	city
+Yokohama	city
+Yongin	city
+Yongzhou	city
+Yueyang	city
+Yulin	city
+Yuncheng	city
+Yuxi	city
+Zabelê	city
+Zagreb	city
+Zahedan	city
+Zamboanga	city
+Zanzibar	city
+Zaoshuang	city
+Zapopan	city
+Zaporizhzhya	city
+Zaporíjia	city
+Zhangjiajie	city
+Zhangjiakou	city
+Zhangye	city
+Zhangzhou	city
+Zhanjiang	city
+Zhaoqing	city
+Zhaotong	city
+Zhengzhou	city
+Zhenjiang	city
+Zhongshan	city
+Zhongwei	city
+Zhoukou	city
+Zhuhai	city
+Zhumadian	city
+Zhuzhou	city
+Zibo	city
+Zimbábue	country
+Ziyang	city
+Zortéa	city
+Zunyi	city
+Zâmbia	country
+Zé Doca	city
+Áden	city
+África do Sul	country
+Água Azul do Norte	city
+Água Boa	city
+Água Branca	city
+Água Clara	city
+Água Comprida	city
+Água Doce	city
+Água Doce do Maranhão	city
+Água Doce do Norte	city
+Água Fria	city
+Água Fria de Goiás	city
+Água Limpa	city
+Água Nova	city
+Água Preta	city
+Água Santa	city
+Águas Belas	city
+Águas Formosas	city
+Águas Frias	city
+Águas Lindas de Goiás	city
+Águas Mornas	city
+Águas Vermelhas	city
+Águas da Prata	city
+Águas de Chapecó	city
+Águas de Lindóia	city
+Águas de Santa Bárbara	city
+Águas de São Pedro	city
+Águia Branca	city
+Álvares Florence	city
+Álvares Machado	city
+Álvaro de Carvalho	city
+Áustria	country
+Ângulo	word
+Érico Cardoso	city
+Évora	city
+Ílhavo	city
+Índia	country
+Óbidos	city
+Óleo	word
+Ürümqi	city
