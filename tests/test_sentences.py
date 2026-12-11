@@ -95,6 +95,21 @@ def test_case_and_template_slots_are_kept():
     assert translate("O {name} vive em Lisboa.") == "L {name} bibe an Lisboua."
 
 
+@pytest.mark.parametrize("pt, mwl", [
+    ("vai a Santa Tecla", "bai Santa Tecla"),               # a name, not tecla (boton)
+    ("Santa Tecla é bonita", "Santa Tecla ye guapa"),
+    ("Santo Agostinho", "Santo Agostico"),                  # a spelling of the name stays
+])
+def test_word_after_a_saint_is_a_name(pt, mwl):
+    assert translate(pt) == mwl
+
+
+def test_common_noun_is_still_translated():
+    assert translate("Tecla") == "Boton"
+    assert translate("A tecla está partida.") == "La boton stá partida."
+    assert translate("Lisboa é bonita") == "Lisboua ye guapa"
+
+
 def test_each_line_is_translated_on_its_own():
     assert translate("o livro\na casa") == "l lhibro\nla casa"
 
