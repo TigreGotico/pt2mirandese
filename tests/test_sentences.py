@@ -303,6 +303,11 @@ def test_a_place_needs_the_place_list(pt, mwl):
     assert translate(pt) == mwl
 
 
+@pytest.mark.xfail(strict=True, reason="#39: Formosa is class city, so a after foi stays a preposition")
+def test_a_word_name_that_is_also_a_city_keeps_the_article():
+    assert translate("O vencedor foi a Formosa.") == "L bencedor fui la Formosa."
+
+
 def test_a_stays_the_article_before_a_name_of_several_words_and_an_infinitive():
     assert translate("voltou a Câmara Municipal a decidir").startswith("boltou la Cámara Municipal")
 
