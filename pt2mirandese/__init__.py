@@ -252,7 +252,7 @@ _IR = "ir|es|e|imos|em|i|iste|iu|iram|ia|ias|íamos|iam|indo|ido|irei|irá|a|as|
 GIVING = re.compile(
     r"d(?:ar|ou|ei|eu|este|emos|eram|á|ás|amos|ão|ava|avas|ávamos|avam|ando|ado|arei|ará|arão|ê|ês|em|iz|izer|izes"
     r"|izemos|izem|isse|isseste|issemos|isseram|izia|izias|iziam|izendo|ito|irei|irá|irão|iga|igo|igas)"
-    r"|(?:pergunt|mostr|envi|compr|cont|ensin|entreg|empr?est|explic|telefon|mand|devolv|pag|pagu|cant|deix)(?:" + _AR + ")"
+    r"|(?:pergunt|mostr|envi|compr|cont|ensin|entreg|empr?est|explic|telefon|mand|devolv|pag|pagu|cant)(?:" + _AR + ")"
     r"|(?:vend|respond|ofere[cç]|escrev|trag)(?:" + _ER + ")"
     r"|(?:ped|pe[cç])(?:" + _IR + ")"
     r"|trouxe")
