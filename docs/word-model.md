@@ -26,6 +26,12 @@ A choice point lists the form of the rules first and then each other form. The m
 - A word that two word lists spell in different ways: each form.
 - The elision of *la*, *l*, *de* and *que* before a vowel, after the other points: *l'alma* or *l alma*.
 
+## Skipping choice points
+
+`translate(text, lm=True, lm_skip=frozenset({"elision"}))` leaves the named choice points to the form of the rules. The names are `article` (*a*, both cases), `name` (before a name), `contraction`, `muito`, `nao`, `nos`, `variant` (words with two spellings in the word lists) and `elision`.
+
+The environment variable `PT2MWL_LM_PATH` names another count file in the format of `data/lm.tsv.gz`. The model reads it in place of the shipped file, on first use.
+
 ## Training text and leak guard
 
 `scripts/build_lm.py` reads the Mirandese Wikipedia sentences of the `mwl-tts-text` dataset. It drops a sentence in three cases, in this order:

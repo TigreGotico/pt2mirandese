@@ -433,15 +433,16 @@ def _article_gender(tokens, out, words):
         out[i] = _case(out[i], _retag(form, gender, plural))
 
 
-def translate(text: str, lm: bool = False) -> str:
+def translate(text: str, lm: bool = False, lm_skip: frozenset = frozenset()) -> str:
     """Translate one sentence or line of European Portuguese.
 
     With ``lm=True`` the rules still decide every word, but at each choice point they also offer the other form,
-    and the Mirandese word 3-gram model of data/lm.tsv.gz picks the likelier sentence (see ``_choose``).
+    and the Mirandese word 3-gram model of data/lm.tsv.gz picks the likelier sentence (see ``_choose``). ``lm_skip`` names choice points that keep the rule's form:
+    article, name, contraction, muito, nao, nos, variant, elision.
     """
     text = unicodedata.normalize("NFC", text)
     if "\n" in text:
-        return "\n".join(translate(line, lm) for line in text.split("\n"))
+        return "\n".join(translate(line, lm, lm_skip) for line in text.split("\n"))
     tokens = TOKEN.findall(text)
     words = [i for i, t in enumerate(tokens) if WORD.fullmatch(t)]
     out = list(tokens)
@@ -488,7 +489,7 @@ def translate(text: str, lm: bool = False) -> str:
                 out[i + 1] = ""
             if lm:
                 forms = dict.fromkeys([BEFORE_NAME[low], "a" if low == "a" else CLOSED[low], CLOSED[low]])
-                choices.append([{i: _case(tokens[i], f), i + 1: "" if not f else tokens[i + 1]} for f in forms])
+                choices.append(("name", [{i: _case(tokens[i], f), i + 1: "" if not f else tokens[i + 1]} for f in forms]))
             continue
         if low in ARTICLE_AFTER and nxt == i + 2 and tokens[nxt].lower() in ARTICLE_AFTER[low]:
             out[i] = _case(tokens[i], ARTICLE_AFTER[low][tokens[nxt].lower()])
@@ -496,29 +497,29 @@ def translate(text: str, lm: bool = False) -> str:
             skip.add(nxt)
             if lm:
                 split = f"{word(low)} {word(tokens[nxt].lower())}"
-                choices.append([{i: out[i], i + 1: "", nxt: ""}, {i: _case(tokens[i], split), i + 1: "", nxt: ""}])
+                choices.append(("contraction", [{i: out[i], i + 1: "", nxt: ""}, {i: _case(tokens[i], split), i + 1: "", nxt: ""}]))
             continue
         if low == "muito":
             out[i] = _case(tokens[i], _muito(tokens, words, n))
             if lm:
-                choices.append([{i: _case(tokens[i], f)} for f in dict.fromkeys([out[i].lower(), "muito", "mui"])])
+                choices.append(("muito", [{i: _case(tokens[i], f)} for f in dict.fromkeys([out[i].lower(), "muito", "mui"])]))
             continue
         # não before a pause is nó, and nun only before a verb: el dixo que nó.
         if low == "não" and nxt != i + 2:
             out[i] = _case(tokens[i], "nó")
             if lm:
-                choices.append([{i: _case(tokens[i], f)} for f in ("nó", word(low))])
+                choices.append(("nao", [{i: _case(tokens[i], f)} for f in ("nó", word(low))]))
             continue
         if low == "a" and _preposition(tokens, i, nxt):
             if lm:
-                choices.append([{i: tokens[i]}, {i: _case(tokens[i], "la")}])
+                choices.append(("article", [{i: tokens[i]}, {i: _case(tokens[i], "la")}]))
             continue
         # nos before the verb is the object pronoun mos, Convenção p. 25: fai-mos. The corpus writes ne ls here.
         if low == "nos" and n and tokens[words[n - 1]].lower() in BEFORE_CLITIC and nxt is not None \
                 and tokens[nxt].islower() and not tokens[nxt].endswith(("os", "as")):
             out[i] = _case(tokens[i], "mos")
             if lm:
-                choices.append([{i: out[i]}, {i: _case(tokens[i], word(low))}])
+                choices.append(("nos", [{i: out[i]}, {i: _case(tokens[i], word(low))}]))
             continue
         # An acronym in mixed-case text stays as it is: TV, IVA, EUA.
         if tokens[i].isupper() and len(low) > 1 and not all_caps:
@@ -532,21 +533,21 @@ def translate(text: str, lm: bool = False) -> str:
         out[i] = _case(tokens[i], word(low))
         if lm:
             if low == "a":
-                choices.append([{i: out[i]}, {i: _case(tokens[i], "a")}])
+                choices.append(("article", [{i: out[i]}, {i: _case(tokens[i], "a")}]))
             elif low not in NATIVE and low not in CLOSED and low not in CONVENCAO and low in LEXICON \
                     and not _conjugate(low, NATIVE_VERB):
                 forms = dict.fromkeys(_lh(d[low]) for d in (LEARNED, LHENGUABASE, WIKTIONARY) if low in d)
                 if len(forms) > 1:
-                    choices.append([{i: _case(tokens[i], f)} for f in dict.fromkeys([word(low), *forms])])
+                    choices.append(("variant", [{i: _case(tokens[i], f)} for f in dict.fromkeys([word(low), *forms])]))
     # A one-letter capital reads as a word in a line of capitals: É is YE there, and Ye in a mixed-case line.
     if len(words) > 1 and all_caps:
         for i in words:
             if len(tokens[i]) == 1:
                 out[i] = out[i].upper()
     if lm:
-        out = _choose(tokens, out, words, choices)
+        out = _choose(tokens, out, words, [c for name, c in choices if name not in lm_skip])
     _article_gender(tokens, out, words)
-    return _elide_choice("".join(out)) if lm else _elide("".join(out))
+    return _elide_choice("".join(out)) if lm and "elision" not in lm_skip else _elide("".join(out))
 
 
 def _finish(tokens, out, words):

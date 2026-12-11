@@ -152,3 +152,21 @@ def test_the_model_picks_the_form_it_has_seen(model_of, sentences, pt, rule, pic
     assert pt2mirandese.translate(pt) == rule
     model_of(*sentences)
     assert pt2mirandese.translate(pt, lm=True) == picked
+
+
+def test_a_skipped_choice_point_is_not_rescored(model_of, monkeypatch):
+    model_of("bi la auga.")
+    assert pt2mirandese.translate("Vi a água.", lm=True) == "Bi la auga."
+    calls = []
+    monkeypatch.setattr(pt2mirandese, "_elide_choice", lambda text: calls.append(text) or text)
+    assert pt2mirandese.translate("Vi a água.", lm=True, lm_skip=frozenset({"elision"})) == "Bi l'auga."
+    assert calls == []
+    assert pt2mirandese.translate("Vi a água.", lm=True, lm_skip=frozenset({"elision", "article"})) == "Bi l'auga."
+
+
+def test_the_model_path_comes_from_the_environment(tmp_path, monkeypatch):
+    path = tmp_path / "x.tsv.gz"
+    lm.write(lm.count_trigrams([["a", "b"]]), path)
+    monkeypatch.setattr(lm, "_MODEL", None)
+    monkeypatch.setenv("PT2MWL_LM_PATH", str(path))
+    assert lm.model().c3 == {("<s>", "<s>", "a"): 1, ("<s>", "a", "b"): 1, ("a", "b", "</s>"): 1}

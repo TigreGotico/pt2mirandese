@@ -6,6 +6,7 @@ and a word counts for the number of distinct words that precede it, as Kneser-Ne
 """
 import gzip
 import math
+import os
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -107,9 +108,12 @@ _MODEL = None
 
 
 def model() -> KneserNey:
-    """The model of data/lm.tsv.gz, loaded on first use."""
+    """The model of data/lm.tsv.gz, or of the file in PT2MWL_LM_PATH, loaded on first use."""
     global _MODEL
     if _MODEL is None:
-        with resources.as_file(resources.files(__package__) / "data" / "lm.tsv.gz") as path:
-            _MODEL = KneserNey(read(path))
+        if custom := os.environ.get("PT2MWL_LM_PATH"):
+            _MODEL = KneserNey(read(custom))
+        else:
+            with resources.as_file(resources.files(__package__) / "data" / "lm.tsv.gz") as path:
+                _MODEL = KneserNey(read(path))
     return _MODEL
