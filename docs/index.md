@@ -29,6 +29,7 @@ L lhibro de l miu pai stá na mesa.
 | [Quickstart](quickstart.md) | install, the command line, the three functions |
 | [How it works](how-it-works.md) | the three layers, the steps of `translate` and the word lookup |
 | [Articles and gender](articles-and-gender.md) | the article forms, the contractions, the gender rule and title case |
+| [Word model](word-model.md) | the optional word 3-gram model that picks between candidate outputs |
 | [Evaluation](evaluation.md) | the gold sets, the scores and the commands that print them |
 | [Sources and licence](sources.md) | the works and the data behind the rules and word lists |
 | [Contributing](contributing.md) | add a rule, run the gold check, rebuild the word lists |

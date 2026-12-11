@@ -39,6 +39,7 @@ word("história")   # 'stória'
 | [Quickstart](docs/quickstart.md) | install, command line, Python, the three functions |
 | [How it works](docs/how-it-works.md) | the three layers, the steps of `translate` and the word lookup |
 | [Articles and gender](docs/articles-and-gender.md) | article forms, contractions, the gender rule, title case |
+| [Word model](docs/word-model.md) | the optional word 3-gram model that picks between candidate outputs |
 | [Evaluation](docs/evaluation.md) | the gold sets, the scores and the commands that print them |
 | [Sources and licence](docs/sources.md) | the works and the data behind the rules and word lists |
 | [Contributing](docs/contributing.md) | add a rule, run the gold check, rebuild the word lists |

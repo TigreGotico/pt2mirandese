@@ -129,4 +129,4 @@ In title case, a word that is a given name and also a common noun in `data/lexic
 In the sentence, *Dor* is a name and *à* becomes *a*. In the heading, *Dor* is the noun *delor*, so *à* becomes *al*, the masculine form for *delor*. A name that is not in the word list, such as *Maria*, still drops its article in title case.
 
 ---
-[← How it works](how-it-works.md) · [Home](index.md) · [Evaluation →](evaluation.md)
+[← How it works](how-it-works.md) · [Home](index.md) · [Word model →](word-model.md)

@@ -45,7 +45,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py --write ben
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikimedia_test.tsv --errors 20
 ```
 
-The first command scores every set with each system, writes the result file and prints the three tables of this page. Most of its time goes to the 54,360 rows of `wikipedia_mined.tsv`. The second command scores one set and prints the first 20 rows that differ. Add `--no-lexicon` for the rules alone.
+The first command scores every set with each system, writes the result file and prints the four tables of this page. Most of its time goes to the 54,360 rows of `wikipedia_mined.tsv`. The second command scores one set and prints the first 20 rows that differ. Add `--no-lexicon` for the rules alone.
 
 ## Held-out score
 
@@ -93,6 +93,23 @@ The test split and the Wikipedia files that the list learns from hold text of th
 
 `gold/wikipedia_backtranslated.tsv` is not a scored set. An LLM, Claude Haiku 5.5, translated its Portuguese side, and its Mirandese side is Wikipedia text. See `gold/README.md`.
 
+## Word model
+
+`translate(text, lm=True)` lets the word 3-gram model of [Word model](word-model.md) pick between candidate outputs. The model trains on Mirandese Wikipedia sentences that no gold file holds. The word lists of the first row of each set leave out the test sentences, and those of the second row learn from every file. The word lists of the first row of the dev set still learn from the dev sentences.
+
+| Set | Word lists | Without the model: exact | Without the model: chrF2 | With the model: exact | With the model: chrF2 |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| `wikimedia_test.tsv` | Without the test sentences | 0.347 | 94.4 | 0.259 | 93.2 |
+| `wikimedia_test.tsv` | From every file | 0.375 | 94.8 | 0.274 | 93.7 |
+| `wikimedia_dev.tsv` | Without the test sentences | 0.373 | 94.2 | 0.274 | 93.1 |
+| `wikimedia_dev.tsv` | From every file | 0.377 | 94.3 | 0.276 | 93.2 |
+
+The model does not help: on both sets it scores lower than the output without it, in exact matches and in chrF2. The rules of this package were tuned on the gold files, so a choice that the rules make is in most rows the choice of the reference too. The model has 489 training sentences, because the leak guard drops every sentence that a gold file holds, and the two large Wikipedia gold files hold most of the sentences that the model could learn from.
+
+```bash
+uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikimedia_dev.tsv --lm
+```
+
 ## Other systems
 
 Two other Portuguese to Mirandese systems exist. MADLAD-400 3B (Google, Apache-2.0) is the model that MinT, the Wikimedia translation service, serves for this pair. [tradutor_pertues_mirandes](https://github.com/guillaumeperes/tradutor_pertues_mirandes) is a rule-based translator in JavaScript, with no licence file. Apertium has no Mirandese pair. This page compares pt2mirandese with MADLAD only. `scripts/baselines.py` runs the CTranslate2 build `santhosh/madlad400-3b-ct2` on the CPU in int8, with greedy decoding, and writes `bench/madlad/`.
@@ -117,4 +134,4 @@ The MADLAD scores are in `bench/results.json` too. The command above prints them
 MADLAD learned from web text, which most likely includes the Mirandese Wikipedia, so its wikimedia scores are not held out either. On the everyday Tatoeba sentences it often copies the Portuguese (*Adeus*, *Vamos*) or loses the sense: *Olho por olho, dente por dente* becomes *L'ouro ye l dendro*.
 
 ---
-[← Articles and gender](articles-and-gender.md) · [Home](index.md) · [Sources →](sources.md)
+[← Word model](word-model.md) · [Home](index.md) · [Sources →](sources.md)

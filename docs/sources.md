@@ -33,10 +33,11 @@ abril	abril	Convenção 1999 p. 55
 - Lhenguabase, the Mirandese lexical database on Wikibase Cloud (CC-BY-SA 4.0). `scripts/fetch_lhenguabase.py` downloads it.
 - Tatoeba (CC-BY 2.0 FR).
 - Wikidata (CC0), for the given names.
+- Mirandese Wikipedia (CC-BY-SA 4.0), sentences of the `mwl-tts-text` dataset, for `pt2mirandese/data/lm.tsv.gz`: the word counts of [Word model](word-model.md) derive from the text of its editors (https://mwl.wikipedia.org).
 
 ## Licence
 
-The code is Apache-2.0. The word lists in `pt2mirandese/data/` and the Wikipedia gold files are derived from CC-BY-SA 4.0 sources and are CC-BY-SA 4.0. `gold/tatoeba.tsv` is CC-BY 2.0 FR.
+The code is Apache-2.0. The word lists and the word counts in `pt2mirandese/data/` and the Wikipedia gold files are derived from CC-BY-SA 4.0 sources and are CC-BY-SA 4.0. `gold/tatoeba.tsv` is CC-BY 2.0 FR.
 
 ---
 [← Evaluation](evaluation.md) · [Home](index.md) · [Contributing →](contributing.md)

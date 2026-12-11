@@ -23,9 +23,10 @@ FAST = evaluate.SETS[:4]
 
 def test_the_result_file_has_every_set_and_system():
     assert tuple(RESULTS) == evaluate.SETS
-    systems = ["copy", "full", "madlad", "rows", "rules"]
-    assert [sorted(r) for r in RESULTS.values()] == [sorted(systems + ["held_out"])] + [systems] * 3 + [
-        ["copy", "full", "rows", "rules"]]
+    systems = ["copy", "full", "full_lm", "madlad", "rows", "rules"]
+    lm = ["held_out", "held_out_lm"]
+    assert [sorted(r) for r in RESULTS.values()] == [sorted(systems + lm), sorted(systems + lm), systems, systems,
+                                                      ["copy", "full", "rows", "rules"]]
 
 
 def learn(tmp_path, without):
@@ -69,9 +70,10 @@ def test_a_fresh_run_gives_the_wikipedia_mined_row():
     assert json.loads(out) == {"wikipedia_mined.tsv": RESULTS["wikipedia_mined.tsv"]}
 
 
-def test_the_page_holds_the_three_tables_of_the_result_file():
+def test_the_page_holds_the_four_tables_of_the_result_file():
     assert evaluate.scores_table(RESULTS) in PAGE
     assert evaluate.held_out_table(RESULTS) in PAGE
+    assert evaluate.lm_table(RESULTS) in PAGE
     assert evaluate.madlad_table(RESULTS) in PAGE
 
 

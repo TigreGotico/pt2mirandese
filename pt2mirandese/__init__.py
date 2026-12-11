@@ -12,6 +12,7 @@ parallel pair in gold/, and only for words where the rules give a different form
     echo "O livro do meu pai está na mesa." | pt2mirandese
 """
 import csv
+import math
 import re
 import sys
 import unicodedata
@@ -163,7 +164,8 @@ def _load(name) -> dict:
 
 # The corpus list wins over the dictionaries: it records the form the translators of running text chose. The
 # Lhenguabase, which reviews entries imported from Wiktionary, wins over Wiktionary.
-LEXICON = _load("wiktionary.tsv") | _load("lhenguabase.tsv") | _load("lexicon.tsv")
+WIKTIONARY, LHENGUABASE, LEARNED = _load("wiktionary.tsv"), _load("lhenguabase.tsv"), _load("lexicon.tsv")
+LEXICON = WIKTIONARY | LHENGUABASE | LEARNED
 # A word the Convenção prints wins over both (scripts/build_convencao.py).
 CONVENCAO = _load("convencao.tsv")
 
@@ -431,15 +433,22 @@ def _article_gender(tokens, out, words):
         out[i] = _case(out[i], _retag(form, gender, plural))
 
 
-def translate(text: str) -> str:
-    """Translate one sentence or line of European Portuguese."""
+def translate(text: str, lm: bool = False) -> str:
+    """Translate one sentence or line of European Portuguese.
+
+    With ``lm=True`` the rules still decide every word, but at each choice point they also offer the other form,
+    and the Mirandese word 3-gram model of data/lm.tsv.gz picks the likelier sentence (see ``_choose``).
+    """
     text = unicodedata.normalize("NFC", text)
     if "\n" in text:
-        return "\n".join(translate(line) for line in text.split("\n"))
+        return "\n".join(translate(line, lm) for line in text.split("\n"))
     tokens = TOKEN.findall(text)
     words = [i for i, t in enumerate(tokens) if WORD.fullmatch(t)]
     out = list(tokens)
     skip = set()
+    #: The choice points of the line: each is a list of alternatives, the rule's own first, and each alternative
+    #: maps a token index to its output.
+    choices = []
     # The words alone decide whether the line is in capitals: a handle or an address in it keeps its own case.
     all_caps = "".join(tokens[w] for w in words).isupper()
     title_case = len(words) > 1 and all(tokens[w][:1].isupper() for w in words)
@@ -477,25 +486,39 @@ def translate(text: str) -> str:
             out[i] = _case(tokens[i], BEFORE_NAME[low])
             if not out[i]:
                 out[i + 1] = ""
+            if lm:
+                forms = dict.fromkeys([BEFORE_NAME[low], "a" if low == "a" else CLOSED[low], CLOSED[low]])
+                choices.append([{i: _case(tokens[i], f), i + 1: "" if not f else tokens[i + 1]} for f in forms])
             continue
         if low in ARTICLE_AFTER and nxt == i + 2 and tokens[nxt].lower() in ARTICLE_AFTER[low]:
             out[i] = _case(tokens[i], ARTICLE_AFTER[low][tokens[nxt].lower()])
             out[i + 1] = out[nxt] = ""
             skip.add(nxt)
+            if lm:
+                split = f"{word(low)} {word(tokens[nxt].lower())}"
+                choices.append([{i: out[i], i + 1: "", nxt: ""}, {i: _case(tokens[i], split), i + 1: "", nxt: ""}])
             continue
         if low == "muito":
             out[i] = _case(tokens[i], _muito(tokens, words, n))
+            if lm:
+                choices.append([{i: _case(tokens[i], f)} for f in dict.fromkeys([out[i].lower(), "muito", "mui"])])
             continue
         # não before a pause is nó, and nun only before a verb: el dixo que nó.
         if low == "não" and nxt != i + 2:
             out[i] = _case(tokens[i], "nó")
+            if lm:
+                choices.append([{i: _case(tokens[i], f)} for f in ("nó", word(low))])
             continue
         if low == "a" and _preposition(tokens, i, nxt):
+            if lm:
+                choices.append([{i: tokens[i]}, {i: _case(tokens[i], "la")}])
             continue
         # nos before the verb is the object pronoun mos, Convenção p. 25: fai-mos. The corpus writes ne ls here.
         if low == "nos" and n and tokens[words[n - 1]].lower() in BEFORE_CLITIC and nxt is not None \
                 and tokens[nxt].islower() and not tokens[nxt].endswith(("os", "as")):
             out[i] = _case(tokens[i], "mos")
+            if lm:
+                choices.append([{i: out[i]}, {i: _case(tokens[i], word(low))}])
             continue
         # An acronym in mixed-case text stays as it is: TV, IVA, EUA.
         if tokens[i].isupper() and len(low) > 1 and not all_caps:
@@ -507,13 +530,74 @@ def translate(text: str) -> str:
             out[i] = _case(tokens[i], rules(low, name=True))
             continue
         out[i] = _case(tokens[i], word(low))
+        if lm:
+            if low == "a":
+                choices.append([{i: out[i]}, {i: _case(tokens[i], "a")}])
+            elif low not in NATIVE and low not in CLOSED and low not in CONVENCAO and low in LEXICON \
+                    and not _conjugate(low, NATIVE_VERB):
+                forms = dict.fromkeys(_lh(d[low]) for d in (LEARNED, LHENGUABASE, WIKTIONARY) if low in d)
+                if len(forms) > 1:
+                    choices.append([{i: _case(tokens[i], f)} for f in dict.fromkeys([word(low), *forms])])
     # A one-letter capital reads as a word in a line of capitals: É is YE there, and Ye in a mixed-case line.
     if len(words) > 1 and all_caps:
         for i in words:
             if len(tokens[i]) == 1:
                 out[i] = out[i].upper()
+    if lm:
+        out = _choose(tokens, out, words, choices)
     _article_gender(tokens, out, words)
-    return _elide("".join(out))
+    return _elide_choice("".join(out)) if lm else _elide("".join(out))
+
+
+def _finish(tokens, out, words):
+    """The line of ``out`` with the article genders settled, before the elision."""
+    out = list(out)
+    _article_gender(tokens, out, words)
+    return "".join(out)
+
+
+def _choose(tokens, out, words, choices):
+    """Settle each choice point in turn on the alternative with the highest log probability for the whole line,
+    keeping the earlier picks; the rule's own form wins a tie. The elision of la, l, de and que before a vowel
+    comes last, as a choice point of its own. Returns ``out``."""
+    from . import lm
+    model = lm.model()
+    out = list(out)
+    for alternatives in choices:
+        best, best_score = None, -math.inf
+        for alt in alternatives:
+            trial = out.copy()
+            for k, form in alt.items():
+                trial[k] = form
+            score = model.score(_elide(_finish(tokens, trial, words)))
+            if score > best_score:
+                best, best_score = alt, score
+        for k, form in best.items():
+            out[k] = form
+    return out
+
+
+def _elide_choice(text):
+    """The line with each elision kept or undone, whichever the model scores higher, from left to right."""
+    from . import lm
+    model = lm.model()
+    found = list(ELIDE.finditer(text))
+    done = [True] * len(found)
+
+    def build():
+        parts, last = [], 0
+        for m, elided in zip(found, done):
+            parts += [text[last:m.start()], _elided(m) if elided else m.group(0)]
+            last = m.end()
+        return "".join(parts + [text[last:]])
+
+    for n in range(len(found)):
+        scores = []
+        for elided in (True, False):
+            done[n] = elided
+            scores.append(model.score(build()))
+        done[n] = scores[0] >= scores[1]
+    return build()
 
 
 # muito is mui before an adjective or an adverb (mui grande, mui debrebe) and muito before a noun, a preposition or a
@@ -596,8 +680,12 @@ def _preposition(tokens, i, nxt):
 ELIDE = re.compile(r"(?<![\w-])([Ll]a|[Ll]|[Dd]e|[Qq]ue) (?=h?[aeiou])")
 
 
+def _elided(m) -> str:
+    return m.group(1)[:-1] + "'" if m.group(1).lower() == "que" else m.group(1)[0] + "'"
+
+
 def _elide(text: str) -> str:
-    return ELIDE.sub(lambda m: m.group(1)[:-1] + "'" if m.group(1).lower() == "que" else m.group(1)[0] + "'", text)
+    return ELIDE.sub(_elided, text)
 
 
 def main():

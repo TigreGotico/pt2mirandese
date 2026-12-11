@@ -38,7 +38,7 @@ include = ["pt2mirandese*"]
 version = {attr = "pt2mirandese.version.VERSION_STR"}
 
 [tool.setuptools.package-data]
-pt2mirandese = ["data/*.tsv", "data/*.txt"]
+pt2mirandese = ["data/*.tsv", "data/*.txt", "data/*.gz"]
 
 [tool.pytest.ini_options]
 markers = ["slow: scores a whole gold set, minutes long"]

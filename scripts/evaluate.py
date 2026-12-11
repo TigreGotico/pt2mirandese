@@ -18,8 +18,8 @@ from pathlib import Path
 from sacrebleu.metrics import CHRF
 
 import pt2mirandese
-from pt2mirandese import (COMMON, CONVENCAO, LEXICON, LEXICON_VERB, LH, NAMES, NATIVE, NATIVE_VERB, _load,
-                          translate)
+from pt2mirandese import (COMMON, CONVENCAO, LEARNED, LEXICON, LEXICON_VERB, LH, NAMES, NATIVE, NATIVE_VERB,
+                          _load, translate)
 
 
 def norm(s):
@@ -68,12 +68,16 @@ def corpus_list(path):
     learned = {r["pt"]: r["mwl"] for r in read(path)}
     LEXICON.clear()
     LEXICON.update(_load("wiktionary.tsv") | _load("lhenguabase.tsv") | learned)
+    LEARNED.clear()
+    LEARNED.update(learned)
     LEXICON_VERB.clear()
 
 
 ROOT = Path(__file__).parent.parent
 #: The set that scripts/learn_lexicon.py --without leaves out, and the corpus list it then writes.
 HELD_OUT, HELD_OUT_LIST = "wikimedia_test.tsv", ROOT / "bench" / "lexicon_without_test.tsv"
+#: The sets scored with the word model too: the others take minutes with it.
+LM_SETS = {"wikimedia_test.tsv", "wikimedia_dev.tsv", "tatoeba.tsv", "convencao.tsv"}
 #: The sets of the result file, in the row order of the tables in docs/evaluation.md.
 SETS = ("wikimedia_test.tsv", "wikimedia_dev.tsv", "tatoeba.tsv", "convencao.tsv", "wikipedia_mined.tsv")
 
@@ -91,9 +95,13 @@ def results(sets=SETS):
     for name, rows in gold.items():
         if (ROOT / "bench" / "madlad" / name).exists():
             out[name]["madlad"] = cell(name, saved_hyps(ROOT / "bench" / "madlad", name, rows))
+    for name in LM_SETS & gold.keys():
+        out[name]["full_lm"] = cell(name, [translate(r["pt"], lm=True) for r in gold[name]])
     if HELD_OUT in gold:
         corpus_list(HELD_OUT_LIST)
-        out[HELD_OUT]["held_out"] = cell(HELD_OUT, [translate(r["pt"]) for r in gold[HELD_OUT]])
+        for name in ("wikimedia_test.tsv", "wikimedia_dev.tsv") if "wikimedia_dev.tsv" in gold else (HELD_OUT,):
+            out[name]["held_out"] = cell(name, [translate(r["pt"]) for r in gold[name]])
+            out[name]["held_out_lm"] = cell(name, [translate(r["pt"], lm=True) for r in gold[name]])
     with no_lexicon():
         for name, rows in gold.items():
             out[name]["rules"] = cell(name, [translate(r["pt"]) for r in rows])
@@ -127,6 +135,19 @@ def held_out_table(res):
     return "\n".join(lines)
 
 
+def lm_table(res):
+    """The word-model table of docs/evaluation.md."""
+    lines = ["| Set | Word lists | Without the model: exact | Without the model: chrF2 | With the model: exact | With the model: chrF2 |",
+             "| :--- | :--- | ---: | ---: | ---: | ---: |"]
+    for name in ("wikimedia_test.tsv", "wikimedia_dev.tsv"):
+        for label, plain, model in (("Without the test sentences", "held_out", "held_out_lm"),
+                                    ("From every file", "full", "full_lm")):
+            r = res[name]
+            lines.append(f"| `{name}` | {label} | {r[plain]['exact']:.3f} | {r[plain]['chrf2']:.1f} "
+                         f"| {r[model]['exact']:.3f} | {r[model]['chrf2']:.1f} |")
+    return "\n".join(lines)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("gold", nargs="*")
@@ -134,6 +155,7 @@ def main():
     ap.add_argument("--no-lexicon", action="store_true", help="score the rules alone, without the word lists in data/")
     ap.add_argument("--lexicon", metavar="FILE", help="score with the corpus list in FILE in place of data/lexicon.tsv, "
                     "and with no verb list (bench/lexicon_without_test.tsv for the held-out score)")
+    ap.add_argument("--lm", action="store_true", help="let the word model pick between the candidate outputs")
     ap.add_argument("--hyps", help="score the hypotheses in DIR/<gold file> (id, hyp) instead of the translator")
     ap.add_argument("--write", metavar="FILE", help="write the scores of every system on every set to FILE as JSON")
     args = ap.parse_args()
@@ -141,7 +163,7 @@ def main():
         res = results()
         Path(args.write).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
         print(f"{len(SETS)} sets in, {len(res)} out: {args.write}\n\n{scores_table(res)}\n\n{held_out_table(res)}"
-              f"\n\n{madlad_table(res)}")
+              f"\n\n{lm_table(res)}\n\n{madlad_table(res)}")
         return
     if not args.gold:
         ap.error("give a gold file, or --write FILE")
@@ -152,7 +174,7 @@ def main():
         print(f"| Set | Rows | Copy exact | Copy chrF2 | {name} exact | {name} chrF2 |\n| --- | ---: | ---: | ---: | ---: | ---: |")
         for path in args.gold:
             rows = read(path)
-            hyps = saved_hyps(args.hyps, Path(path).name, rows) if args.hyps else [translate(r["pt"]) for r in rows]
+            hyps = saved_hyps(args.hyps, Path(path).name, rows) if args.hyps else [translate(r["pt"], lm=args.lm) for r in rows]
             (ce, cc), (re_, rc) = score(rows, [r["pt"] for r in rows]), score(rows, hyps)
             print(f"| {Path(path).name} | {len(rows)} | {ce:.3f} | {cc:.1f} | {re_:.3f} | {rc:.1f} |")
             shown = 0
