@@ -278,11 +278,29 @@ def test_a_stays_the_article_when_the_name_is_not_a_place(pt, start):
     assert translate(pt).startswith(start)
 
 
-@pytest.mark.xfail(strict=True, reason="#39: foram is also ser, and the name alone cannot tell a place from a subject")
-def test_a_before_a_place_after_foram_is_a_preposition():
-    out = translate("foram a Lisboa")
-    assert out.startswith("fúrun a ")
-    assert " la " not in out
+# #39: the forms ir shares with ser read as motion only when the whole name is in data/places.txt.
+@pytest.mark.parametrize("pt, mwl", [
+    ("foram a Lisboa", "fúrun a Lisboua"),
+    ("foi a Lisboa", "fui a Lisboua"),
+    ("fomos a Rio de Janeiro.", "fumos a Riu de Janeiro."),
+    ("Galileu foi a Roma para apresentar", "Galileu fui a Roma para apersentar"),
+    ("foi a Rússia, em 1889", "fui la Rússia, an 1889"),
+    ("foram a França e a Inglaterra", "fúrun la Fráncia i la Anglaterra"),
+    ("foi a Portugal em 1934", "fui la Pertual an 1934"),   # a country after foi reads as ser
+    ("vou a Portugal", "bou a Pertual"),
+    ("A pior derrota foi a Vitória.", "La pior derrota fui la Bitória."),
+    ("O prémio foi a Esperança.", "L prémio fui la Sperança."),
+    ("O prémio foi a Glória.", "L prémio fui la Glória."),
+    ("A capital foi a Luz.", "La capital fui la Lhuç."),
+    ("Foi a Paris de comboio.", "Fui a Paris de camboio."),
+    ("foram a Primeira Guerra Mundial", "fúrun la Purmeira Guerra Mundial"),
+    ("vai a Santa Teresa falar", "bai la Santa Teresa falar"),
+    ("vai a Santa Tecla", "bai a Santa Tecla"),
+    ("chegou a Nova Rainha.", "chegou la Nuoba Reina."),   # not in the place list
+    ("chegou a Nova Iorque.", "chegou a Nuoba Iorque."),   # in the place list
+])
+def test_a_place_needs_the_place_list(pt, mwl):
+    assert translate(pt) == mwl
 
 
 def test_a_stays_the_article_before_a_name_of_several_words_and_an_infinitive():

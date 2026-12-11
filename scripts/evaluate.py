@@ -18,7 +18,7 @@ from pathlib import Path
 from sacrebleu.metrics import CHRF
 
 import pt2mirandese
-from pt2mirandese import (COMMON, CONVENCAO, LEXICON, LEXICON_VERB, LH, NAMES, NATIVE, NATIVE_VERB, _load,
+from pt2mirandese import (COMMON, CONVENCAO, LEXICON, LEXICON_VERB, LH, NAMES, NATIVE, NATIVE_VERB, PLACES, _load,
                           translate)
 
 
@@ -48,7 +48,7 @@ def saved_hyps(directory, name, rows):
 @contextmanager
 def no_lexicon():
     """Empty every word list in data/ for the body of the block, then put them back."""
-    lists = (LEXICON, CONVENCAO, LEXICON_VERB, NATIVE, NATIVE_VERB, LH, NAMES, COMMON)
+    lists = (LEXICON, CONVENCAO, LEXICON_VERB, NATIVE, NATIVE_VERB, LH, NAMES, COMMON, PLACES)
     saved = [x.copy() for x in lists]
     lh_verb = pt2mirandese.LH_VERB
     for x in lists:
