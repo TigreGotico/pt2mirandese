@@ -467,6 +467,13 @@ def translate(text: str) -> str:
             # a before a name that does not end in -a is the preposition: dedicados a Symmachus.
             if low == "a" and not tokens[nxt].endswith("a"):
                 continue
+            # a place of several words after a verb of motion: chegou a Nova Iorque. The name starts with a common
+            # word and goes on with a word that is no given name, unlike Maria José or Ana Maria.
+            if (low == "a" and tokens[nxt].lower() in COMMON and tokens[nxt + 1:nxt + 2] == [" "]
+                    and tokens[nxt + 2:nxt + 3][:1] and tokens[nxt + 2][:1].isupper() and tokens[nxt + 2] not in NAMES
+                    and MOTION.fullmatch(next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower())
+                    and _place_ends(tokens, nxt)):
+                continue
             out[i] = _case(tokens[i], BEFORE_NAME[low])
             if not out[i]:
                 out[i + 1] = ""
@@ -541,12 +548,23 @@ def _starts_sentence(tokens, i):
 # Verb forms that only mean motion. foi, foram and fui are left out: ser shares them (foi a Primeira Guerra Mundial).
 MOTION = re.compile(r"vou|vais|vai|vamos|vão|ir|irei|irá|iremos|irão|cheg\w+|volt\w+|regress\w+|viaj\w+|desloc\w+")
 # A word after the name that shows a subject, a complement or an infinitive, not a place that ends the phrase.
+NAME_CONNECTOR = {"de", "do", "da", "dos", "das"}
 NOT_AFTER_PLACE = {"a", "o", "as", "os", "de", "do", "da", "dos", "das", "que", "quem"}
 
 
 def _place_ends(tokens, i):
     """True when the name at i is a place: it ends the phrase or a lowercase word that is no subject follows."""
-    nxt = next((t for t in tokens[i + 1:] if not t.isspace()), "")
+    rest = [t for t in tokens[i + 1:] if not t.isspace()]
+    # skip the rest of the name: capitalised words and a connector between two of them (Rio de Janeiro)
+    j = 0
+    while j < len(rest) and WORD.fullmatch(rest[j]):
+        if rest[j][:1].isupper():
+            j += 1
+        elif rest[j].lower() in NAME_CONNECTOR and j + 1 < len(rest) and rest[j + 1][:1].isupper():
+            j += 2
+        else:
+            break
+    nxt = rest[j] if j < len(rest) else ""
     if not WORD.fullmatch(nxt):
         return True
     w = nxt.lower()
