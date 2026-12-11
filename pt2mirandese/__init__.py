@@ -538,13 +538,23 @@ def _starts_sentence(tokens, i):
     return before is None or before in SENTENCE_START
 
 
+MOTION = re.compile(r"vou|vais|vai|vamos|vão|fui|foste|foi|fomos|foram|ia|iam|ir|ido|irei|irá|iremos|irão|"
+                    r"cheg\w+|volt\w+|regress\w+|viaj\w+|desloc\w+")
+
+
 def _preposition(tokens, i, nxt):
     after = tokens[i + 2] if i + 2 < len(tokens) else ""
     if after[:1].isdigit():
         return True
     if nxt != i + 2:
         return False
-    w = tokens[nxt].lower()
+    name = tokens[nxt]
+    # a before a name after a verb of motion is the preposition: Se fures a Miranda, Convenção p. 24 (a joins only
+    # the masculine article), Vasconcellos vol. 2 p. 334. Elsewhere a capital also begins a common noun (a Astrologia).
+    before = next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower()
+    if (name[:1].isupper() and not name.isupper() and MOTION.fullmatch(before) and name.lower() not in COMMON):
+        return True
+    w = name.lower()
     return w in PREP_A_BEFORE or (bool(INFINITIVE.search(w)) and w not in NOUN_IN_R)
 
 

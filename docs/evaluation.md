@@ -19,7 +19,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/conven
 | Set | Rows | Copy exact | Copy chrF2 | pt2mirandese exact | pt2mirandese chrF2 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | convencao.tsv | 76 | 0.000 | 36.5 | 0.987 | 96.1 |
-| wikimedia_dev.tsv | 493 | 0.000 | 62.0 | 0.379 | 94.3 |
+| wikimedia_dev.tsv | 493 | 0.000 | 62.0 | 0.377 | 94.3 |
 ```
 
 "Exact" accepts the reference or an alternative after lowercasing. chrF2 is corpus chrF from sacrebleu. "Copy" scores the Portuguese input unchanged.
@@ -34,11 +34,11 @@ The table holds the values of `bench/results.json`. The full-system columns are 
 
 | Set | Rows | Copy: chrF2 | Rules alone: exact | Rules alone: chrF2 | Full system: exact | Full system: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `wikimedia_test.tsv` | 1,489 | 62.4 | 0.084 | 87.4 | 0.376 | 94.8 |
-| `wikimedia_dev.tsv` | 493 | 62.0 | 0.099 | 86.8 | 0.379 | 94.3 |
+| `wikimedia_test.tsv` | 1,489 | 62.4 | 0.083 | 87.4 | 0.375 | 94.8 |
+| `wikimedia_dev.tsv` | 493 | 62.0 | 0.097 | 86.8 | 0.377 | 94.3 |
 | `tatoeba.tsv` | 35 | 35.1 | 0.229 | 50.1 | 0.486 | 63.5 |
 | `convencao.tsv` | 76 | 36.5 | 0.697 | 73.4 | 0.987 | 96.1 |
-| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.036 | 82.6 | 0.249 | 91.2 |
+| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.036 | 82.6 | 0.248 | 91.2 |
 
 ```bash
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py --write bench/results.json
@@ -59,9 +59,9 @@ For a held-out score, `scripts/learn_lexicon.py` learns the corpus list again wi
 
 | Word lists on `wikimedia_test.tsv` | Exact | chrF2 |
 | :--- | ---: | ---: |
-| None: the rules alone | 0.084 | 87.4 |
+| None: the rules alone | 0.083 | 87.4 |
 | Learned without the test sentences, no verb list | 0.347 | 94.4 |
-| Learned from every file | 0.376 | 94.8 |
+| Learned from every file | 0.375 | 94.8 |
 | MADLAD | 0.144 | 89.0 |
 
 ```bash
