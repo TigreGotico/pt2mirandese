@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1a1](https://github.com/TigreGotico/pt2mirandese/tree/0.1.1a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.1.0a1...0.1.1a1)
+
+**Merged pull requests:**
+
+- fix: the place list learns its word class without the held-out split [\#67](https://github.com/TigreGotico/pt2mirandese/pull/67) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.1.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.13a1...0.1.0a1)
