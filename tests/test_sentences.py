@@ -231,3 +231,40 @@ def test_a_contraction_follows_the_gender_of_the_noun(pt, mwl):
 @pytest.mark.parametrize("pt, mwl", [("À Dor", "Al Delor"), ("falei com a Maria", "falei cun Marie"), ("à Maria", "a Marie")])
 def test_a_common_noun_in_title_case_keeps_its_article(pt, mwl):
     assert translate(pt) == mwl
+
+
+def test_a_before_a_proper_name_is_a_preposition():
+    # Convenção p. 24: a contracts only with the masculine article (al, als); with the feminine it stays apart.
+    # Vasconcellos 1901, vol. 2 p. 334: «Se fures a Miranda», a before a place name after a motion verb.
+    out = translate("vou a Lisboa")
+    assert out.startswith("bou a ")
+    assert " la " not in out
+
+
+def test_a_before_a_capital_at_the_start_of_a_sentence_stays_an_article():
+    assert translate("A Lisboa é grande.").startswith("La ")
+
+
+def test_a_contracted_with_the_article_stays_after_a_motion_verb():
+    # RTP Ensina: «que mos lhebórun als Açores i a la Madeira».
+    assert " a la " in translate("foram à China")
+    assert translate("foram à Madeira").endswith("a la Madeira")
+    assert translate("foram aos Açores").startswith("fúrun als ")
+
+
+@pytest.mark.parametrize("pt, start", [
+    ("foi a Primeira Guerra Mundial", "fui la Purmeira"),               # gold m20015: foi is also ser
+    ("Foi a Chefe de Relações Internacionais", "Fui la Xefe"),          # gold w07285
+    ("foi a Carolina quem ganhou", "fui la Carolina"),
+    ("voltou a Assembleia a reunir", "boltou la "),           # a noun subject, not a place
+    ("voltou a Assembleia reunir", "boltou la "),
+])
+def test_a_stays_the_article_when_the_name_is_not_a_place(pt, start):
+    assert translate(pt).startswith(start)
+
+
+@pytest.mark.xfail(strict=True, reason="#39: foram is also ser, and the name alone cannot tell a place from a subject")
+def test_a_before_a_place_after_foram_is_a_preposition():
+    out = translate("foram a Lisboa")
+    assert out.startswith("fúrun a ")
+    assert " la " not in out

@@ -538,13 +538,36 @@ def _starts_sentence(tokens, i):
     return before is None or before in SENTENCE_START
 
 
+# Verb forms that only mean motion. foi, foram and fui are left out: ser shares them (foi a Primeira Guerra Mundial).
+MOTION = re.compile(r"vou|vais|vai|vamos|vão|ir|irei|irá|iremos|irão|cheg\w+|volt\w+|regress\w+|viaj\w+|desloc\w+")
+# A word after the name that shows a subject, a complement or an infinitive, not a place that ends the phrase.
+NOT_AFTER_PLACE = {"a", "o", "as", "os", "de", "do", "da", "dos", "das", "que", "quem"}
+
+
+def _place_ends(tokens, i):
+    """True when the name at i is a place: it ends the phrase or a lowercase word that is no subject follows."""
+    nxt = next((t for t in tokens[i + 1:] if not t.isspace()), "")
+    if not WORD.fullmatch(nxt):
+        return True
+    w = nxt.lower()
+    return w not in NOT_AFTER_PLACE and not (INFINITIVE.search(w) and w not in NOUN_IN_R)
+
+
 def _preposition(tokens, i, nxt):
     after = tokens[i + 2] if i + 2 < len(tokens) else ""
     if after[:1].isdigit():
         return True
     if nxt != i + 2:
         return False
-    w = tokens[nxt].lower()
+    name = tokens[nxt]
+    # a before a name after a verb of motion is the preposition: Se fures a Miranda, Convenção p. 24 (a joins only
+    # the masculine article), Vasconcellos vol. 2 p. 334. Elsewhere a capital also begins a common noun (a Astrologia).
+    # The trigger also matches the nouns regresso, chegada and deslocação, which take the same preposition.
+    before = next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower()
+    if name[:1].isupper() and not name.isupper() and name.lower() not in COMMON:
+        if MOTION.fullmatch(before) and _place_ends(tokens, nxt):
+            return True
+    w = name.lower()
     return w in PREP_A_BEFORE or (bool(INFINITIVE.search(w)) and w not in NOUN_IN_R)
 
 
