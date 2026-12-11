@@ -92,3 +92,4 @@ def test_the_place_list_has_places_and_no_given_name():
     assert {"Lisboa": "city", "Portugal": "country", "Rio de Janeiro": "city", "Miranda do Douro": "city"}.items() <= PLACES.items()
     assert not set(PLACES) & NAMES
     assert not {"Maria", "Teresa", "Lima"} & set(PLACES)
+    assert {PLACES[n] for n in ("Vitória", "Esperança", "Raposa")} == {"word"}

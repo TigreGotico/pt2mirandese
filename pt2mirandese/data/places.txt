@@ -1,5 +1,5 @@
 # Place names in Portuguese spelling. Wikidata (CC0), scripts/build_places.py, query run 2026-12-11.
-# Columns: name, class (city or country). Names that are also given names in names.txt are left out.
+# Columns: name, class (city, country or word). Names that are also given names in names.txt are left out.
 Abadia de Goiás	city
 Abadia dos Dourados	city
 Abadiânia	city
@@ -56,8 +56,8 @@ Aguada de Cima	city
 Aguanil	city
 Aguascalientes	city
 Aguaí	city
-Agudo	city
-Agudos	city
+Agudo	word
+Agudos	word
 Agudos do Sul	city
 Aguiar	city
 Aguiar da Beira	city
@@ -85,7 +85,7 @@ Alagoinhas	city
 Alambari	city
 Alandroal	city
 Albergaria-a-Velha	city
-Albufeira	city
+Albufeira	word
 Albuquerque	city
 Albânia	country
 Alcanena	city
@@ -101,7 +101,7 @@ Aldeias Altas	city
 Alecrim	city
 Alegrete	city
 Alegrete do Piauí	city
-Alegria	city
+Alegria	word
 Alemanha	country
 Alenquer	city
 Alepo	city
@@ -116,7 +116,7 @@ Alfândega da Fé	city
 Algodão de Jandaíra	city
 Alhandra	city
 Alhos Vedros	city
-Aliança	city
+Aliança	word
 Aliança do Tocantins	city
 Aligarh	city
 Alijó	city
@@ -171,9 +171,9 @@ Alto Rio Novo	city
 Alto Santo	city
 Alto Taquari	city
 Alto do Rodrigues	city
-Altos	city
+Altos	word
 Altônia	city
-Alumínio	city
+Alumínio	word
 Alvaiázere	city
 Alvarenga	city
 Alvarães	city
@@ -187,7 +187,7 @@ Alvorada do Gurguéia	city
 Alvorada do Norte	city
 Alvorada do Sul	city
 Além Paraíba	city
-Amadora	city
+Amadora	word
 Amajari	city
 Amambai	city
 Amaporã	city
@@ -201,7 +201,7 @@ Amarante do Maranhão	city
 Amares	city
 Amargosa	city
 Amaturá	city
-Americana	city
+Americana	word
 Americano do Brasil	city
 Amesterdão	city
 Ametista do Sul	city
@@ -267,7 +267,7 @@ Anshun	city
 Ansião	city
 Anta Gorda	city
 Antananarivo	city
-Antas	city
+Antas	word
 Antonina do Norte	city
 Antuérpia	city
 Antália	city
@@ -330,7 +330,7 @@ Arak	city
 Aral Moreira	city
 Aramari	city
 Arambaré	city
-Arame	city
+Arame	word
 Arandu	city
 Arantina	city
 Arapeí	city
@@ -344,10 +344,10 @@ Araputanga	city
 Arapuá	city
 Arapuã	city
 Araquari	city
-Arara	city
+Arara	word
 Araranguá	city
 Araraquara	city
-Araras	city
+Araras	word
 Ararendá	city
 Arari	city
 Araricá	city
@@ -359,7 +359,7 @@ Arataca	city
 Aratiba	city
 Aratuba	city
 Aratuípe	city
-Araucária	city
+Araucária	word
 Arauá	city
 Araxá	city
 Araçagi	city
@@ -375,17 +375,17 @@ Araújos	city
 Arbil	city
 Arceburgo	city
 Arco-Íris	city
-Arcos	city
+Arcos	word
 Arcos de Valdevez	city
 Arcoverde	city
 Areado	city
 Areal	city
 Arealva	city
-Areia	city
+Areia	word
 Areia Branca	city
 Areia de Baraúnas	city
 Areial	city
-Areias	city
+Areias	word
 Areiópolis	city
 Arenápolis	city
 Arenópolis	city
@@ -402,16 +402,16 @@ Ariquemes	city
 Ariranha	city
 Ariranha do Ivaí	city
 Armamar	city
-Armazém	city
+Armazém	word
 Armação dos Búzios	city
-Arménia	country
+Arménia	word
 Armênia	country
 Arneiroz	city
 Aroazes	city
 Aroeiras	city
 Aroeiras do Itaim	city
 Arouca	city
-Arraial	city
+Arraial	word
 Arraial do Cabo	city
 Arraias	city
 Arraiolos	city
@@ -504,13 +504,13 @@ Baixa Grande	city
 Baixa Grande do Ribeiro	city
 Baixio	city
 Baixo Guandu	city
-Baião	city
+Baião	word
 Baku	city
 Balbinos	city
 Baldim	city
 Balikpapan	city
 Baliquesir	city
-Baliza	city
+Baliza	word
 Balneário Arroio do Silva	city
 Balneário Barra do Sul	city
 Balneário Camboriú	city
@@ -531,10 +531,10 @@ Bancoque	city
 Bandar Abbas	city
 Bandar Lampung	city
 Bandar Seri Begawan	city
-Bandeira	city
+Bandeira	word
 Bandeira do Sul	city
 Bandeirante	city
-Bandeirantes	city
+Bandeirantes	word
 Bandeirantes do Tocantins	city
 Bandung	city
 Bangalore	city
@@ -560,7 +560,7 @@ Barinas	city
 Bariri	city
 Barnaul	city
 Barquisimeto	city
-Barra	city
+Barra	word
 Barra Bonita	city
 Barra Funda	city
 Barra Longa	city
@@ -589,12 +589,12 @@ Barra do Rio Azul	city
 Barra do Rocha	city
 Barra do Turvo	city
 Barra dos Coqueiros	city
-Barracão	city
+Barracão	word
 Barrancos	city
 Barranquilla	city
-Barras	city
-Barreira	city
-Barreiras	city
+Barras	word
+Barreira	word
+Barreiras	word
 Barreiras do Piauí	city
 Barreirinha	city
 Barreirinhas	city
@@ -602,17 +602,17 @@ Barreiro	city
 Barreiros	city
 Barretos	city
 Barrinha	city
-Barro	city
+Barro	word
 Barro Alto	city
 Barro Duro	city
 Barro Preto	city
-Barrocas	city
+Barrocas	word
 Barrolândia	city
 Barroquinha	city
 Barros Cassal	city
 Barroso	city
 Barueri	city
-Barão	city
+Barão	word
 Barão de Antonina	city
 Barão de Cocais	city
 Barão de Cotegipe	city
@@ -623,7 +623,7 @@ Barão do Triunfo	city
 Barém	country
 Bastos	city
 Bataguassu	city
-Batalha	city
+Batalha	word
 Batam	city
 Batatais	city
 Batayporã	city
@@ -640,7 +640,7 @@ Bebedouro	city
 Beberibe	city
 Beia	city
 Beihai	city
-Beira	city
+Beira	word
 Beirute	city
 Bekasi	city
 Bela Cruz	city
@@ -672,7 +672,7 @@ Belém do Brejo do Cruz	city
 Belém do Piauí	city
 Belém do São Francisco	city
 Benavente	city
-Beneditinos	city
+Beneditinos	word
 Benedito Leite	city
 Benedito Novo	city
 Benevides	city
@@ -700,7 +700,7 @@ Bertioga	city
 Bertolínia	city
 Bertópolis	city
 Beruri	city
-Besteiros	city
+Besteiros	word
 Betânia do Piauí	city
 Bezerros	city
 Bhilai	city
@@ -803,7 +803,7 @@ Bonfim do Piauí	city
 Bonfinópolis	city
 Bonfinópolis de Minas	city
 Boninal	city
-Bonito	city
+Bonito	word
 Bonito de Minas	city
 Bonito de Santa Fé	city
 Bonópolis	city
@@ -840,7 +840,7 @@ Bragança Paulista	city
 Branquinha	city
 Brasil	country
 Brasil Novo	city
-Brasileira	city
+Brasileira	word
 Brasilândia	city
 Brasilândia de Minas	city
 Brasilândia do Sul	city
@@ -875,7 +875,7 @@ Brejões	city
 Bremen	city
 Breslávia	city
 Breu Branco	city
-Breves	city
+Breves	word
 Brisbane	city
 Britânia	city
 Brochier	city
@@ -940,7 +940,7 @@ Caatiba	city
 Cabaceiras	city
 Cabaceiras do Paraguaçu	city
 Cabeceira Grande	city
-Cabeceiras	city
+Cabeceiras	word
 Cabeceiras de Basto	city
 Cabeceiras do Piauí	city
 Cabedelo	city
@@ -1033,7 +1033,7 @@ Califórnia	city
 Calmon	city
 Caloocan	city
 Calumbi	city
-Calçado	city
+Calçado	word
 Calçoene	city
 Camacan	city
 Camacho	city
@@ -1060,9 +1060,9 @@ Caminha	city
 Camocim	city
 Camocim de São Félix	city
 Campala	city
-Campanha	city
-Campanário	city
-Campestre	city
+Campanha	word
+Campanário	word
+Campestre	word
 Campestre da Serra	city
 Campestre de Goiás	city
 Campestre do Maranhão	city
@@ -1128,8 +1128,8 @@ Canadá	country
 Cananéia	city
 Canapi	city
 Canarana	city
-Canas	city
-Canavieira	city
+Canas	word
+Canavieira	word
 Canavieiras	city
 Canaã	city
 Canaã dos Carajás	city
@@ -1141,7 +1141,7 @@ Candelária	city
 Candiba	city
 Candiota	city
 Candói	city
-Canela	city
+Canela	word
 Canelinha	city
 Canguaretama	city
 Canguçu	city
@@ -1151,7 +1151,7 @@ Canhotinho	city
 Canindé	city
 Canindé de São Francisco	city
 Canitar	city
-Canoas	city
+Canoas	word
 Canoinhas	city
 Cansanção	city
 Cantagalo	city
@@ -1165,12 +1165,12 @@ Canutama	city
 Canápolis	city
 Capanema	city
 Caparaó	city
-Capela	city
+Capela	word
 Capela Nova	city
 Capela de Santana	city
 Capela do Alto	city
 Capela do Alto Alegre	city
-Capelinha	city
+Capelinha	word
 Capetinga	city
 Capim	city
 Capim Branco	city
@@ -1179,7 +1179,7 @@ Capinzal	city
 Capinzal do Norte	city
 Capinópolis	city
 Capistrano	city
-Capitão	city
+Capitão	word
 Capitão Andrade	city
 Capitão Enéas	city
 Capitão Gervásio Oliveira	city
@@ -1202,7 +1202,7 @@ Capão do Leão	city
 Caracaraí	city
 Caracas	city
 Carachi	city
-Caracol	city
+Caracol	word
 Caraguatatuba	city
 Carambeí	city
 Caranaíba	city
@@ -1212,7 +1212,7 @@ Carapebus	city
 Carapicuíba	city
 Caratinga	city
 Carauari	city
-Caravelas	city
+Caravelas	word
 Carazinho	city
 Caraá	city
 Caraí	city
@@ -1229,7 +1229,7 @@ Careaçu	city
 Careiro	city
 Careiro da Várzea	city
 Cariacica	city
-Caridade	city
+Caridade	word
 Caridade do Piauí	city
 Carinhanha	city
 Carira	city
@@ -1260,7 +1260,7 @@ Carnaubeira da Penha	city
 Carnaíba	city
 Carnaúba dos Dantas	city
 Carneirinho	city
-Carneiros	city
+Carneiros	word
 Caroebe	city
 Carolina	city
 Carpina	city
@@ -1272,31 +1272,31 @@ Carrefour	city
 Carregal do Sal	city
 Cartagena das Índias	city
 Cartaxo	city
-Cartum	city
+Cartum	word
 Cartum do Norte	city
 Caruaru	city
 Carutapera	city
-Carvalhos	city
+Carvalhos	word
 Carvalhópolis	city
 Casa Branca	city
 Casa Grande	city
 Casa Nova	city
 Casablanca	city
-Casca	city
+Casca	word
 Cascais	city
 Cascalho Rico	city
 Cascavel	city
 Caseara	city
-Caseiros	city
+Caseiros	word
 Casimiro de Abreu	city
-Casinhas	city
+Casinhas	word
 Casserengue	city
 Cassilândia	city
 Castanhal	city
 Castanheira	city
 Castanheira de Pera	city
 Castanheiras	city
-Castelo	city
+Castelo	word
 Castelo Branco	city
 Castelo de Paiva	city
 Castelo de Vide	city
@@ -1309,7 +1309,7 @@ Castro Daire	city
 Castro Marim	city
 Castro Verde	city
 Cataguases	city
-Catalão	city
+Catalão	word
 Catanduva	city
 Catanduvas	city
 Catar	country
@@ -1340,7 +1340,7 @@ Caxingó	city
 Cazaquistão	country
 Cazenga	city
 Cazã	city
-Caçador	city
+Caçador	word
 Caçapava	city
 Caçapava do Sul	city
 Caçu	city
@@ -1353,15 +1353,15 @@ Cedro do Abaeté	city
 Celorico da Beira	city
 Celorico de Basto	city
 Celso Ramos	city
-Centenário	city
+Centenário	word
 Centenário do Sul	city
-Central	city
+Central	word
 Central de Minas	city
 Central do Maranhão	city
 Centralina	city
 Centro Novo do Maranhão	city
 Centro do Guilherme	city
-Cerejeiras	city
+Cerejeiras	word
 Ceres	city
 Cerqueira César	city
 Cerquilho	city
@@ -1403,7 +1403,7 @@ Charqueadas	city
 Charrua	city
 Chaval	city
 Chavantes	city
-Chaves	city
+Chaves	word
 Chengde	city
 Chengdu	city
 Cheniangue	city
@@ -1490,10 +1490,10 @@ Coimbatore	city
 Coimbra	city
 Coité do Noia	city
 Coivaras	city
-Colares	city
+Colares	word
 Colatina	city
-Colina	city
-Colinas	city
+Colina	word
+Colinas	word
 Colinas do Sul	city
 Colinas do Tocantins	city
 Colméia	city
@@ -1501,15 +1501,15 @@ Colniza	city
 Colorado	city
 Colorado do Oeste	city
 Columbus	city
-Coluna	city
+Coluna	word
 Colíder	city
-Colónia	city
+Colónia	word
 Colômbia	city
-Colônia	city
+Colônia	word
 Colônia Leopoldina	city
 Colônia do Gurgueia	city
 Colônia do Piauí	city
-Combinado	city
+Combinado	word
 Comendador Gomes	city
 Comendador Levy Gasparian	city
 Comercinho	city
@@ -1538,29 +1538,29 @@ Conceição do Rio Verde	city
 Conceição do Tocantins	city
 Conceição dos Ouros	city
 Conchal	city
-Conchas	city
-Concórdia	city
+Conchas	word
+Concórdia	word
 Concórdia do Pará	city
-Condado	city
-Conde	city
+Condado	word
+Conde	word
 Condeixa-a-Nova	city
 Condeúba	city
 Condor	city
-Confins	city
+Confins	word
 Confresa	city
 Congo	city
 Congonhal	city
 Congonhas	city
 Congonhas do Norte	city
 Congonhinhas	city
-Conquista	city
+Conquista	word
 Conselheiro Lafaiete	city
 Conselheiro Mairinck	city
 Conselheiro Pena	city
 Consolação	city
-Constância	city
-Contagem	city
-Contenda	city
+Constância	word
+Contagem	word
+Contenda	word
 Contendas do Sincorá	city
 Copenhaga	city
 Copenhague	city
@@ -1586,7 +1586,7 @@ Coribe	city
 Corinto	city
 Cornélio Procópio	city
 Coroaci	city
-Coroados	city
+Coroados	word
 Coroatá	city
 Coroico	city
 Coromandel	city
@@ -1608,8 +1608,8 @@ Coronel Sapucaia	city
 Coronel Vivida	city
 Coronel Xavier Chaves	city
 Correia Pinto	city
-Corrente	city
-Correntes	city
+Corrente	word
+Correntes	word
 Correntina	city
 Cortês	city
 Coruche	city
@@ -1634,7 +1634,7 @@ Cotriguaçu	city
 Couto Magalhães	city
 Couto de Magalhães de Minas	city
 Covilhã	city
-Coxilha	city
+Coxilha	word
 Coxim	city
 Coxixola	city
 Cracóvia	city
@@ -1646,10 +1646,10 @@ Cravolândia	city
 Craíbas	city
 Criciúma	city
 Crissiumal	city
-Cristais	city
+Cristais	word
 Cristais Paulista	city
 Cristal do Sul	city
-Cristalina	city
+Cristalina	word
 Cristalândia	city
 Cristalândia do Piauí	city
 Cristiano Otoni	city
@@ -1666,13 +1666,13 @@ Croatá	city
 Cromínia	city
 Croácia	country
 Crucilândia	city
-Cruz	city
+Cruz	word
 Cruz Alta	city
 Cruz Machado	city
 Cruz das Almas	city
 Cruz do Espírito Santo	city
 Cruzaltense	city
-Cruzeiro	city
+Cruzeiro	word
 Cruzeiro da Fortaleza	city
 Cruzeiro do Iguaçu	city
 Cruzeiro do Oeste	city
@@ -1721,7 +1721,7 @@ Curuá	city
 Curuçá	city
 Curvelo	city
 Curvelândia	city
-Custódia	city
+Custódia	word
 Cutias	city
 Cuttack	city
 Cáceres	city
@@ -1758,7 +1758,7 @@ Danzhou	city
 Daqing	city
 Darcinópolis	city
 Dasmariñas	city
-Datas	city
+Datas	word
 Datong	city
 David Canabarro	city
 Davinópolis	city
@@ -1767,18 +1767,18 @@ Delfim Moreira	city
 Delfinópolis	city
 Deli	city
 Delmiro Gouveia	city
-Delta	city
+Delta	word
 Demerval Lobão	city
 Dempassar	city
 Denizli	city
 Deodápolis	city
 Depok	city
 Deputado Irapuan Pinheiro	city
-Derrubadas	city
+Derrubadas	word
 Descalvado	city
-Descanso	city
-Descoberto	city
-Desterro	city
+Descanso	word
+Descoberto	word
+Desterro	word
 Desterro de Entre Rios	city
 Desterro do Melo	city
 Detroit	city
@@ -1799,7 +1799,7 @@ Dirce Reis	city
 Dirceu Arcoverde	city
 Dispur	city
 Divina Pastora	city
-Divino	city
+Divino	word
 Divino das Laranjeiras	city
 Divino de São Lourenço	city
 Divinolândia	city
@@ -1815,7 +1815,7 @@ Diyarbakır	city
 Djibouti	city
 Djibuti	city
 Dnipro	city
-Dobrada	city
+Dobrada	word
 Dois Córregos	city
 Dois Irmãos	city
 Dois Irmãos das Missões	city
@@ -1855,12 +1855,12 @@ Dores do Indaiá	city
 Dores do Rio Preto	city
 Dores do Turvo	city
 Doresópolis	city
-Dormentes	city
+Dormentes	word
 Dortmund	city
 Douradina	city
-Dourado	city
+Dourado	word
 Douradoquara	city
-Dourados	city
+Dourados	word
 Doutor Camargo	city
 Doutor Maurício Cardoso	city
 Doutor Pedrinho	city
@@ -1918,9 +1918,9 @@ Embu das Artes	city
 Embu-Guaçu	city
 Emilianópolis	city
 Emirados Árabes Unidos	country
-Encantado	city
-Encanto	city
-Encruzilhada	city
+Encantado	word
+Encanto	word
+Encruzilhada	word
 Encruzilhada do Sul	city
 Engenheiro Beltrão	city
 Engenheiro Caldas	city
@@ -1935,12 +1935,12 @@ Entre Rios de Minas	city
 Entre Rios do Oeste	city
 Entre Rios do Sul	city
 Entre-Ijuís	city
-Entroncamento	city
+Entroncamento	word
 Enugu	city
 Envira	city
 Enéas Marques	city
 Epitaciolândia	city
-Equador	city
+Equador	word
 Erebango	city
 Erechim	city
 Ereré	city
@@ -1952,7 +1952,7 @@ Erval Seco	city
 Erval Velho	city
 Ervália	city
 Erzurum	city
-Escada	city
+Escada	word
 Eslováquia	country
 Eslovénia	country
 Eslovênia	country
@@ -1962,13 +1962,13 @@ Espanha	country
 Espera Feliz	city
 Esperantina	city
 Esperantinópolis	city
-Esperança	city
+Esperança	word
 Esperança Nova	city
 Esperança do Sul	city
 Espigão Alto do Iguaçu	city
 Espinho	city
 Espinosa	city
-Esplanada	city
+Esplanada	word
 Esposende	city
 Espumoso	city
 Espírito Santo	city
@@ -1981,12 +1981,12 @@ Essuatíni	country
 Estado da Palestina	country
 Estados Unidos	country
 Estarreja	city
-Estação	city
+Estação	word
 Esteio	city
 Estiva Gerbi	city
 Estocolmo	city
-Estreito	city
-Estrela	city
+Estreito	word
+Estrela	word
 Estrela Dalva	city
 Estrela Velha	city
 Estrela de Alagoas	city
@@ -1995,7 +1995,7 @@ Estrela do Norte	city
 Estrela do Sul	city
 Estremoz	city
 Estugarda	city
-Estância	city
+Estância	word
 Estância Velha	city
 Estónia	country
 Estônia	country
@@ -2007,7 +2007,7 @@ Eugénio de Castro	city
 Eugênio de Castro	city
 Eunápolis	city
 Ewbank da Câmara	city
-Extrema	city
+Extrema	word
 Extremoz	city
 Exu	city
 Fafe	city
@@ -2015,15 +2015,15 @@ Fagundes	city
 Fagundes Varela	city
 Faisalabad	city
 Faium	city
-Fama	city
+Fama	word
 Fangchenggang	city
 Faria Lemos	city
 Farias Brito	city
 Faridabad	city
 Faro	city
-Farol	city
+Farol	word
 Farroupilha	city
-Fartura	city
+Fartura	word
 Fartura do Piauí	city
 Faxinal	city
 Faxinal do Soturno	city
@@ -2055,10 +2055,10 @@ Ferraz de Vasconcelos	city
 Ferreira Gomes	city
 Ferreira do Alentejo	city
 Ferreira do Zêzere	city
-Ferreiros	city
-Ferros	city
+Ferreiros	word
+Ferros	word
 Fervedouro	city
-Fez	city
+Fez	word
 Figueira	city
 Figueira da Foz	city
 Figueira de Castelo Rodrigo	city
@@ -2076,15 +2076,15 @@ Flor da Serra do Sul	city
 Flor do Sertão	city
 Flora Rica	city
 Floraí	city
-Flores	city
+Flores	word
 Flores da Cunha	city
 Flores de Goiás	city
 Flores do Piauí	city
-Floresta	city
+Floresta	word
 Floresta Azul	city
 Floresta do Araguaia	city
 Floresta do Piauí	city
-Florestal	city
+Florestal	word
 Florestópolis	city
 Floriano Peixoto	city
 Florianópolis	city
@@ -2094,7 +2094,7 @@ Flórida	city
 Flórida Paulista	city
 Fonte Boa	city
 Fontoura Xavier	city
-Formiga	city
+Formiga	word
 Formigueiro	city
 Formosa	city
 Formosa da Serra Negra	city
@@ -2105,10 +2105,10 @@ Formoso	city
 Formoso do Araguaia	city
 Fornos de Algodres	city
 Forquetinha	city
-Forquilha	city
+Forquilha	word
 Forquilhinha	city
 Fort Worth	city
-Fortaleza	city
+Fortaleza	word
 Fortaleza de Minas	city
 Fortaleza dos Nogueiras	city
 Fortaleza dos Valos	city
@@ -2142,10 +2142,10 @@ Frei Martinho	city
 Frei Miguelinho	city
 Frei Paulo	city
 Frei Rogério	city
-Fresno	city
-Fronteira	city
+Fresno	word
+Fronteira	word
 Fronteira dos Vales	city
-Fronteiras	city
+Fronteiras	word
 Fruta de Leite	city
 Frutal	city
 Frutuoso Gomes	city
@@ -2212,7 +2212,7 @@ Glasgow	city
 Glaucilândia	city
 Glicério	city
 Glorinha	city
-Glória	city
+Glória	word
 Glória de Dourados	city
 Glória do Goitá	city
 Godofredo Viana	city
@@ -2260,23 +2260,23 @@ Goyang	city
 Graccho Cardoso	city
 Gracho Cardoso	city
 Grajaú	city
-Gramado	city
+Gramado	word
 Gramado Xavier	city
 Gramado dos Loureiros	city
-Granada	country
+Granada	word
 Grande Buenos Aires	city
 Grande Manila	city
 Grandes Rios	city
-Granito	city
-Granja	city
+Granito	word
+Granja	word
 Granjeiro	city
 Gravatal	city
 Gravataí	city
 Gravatá	city
-Graça	city
+Graça	word
 Graça Aranha	city
 Groaíras	city
-Grossos	city
+Grossos	word
 Grupiara	city
 Grândola	city
 Grão Mogol	city
@@ -2314,7 +2314,7 @@ Guaraciaba do Norte	city
 Guaraciama	city
 Guaramiranga	city
 Guaramirim	city
-Guarani	city
+Guarani	word
 Guarani das Missões	city
 Guarani de Goiás	city
 Guaraniaçu	city
@@ -2333,7 +2333,7 @@ Guaratuba	city
 Guaraçaí	city
 Guaraí	city
 Guaraíta	city
-Guarda	city
+Guarda	word
 Guarda-Mor	city
 Guareí	city
 Guariba	city
@@ -2425,9 +2425,9 @@ Holambra	city
 Honduras	country
 Hong Kong	city
 Honório Serpa	city
-Horizonte	city
+Horizonte	word
 Horizontina	city
-Horta	city
+Horta	word
 Hortolândia	city
 Houston	city
 Huaibei	city
@@ -2558,7 +2558,7 @@ Ilhas Cook	country
 Ilhas Marshall	country
 Ilhas Salomão	country
 Ilhota	city
-Ilhéus	city
+Ilhéus	word
 Ilicínea	city
 Ilorin	city
 Ilópolis	city
@@ -2570,16 +2570,16 @@ Imbituva	city
 Imbuia	city
 Imbé	city
 Imbé de Minas	city
-Imigrante	city
-Imperatriz	city
+Imigrante	word
+Imperatriz	word
 Inaciolândia	city
 Inajá	city
 Incheon	city
-Inconfidentes	city
+Inconfidentes	word
 Indaiabira	city
 Indaial	city
 Indaiatuba	city
-Independência	city
+Independência	word
 Indianápolis	city
 Indianópolis	city
 Indiaporã	city
@@ -2665,7 +2665,7 @@ Irlanda	country
 Irupi	city
 Irã	country
 Irã Pahlavi	country
-Irão	country
+Irão	word
 Isaías Coelho	city
 Isfahan	city
 Islamabad	city
@@ -2927,7 +2927,7 @@ Jaraguari	city
 Jaraguá	city
 Jaraguá do Sul	city
 Jaramataia	city
-Jardim	city
+Jardim	word
 Jardim Alegre	city
 Jardim Olinda	city
 Jardim de Angicos	city
@@ -2969,7 +2969,7 @@ Jerumenha	city
 Jerusalém	city
 Jerônimo Monteiro	city
 Jesuânia	city
-Jesuítas	city
+Jesuítas	word
 Jesúpolis	city
 Jhansi	city
 Ji'an	city
@@ -3041,7 +3041,7 @@ Juazeirinho	city
 Juazeiro	city
 Juazeiro do Norte	city
 Juazeiro do Piauí	city
-Juba	city
+Juba	word
 Jucati	city
 Jucurutu	city
 Jucuruçu	city
@@ -3059,7 +3059,7 @@ Jupi	city
 Jupiá	city
 Juquitiba	city
 Juquiá	city
-Juramento	city
+Juramento	word
 Juranda	city
 Juripiranga	city
 Juruaia	city
@@ -3073,7 +3073,7 @@ Jutaí	city
 Juti	city
 Juvenília	city
 Juína	city
-Jóia	city
+Jóia	word
 Júlio Borges	city
 Júlio Mesquita	city
 Júlio de Castilhos	city
@@ -3121,14 +3121,14 @@ Lacerdópolis	city
 Ladainha	city
 Lafaiete Coutinho	city
 Lagamar	city
-Lagarto	city
+Lagarto	word
 Lagedo do Tabocal	city
 Lages	city
 Lago Verde	city
 Lago da Pedra	city
 Lago do Junco	city
 Lago dos Rodrigues	city
-Lagoa	city
+Lagoa	word
 Lagoa Alegre	city
 Lagoa Bonita do Sul	city
 Lagoa Dourada	city
@@ -3161,9 +3161,9 @@ Lagoa dos Patos	city
 Lagoa dos Três Cantos	city
 Lagoinha	city
 Lagoinha do Piauí	city
-Lagos	city
+Lagos	word
 Lagoão	city
-Laguna	city
+Laguna	word
 Laguna Carapã	city
 Laibin	city
 Laiyang	city
@@ -3177,7 +3177,7 @@ Lajedinho	city
 Lajedo	city
 Lajedo do Tabocal	city
 Lajedão	city
-Lajes	city
+Lajes	word
 Lajes Pintadas	city
 Lajes das Flores	city
 Lajes do Pico	city
@@ -3203,7 +3203,7 @@ Las Piñas	city
 Las Vegas	city
 Lassa	city
 Lassance	city
-Lastro	city
+Lastro	word
 Lataquia	city
 Lauro Müller	city
 Lauro de Freitas	city
@@ -3219,7 +3219,7 @@ Leipzig	city
 Leiria	city
 Leme	city
 Leme do Prado	city
-Lençóis	city
+Lençóis	word
 Lençóis Paulista	city
 Leoberto Leal	city
 Leopoldo de Bulhões	city
@@ -3234,7 +3234,7 @@ Liaocheng	city
 Liaoyang	city
 Liaoyuan	city
 Liberato Salzano	city
-Liberdade	city
+Liberdade	word
 Libreville	city
 Libéria	country
 Licínio de Almeida	city
@@ -3270,13 +3270,13 @@ Livramento de Nossa Senhora	city
 Lizarda	city
 Loanda	city
 Lobato	city
-Logradouro	city
+Logradouro	word
 Lokoja	city
 Lomé	city
 Londres	city
-Londrina	city
+Londrina	word
 Longyan	city
-Lontra	city
+Lontra	word
 Lontras	city
 Loudi	city
 Loulé	city
@@ -3310,7 +3310,7 @@ Lupércio	city
 Lusaca	city
 Lutécia	city
 Luxemburgo	city
-Luz	city
+Luz	word
 Luzerna	city
 Luzhou	city
 Luzilândia	city
@@ -3346,9 +3346,9 @@ Maceió	city
 Machacalis	city
 Machadinho	city
 Machado	city
-Machados	city
+Machados	word
 Machico	city
-Macieira	city
+Macieira	word
 Macuco	city
 Macururé	city
 Macáçar	city
@@ -3364,7 +3364,7 @@ Magalhães Barata	city
 Magalhães de Almeida	city
 Magé	city
 Mahackala	city
-Maia	city
+Maia	word
 Maiduguri	city
 Maiquinique	city
 Mairinque	city
@@ -3419,7 +3419,7 @@ Manoel Urbano	city
 Manoel Viana	city
 Manoel Vitorino	city
 Mansidão	city
-Manteigas	city
+Manteigas	word
 Mantena	city
 Mantenópolis	city
 Maputo	city
@@ -3449,11 +3449,11 @@ Marapoama	city
 Marataízes	city
 Maratá	city
 Marau	city
-Maravilha	city
-Maravilhas	city
+Maravilha	word
+Maravilhas	word
 Maraã	city
 Maraú	city
-Marcação	city
+Marcação	word
 Marcelino Ramos	city
 Marcelino Vieira	city
 Marcelândia	city
@@ -3504,12 +3504,12 @@ Marvão	city
 Marzagão	city
 Mascate	city
 Mascate e Omã	country
-Mascote	city
+Mascote	word
 Massapê	city
 Massapê do Piauí	city
 Massaranduba	city
 Masvingo	city
-Mata	city
+Mata	word
 Mata Grande	city
 Mata Roma	city
 Mata Verde	city
@@ -3582,11 +3582,11 @@ Mendes	city
 Mendes Pimentel	city
 Mendonça	city
 Mercês	city
-Meridiano	city
+Meridiano	word
 Mersim	city
 Meruoca	city
-Mesa	city
-Mesquita	city
+Mesa	word
+Mesquita	word
 Messias	city
 Messias Targino	city
 Mesão Frio	city
@@ -3599,7 +3599,7 @@ Miguel Calmon	city
 Miguel Leão	city
 Miguel Pereira	city
 Miguelópolis	city
-Milagres	city
+Milagres	word
 Milagres do Maranhão	city
 Milhã	city
 Milton Brandão	city
@@ -3612,7 +3612,7 @@ Minas Novas	city
 Minas do Leão	city
 Minaçu	city
 Minduri	city
-Mineiros	city
+Mineiros	word
 Mineiros do Tietê	city
 Ministro Andreazza	city
 Minsk	city
@@ -3622,7 +3622,7 @@ Miracatu	city
 Miracema	city
 Miracema do Tocantins	city
 Mirador	city
-Miradouro	city
+Miradouro	word
 Miraguaí	city
 Miranda	city
 Miranda do Corvo	city
@@ -3650,8 +3650,8 @@ Missão Velha	city
 Mixco	city
 Mocajuba	city
 Mococa	city
-Modelo	city
-Moeda	city
+Modelo	word
+Moeda	word
 Mogadixo	city
 Mogadouro	city
 Mogadíscio	city
@@ -3680,11 +3680,11 @@ Monsenhor Gil	city
 Monsenhor Hipólito	city
 Monsenhor Paulo	city
 Monsenhor Tabosa	city
-Montadas	city
+Montadas	word
 Montalegre	city
 Montalvânia	city
-Montanha	city
-Montanhas	city
+Montanha	word
+Montanhas	word
 Montauri	city
 Monte Alegre	city
 Monte Alegre de Goiás	city
@@ -3728,8 +3728,8 @@ Montijo	city
 Montividiu	city
 Montividiu do Norte	city
 Montreal	city
-Monção	city
-Monções	city
+Monção	word
+Monções	word
 Morada Nova	city
 Morada Nova de Minas	city
 Moradabad	city
@@ -3751,7 +3751,7 @@ Morro da Garça	city
 Morro do Chapéu	city
 Morro do Chapéu do Piauí	city
 Morro do Pilar	city
-Morros	city
+Morros	word
 Mortugaba	city
 Mortágua	city
 Morungaba	city
@@ -3840,14 +3840,14 @@ Narayanganj	city
 Nashik	city
 Nashville	city
 Nassíria	city
-Natal	city
+Natal	word
 Natalândia	city
 Natividade	city
 Natividade da Serra	city
 Natuba	city
 Natércia	city
 Nauru	country
-Navegantes	city
+Navegantes	word
 Navi Mumbai	city
 Naviraí	city
 Naypyidaw	city
@@ -3859,7 +3859,7 @@ Nazária	city
 Nazário	city
 Ndola	city
 Neijiang	city
-Nelas	city
+Nelas	word
 Nellore	city
 Nepal	country
 Nerópolis	city
@@ -3883,11 +3883,11 @@ Nipoã	city
 Niquelândia	city
 Niterói	city
 Niue	country
-Nobres	city
+Nobres	word
 Noida	city
 Nonoai	city
-Nordeste	city
-Nordestina	city
+Nordeste	word
+Nordestina	word
 Normandia	city
 Nortelândia	city
 Noruega	country
@@ -4073,7 +4073,7 @@ Omã	country
 Onda Verde	city
 Onitsha	city
 Onça de Pitangui	city
-Oratórios	city
+Oratórios	word
 Ordos	city
 Oremburgo	city
 Oriente	city
@@ -4101,7 +4101,7 @@ Ourinhos	city
 Ourique	city
 Ourizona	city
 Ouriçangas	city
-Ouro	city
+Ouro	word
 Ouro Branco	city
 Ouro Fino	city
 Ouro Preto	city
@@ -4114,7 +4114,7 @@ Ouro Verde do Oeste	city
 Ouroeste	city
 Ourolândia	city
 Ourém	city
-Ouvidor	city
+Ouvidor	word
 Ovar	city
 Owerri	city
 Pacaembu	city
@@ -4134,7 +4134,7 @@ Pai Pedro	city
 Paial	city
 Paim Filho	city
 Paineiras	city
-Painel	city
+Painel	word
 Pains	city
 Paiva	city
 Paiçandu	city
@@ -4146,20 +4146,20 @@ Palestina do Pará	city
 Palhano	city
 Palhoça	city
 Palimbão	city
-Palma	city
+Palma	word
 Palma Sola	city
 Palmares	city
 Palmares Paulista	city
 Palmares do Sul	city
-Palmas	city
+Palmas	word
 Palmas de Monte Alto	city
-Palmeira	city
+Palmeira	word
 Palmeira das Missões	city
 Palmeira do Piauí	city
 Palmeira dos Índios	city
 Palmeirais	city
 Palmeirante	city
-Palmeiras	city
+Palmeiras	word
 Palmeiras de Goiás	city
 Palmeiras do Tocantins	city
 Palmeirina	city
@@ -4178,11 +4178,11 @@ Pampilhosa da Serra	city
 Panambi	city
 Panamá	city
 Pancas	city
-Panelas	city
-Panorama	city
+Panelas	word
+Panorama	word
 Pantano Grande	city
 Panzhihua	city
-Papagaios	city
+Papagaios	word
 Papanduva	city
 Papremis	city
 Papua-Nova Guiné	country
@@ -4196,7 +4196,7 @@ Paragominas	city
 Paraguai	country
 Paraguaçu	city
 Paraguaçu Paulista	city
-Paraibano	city
+Paraibano	word
 Paraibuna	city
 Paraipaba	city
 Paraisópolis	city
@@ -4226,7 +4226,7 @@ Parauapebas	city
 Parazinho	city
 Paraí	city
 Paraíba do Sul	city
-Paraíso	city
+Paraíso	word
 Paraíso das Águas	city
 Paraíso do Norte	city
 Paraíso do Sul	city
@@ -4236,9 +4236,9 @@ Paraúna	city
 Pardinho	city
 Pareci Novo	city
 Parecis	city
-Paredes	city
+Paredes	word
 Paredes de Coura	city
-Parelhas	city
+Parelhas	word
 Pariconha	city
 Parintins	city
 Paripiranga	city
@@ -4259,7 +4259,7 @@ Passa-Sete	city
 Passa-Vinte	city
 Passa-e-Fica	city
 Passabém	city
-Passagem	city
+Passagem	word
 Passagem Franca	city
 Passagem Franca do Piauí	city
 Passira	city
@@ -4267,17 +4267,17 @@ Passo Fundo	city
 Passo de Camaragibe	city
 Passo de Torres	city
 Passo do Sobrado	city
-Passos	city
+Passos	word
 Passos Maia	city
 Pastos Bons	city
 Patan	city
 Patna	city
 Pato Bragado	city
 Pato Branco	city
-Patos	city
+Patos	word
 Patos de Minas	city
 Patos do Piauí	city
-Patrocínio	city
+Patrocínio	word
 Patrocínio Paulista	city
 Patrocínio do Muriaé	city
 Paty do Alferes	city
@@ -4291,9 +4291,9 @@ Paula Freitas	city
 Pauliceia	city
 Paulicéia	city
 Paulino Neves	city
-Paulista	city
-Paulistana	city
-Paulistas	city
+Paulista	word
+Paulistana	word
+Paulistas	word
 Paulistânia	city
 Paulo Afonso	city
 Paulo Bento	city
@@ -4310,8 +4310,8 @@ Paço do Lumiar	city
 Paços de Ferreira	city
 Países Baixos	country
 Peabiru	city
-Pederneiras	city
-Pedra	city
+Pederneiras	word
+Pedra	word
 Pedra Azul	city
 Pedra Bela	city
 Pedra Bonita	city
@@ -4331,9 +4331,9 @@ Pedras Grandes	city
 Pedras de Fogo	city
 Pedras de Maria da Cruz	city
 Pedregulho	city
-Pedreira	city
-Pedreiras	city
-Pedrinhas	city
+Pedreira	word
+Pedreiras	word
+Pedrinhas	word
 Pedrinhas Paulista	city
 Pedrinópolis	city
 Pedro Afonso	city
@@ -4352,7 +4352,7 @@ Pedro de Toledo	city
 Pedro do Rosário	city
 Pedrão	city
 Pedrógão Grande	city
-Peixe	city
+Peixe	word
 Peixe-Boi	city
 Peixoto de Azevedo	city
 Pejuçara	city
@@ -4365,7 +4365,7 @@ Penalva	city
 Penalva do Castelo	city
 Penamacor	city
 Pendências	city
-Penedo	city
+Penedo	word
 Penedono	city
 Penela	city
 Penha	city
@@ -4392,11 +4392,11 @@ Perolândia	city
 Perth	city
 Peru	country
 Peruíbe	city
-Pescador	city
+Pescador	word
 Pescaria Brava	city
 Peshawar	city
 Peso da Régua	city
-Pesqueira	city
+Pesqueira	word
 Petaling Jaya	city
 Petrolina	city
 Petrolina de Goiás	city
@@ -4412,9 +4412,9 @@ Piatã	city
 Piau	city
 Piaçabuçu	city
 Picada Café	city
-Picos	city
+Picos	word
 Picuí	city
-Piedade	city
+Piedade	word
 Piedade de Caratinga	city
 Piedade de Ponte Nova	city
 Piedade do Rio Grande	city
@@ -4425,7 +4425,7 @@ Pilar do Sul	city
 Pilão Arcado	city
 Pilões	city
 Pilõezinhos	city
-Pimenta	city
+Pimenta	word
 Pimenta Bueno	city
 Pimenteiras	city
 Pimenteiras do Oeste	city
@@ -4441,22 +4441,22 @@ Pingdingshan	city
 Pingliang	city
 Pingo-d'Água	city
 Pingxiang	city
-Pinhais	city
+Pinhais	word
 Pinhal	city
 Pinhal Grande	city
 Pinhal da Serra	city
 Pinhal de São Bento	city
 Pinhalzinho	city
 Pinhalão	city
-Pinheiral	city
+Pinheiral	word
 Pinheirinho do Vale	city
 Pinheiro	city
 Pinheiro Machado	city
 Pinheiro Preto	city
-Pinheiros	city
+Pinheiros	word
 Pinhel	city
 Pinhão	city
-Pintadas	city
+Pintadas	word
 Pinto Bandeira	city
 Pintópolis	city
 Pio IX	city
@@ -4501,7 +4501,7 @@ Piripiri	city
 Piripá	city
 Piritiba	city
 Pirpirituba	city
-Pitanga	city
+Pitanga	word
 Pitangueiras	city
 Pitangui	city
 Pitimbu	city
@@ -4510,11 +4510,11 @@ Piumhi	city
 Piçarra	city
 Piên	city
 Piúma	city
-Placas	city
+Placas	word
 Planaltina	city
 Planaltina do Paraná	city
 Planaltino	city
-Planalto	city
+Planalto	word
 Planalto Alegre	city
 Planalto da Serra	city
 Planura	city
@@ -4529,7 +4529,7 @@ Poloni	city
 Polónia	country
 Polônia	country
 Pombal	city
-Pombos	city
+Pombos	word
 Pomerode	city
 Pompéu	city
 Pongaí	city
@@ -4577,7 +4577,7 @@ Portel	city
 Portelândia	city
 Portimão	city
 Portland	city
-Porto	city
+Porto	word
 Porto Acre	city
 Porto Alegre	city
 Porto Alegre do Norte	city
@@ -4621,8 +4621,8 @@ Porto de Pedras	city
 Porto do Mangue	city
 Porto dos Gaúchos	city
 Portugal	country
-Portão	city
-Posse	city
+Portão	word
+Posse	word
 Potengi	city
 Potim	city
 Potiraguá	city
@@ -4633,7 +4633,7 @@ Pouso Alegre	city
 Pouso Alto	city
 Pouso Novo	city
 Pouso Redondo	city
-Povoação	city
+Povoação	word
 Poxoréu	city
 Poá	city
 Poço Branco	city
@@ -4645,22 +4645,22 @@ Poço das Antas	city
 Poço das Trincheiras	city
 Poço de José de Moura	city
 Poços de Caldas	city
-Poção	city
+Poção	word
 Poção de Pedras	city
-Poções	city
+Poções	word
 Pracinha	city
 Pracuúba	city
 Prado	city
 Prado Ferreira	city
-Prados	city
+Prados	word
 Pradópolis	city
-Praga	city
+Praga	word
 Praia Grande	city
 Praia Norte	city
 Praia da Vitória	city
 Prainha	city
 Pranchita	city
-Prata	city
+Prata	word
 Prata do Piauí	city
 Pratinha	city
 Pratápolis	city
@@ -4688,17 +4688,17 @@ Presidente Tancredo Neves	city
 Presidente Vargas	city
 Presidente Venceslau	city
 Pretória	city
-Primavera	city
+Primavera	word
 Primavera de Rondônia	city
 Primavera do Leste	city
 Primeira Cruz	city
 Primeiro de Maio	city
-Princesa	city
+Princesa	word
 Princesa Isabel	city
 Principado de Waldeck	country
 Proença-a-Nova	city
 Professor Jamil	city
-Progresso	city
+Progresso	word
 Promissão	city
 Propriá	city
 Protásio Alves	city
@@ -4709,7 +4709,7 @@ Pudong	city
 Puente Alto	city
 Pugmil	city
 Pune	city
-Pureza	city
+Pureza	word
 Putian	city
 Putinga	city
 Puxinanã	city
@@ -4726,7 +4726,7 @@ Qinhuangdao	city
 Qinzhou	city
 Qiqihar	city
 Qitaihe	city
-Quadra	city
+Quadra	word
 Quang Ninh	city
 Quanzhou	city
 Quaraí	city
@@ -4743,8 +4743,8 @@ Quebec	city
 Quebrangulo	city
 Quedas do Iguaçu	city
 Queimada Nova	city
-Queimadas	city
-Queimados	city
+Queimadas	word
+Queimados	word
 Queiroz	city
 Queluz	city
 Queluzito	city
@@ -4792,25 +4792,25 @@ Ranchi	city
 Rancho Alegre	city
 Rancho Queimado	city
 Rangum	city
-Raposa	city
+Raposa	word
 Raposos	city
 Raul Soares	city
 Rawalpindi	city
-Realeza	city
+Realeza	word
 Rebouças	city
 Recife	city
-Recreio	city
+Recreio	word
 Recursolândia	city
-Redentora	city
-Redenção	city
+Redentora	word
+Redenção	word
 Redenção da Serra	city
 Redenção do Gurgueia	city
-Redondo	city
-Reduto	city
-Regeneração	city
+Redondo	word
+Reduto	word
+Regeneração	word
 Regente Feijó	city
 Reginópolis	city
-Registro	city
+Registro	word
 Região Metropolitana da Cidade do México	city
 Região Metropolitana de Nova Iorque	city
 Região Metropolitana do Rio de Janeiro	city
@@ -4818,8 +4818,8 @@ Reguengos de Monsaraz	city
 Reino Unido	country
 Reino da Dinamarca	country
 Reino dos Países Baixos	country
-Relvado	city
-Remanso	city
+Relvado	word
+Remanso	word
 Remígio	city
 Renascença	city
 República Centro-Africana	country
@@ -4834,7 +4834,7 @@ República do Vietname do Sul	country
 Reriutaba	city
 Resende	city
 Resende Costa	city
-Reserva	city
+Reserva	word
 Reserva do Cabaçal	city
 Reserva do Iguaçu	city
 Resht	city
@@ -4867,7 +4867,7 @@ Riazan	city
 Riba de Vizela	city
 Ribamar Fiquene	city
 Ribas do Rio Pardo	city
-Ribeira	city
+Ribeira	word
 Ribeira Brava	city
 Ribeira Grande	city
 Ribeira de Pena	city
@@ -4958,12 +4958,12 @@ Rio dos Cedros	city
 Rio dos Índios	city
 Riolândia	city
 Riozinho	city
-Riqueza	city
+Riqueza	word
 Ritápolis	city
 Riversul	city
 Rizhao	city
 Roca Sales	city
-Rochedo	city
+Rochedo	word
 Rochedo de Minas	city
 Rodeio	city
 Rodeio Bonito	city
@@ -4976,7 +4976,7 @@ Rolante	city
 Rolim de Moura	city
 Rolândia	city
 Roma	city
-Romaria	city
+Romaria	word
 Romelândia	city
 Roménia	country
 Romênia	country
@@ -4997,7 +4997,7 @@ Rosário da Limeira	city
 Rosário do Catete	city
 Rosário do Ivaí	city
 Rosário do Sul	city
-Roteiro	city
+Roteiro	word
 Roterdã	city
 Roterdão	city
 Rourkela	city
@@ -5008,7 +5008,7 @@ Rubim	city
 Rubineia	city
 Rubiácea	city
 Rurópolis	city
-Russas	city
+Russas	word
 Ruy Barbosa	city
 Rússia	country
 Sabará	city
@@ -5017,7 +5017,7 @@ Saboeiro	city
 Sabrosa	city
 Sabugal	city
 Sabáudia	city
-Sacramento	city
+Sacramento	word
 Sagamihara	city
 Sagrada Família	city
 Sagres	city
@@ -5032,20 +5032,20 @@ Sales Oliveira	city
 Salesópolis	city
 Salete	city
 Salgadinho	city
-Salgado	city
+Salgado	word
 Salgado Filho	city
 Salgado de São Félix	city
 Salgueiro	city
-Salinas	city
+Salinas	word
 Salinas da Margarida	city
 Salinópolis	city
-Salitre	city
+Salitre	word
 Salmourão	city
 Saloá	city
-Salta	city
+Salta	word
 Saltillo	city
 Saltinho	city
-Salto	city
+Salto	word
 Salto Grande	city
 Salto Veloso	city
 Salto da Divisa	city
@@ -5299,7 +5299,7 @@ Santo Inácio	city
 Santo Inácio do Piauí	city
 Santo Tirso	city
 Santo Ângelo	city
-Santos	city
+Santos	word
 Santos Dumont	city
 Santópolis do Aguapeí	city
 Sapeaçu	city
@@ -5325,8 +5325,8 @@ Satuba	city
 Satubinha	city
 Saubara	city
 Saudade do Iguaçu	city
-Saudades	city
-Saúde	city
+Saudades	word
+Saúde	word
 Schroeder	city
 Seabra	city
 Seara	city
@@ -5337,7 +5337,7 @@ Sebastião Laranjeiras	city
 Sebastião Leal	city
 Seberi	city
 Sede Nova	city
-Segredo	city
+Segredo	word
 Seia	city
 Seicheles	country
 Seixal	city
@@ -5376,12 +5376,12 @@ Seongnam	city
 Serafina Corrêa	city
 Sericita	city
 Seridó	city
-Seringueiras	city
+Seringueiras	word
 Seritinga	city
 Sernancelhe	city
 Seropédica	city
 Serpa	city
-Serra	city
+Serra	word
 Serra Alta	city
 Serra Azul	city
 Serra Azul de Minas	city
@@ -5404,7 +5404,7 @@ Serra do Navio	city
 Serra do Ramalho	city
 Serra do Salitre	city
 Serra dos Aimorés	city
-Serrana	city
+Serrana	word
 Serrania	city
 Serrano do Maranhão	city
 Serranos	city
@@ -5417,11 +5417,11 @@ Serrinha dos Pintos	city
 Serrita	city
 Serro	city
 Serrolândia	city
-Sertaneja	city
+Sertaneja	word
 Sertanópolis	city
 Sertânia	city
 Sertã	city
-Sertão	city
+Sertão	word
 Sertão Santana	city
 Sertãozinho	city
 Sesimbra	city
@@ -5495,21 +5495,21 @@ Sobrado	city
 Sobral	city
 Sobral de Monte Agraço	city
 Sobrália	city
-Socorro	city
+Socorro	word
 Socorro do Piauí	city
 Sodo	city
 Soledade	city
 Soledade de Minas	city
-Solidão	city
+Solidão	word
 Solonópole	city
 Solânea	city
 Somalilândia	country
-Sombrio	city
+Sombrio	word
 Somália	country
 Songyuan	city
 Sooretama	city
 Sorocaba	city
-Sorriso	city
+Sorriso	word
 Sossêgo	city
 Soure	city
 Sousa	city
@@ -5880,7 +5880,7 @@ São Vicente de Minas	city
 São Vicente do Seridó	city
 São Vicente do Sul	city
 São Vicente e Granadinas	country
-Sério	city
+Sério	word
 Sérvia	country
 Síria	country
 Sítio Novo	city
@@ -5900,7 +5900,7 @@ Taboleiro Grande	city
 Taboão da Serra	city
 Tabuaço	city
 Tabuk	city
-Tabuleiro	city
+Tabuleiro	word
 Tabuleiro do Norte	city
 Tacaimbó	city
 Tacaratu	city
@@ -5996,7 +5996,7 @@ Teixeiras	city
 Teixeirópolis	city
 Tejupá	city
 Tejuçuoca	city
-Telha	city
+Telha	word
 Telêmaco Borba	city
 Tenente Ananias	city
 Tenente Laurentino Cruz	city
@@ -6019,7 +6019,7 @@ Terra Roxa	city
 Terra Santa	city
 Terra de Areia	city
 Terras de Bouro	city
-Tesouro	city
+Tesouro	word
 Teutônia	city
 Teófilo Otoni	city
 Theobroma	city
@@ -6048,7 +6048,7 @@ Tio Hugo	city
 Tiradentes	city
 Tiradentes do Sul	city
 Tirana	city
-Tiros	city
+Tiros	word
 Tiruchirappalli	city
 Tlaquepaque	city
 Tobias Barreto	city
@@ -6059,7 +6059,7 @@ Tocos do Moji	city
 Togliatti	city
 Togo	country
 Toledo	city
-Tomar	city
+Tomar	word
 Tomar do Geru	city
 Tombos	city
 Tomsk	city
@@ -6075,14 +6075,14 @@ Toronto	city
 Toropi	city
 Torre de Moncorvo	city
 Torre de Pedra	city
-Torres	city
+Torres	word
 Torres Novas	city
 Torres Vedras	city
 Torreón	city
 Torrinha	city
 Touba	city
 Toulouse	city
-Touros	city
+Touros	word
 Trabiju	city
 Tracuateua	city
 Tracunhaém	city
@@ -6092,7 +6092,7 @@ Trairão	city
 Trajano de Moraes	city
 Tramandaí	city
 Trancoso	city
-Travesseiro	city
+Travesseiro	word
 Trebizonda	city
 Tremedal	city
 Tremembé	city
@@ -6102,7 +6102,7 @@ Treze de Maio	city
 Trindade	city
 Trindade do Sul	city
 Trindade e Tobago	country
-Triunfo	city
+Triunfo	word
 Triunfo Potiguar	city
 Trizidela do Vale	city
 Trofa	city
@@ -6127,7 +6127,7 @@ Três Rios	city
 Três de Maio	city
 Trípoli	city
 Tshwane	city
-Tubarão	city
+Tubarão	word
 Tucano	city
 Tucson	city
 Tucumã	city
@@ -6173,7 +6173,7 @@ Turvânia	city
 Tutóia	city
 Tuvalu	country
 Tuxtla Gutiérrez	city
-Tábua	city
+Tábua	word
 Tânger	city
 Tóquio	city
 Túnis	city
@@ -6212,13 +6212,13 @@ Umarizal	city
 Umbaúba	city
 Umburanas	city
 Umburatiba	city
-Umbuzeiro	city
+Umbuzeiro	word
 Umirim	city
 Umuarama	city
 Unaí	city
 Uniflor	city
 Unistalda	city
-União	city
+União	word
 União Paulista	city
 União da Serra	city
 União da Vitória	city
@@ -6258,7 +6258,7 @@ Utsunomiya	city
 Uzbequistão	country
 Vacaria	city
 Vadodara	city
-Vagos	city
+Vagos	word
 Vale Real	city
 Vale Verde	city
 Vale de Cambra	city
@@ -6301,12 +6301,12 @@ Vasai-Virar	city
 Vassouras	city
 Vaticano	country
 Vazante	city
-Velas	city
+Velas	word
 Venda Nova do Imigrante	city
 Vendas Novas	city
 Venezuela	country
 Venha-Ver	city
-Ventania	city
+Ventania	word
 Venturosa	city
 Venâncio Aires	city
 Vera Cruz	city
@@ -6316,14 +6316,14 @@ Veracruz	city
 Veranópolis	city
 Verdejante	city
 Verdelândia	city
-Vereda	city
+Vereda	word
 Veredinha	city
 Vermelho Novo	city
 Vertente do Lério	city
-Vertentes	city
+Vertentes	word
 Verê	city
 Vespasiano Corrêa	city
-Viadutos	city
+Viadutos	word
 Viamão	city
 Viana	city
 Viana do Alentejo	city
@@ -6334,7 +6334,7 @@ Vicentinópolis	city
 Victor Graeff	city
 Victoria de Durango	city
 Vidal Ramos	city
-Videira	city
+Videira	word
 Vidigueira	city
 Vieira do Minho	city
 Vieiras	city
@@ -6343,7 +6343,7 @@ Viena	city
 Vienciana	city
 Vietname	country
 Vietnã	country
-Vigia	city
+Vigia	word
 Vijayawada	city
 Vila Bela da Santíssima Trindade	city
 Vila Boa	city
@@ -6383,7 +6383,7 @@ Villavicencio	city
 Vilnius	city
 Vimioso	city
 Vinhais	city
-Vinhedo	city
+Vinhedo	word
 Viradouro	city
 Virgem da Lapa	city
 Virginópolis	city
@@ -6400,7 +6400,7 @@ Vista Gaúcha	city
 Vista Serrana	city
 Vitor Meireles	city
 Vitorino Freire	city
-Vitória	city
+Vitória	word
 Vitória Brasil	city
 Vitória da Conquista	city
 Vitória das Missões	city
@@ -6419,7 +6419,7 @@ Voronej	city
 Votorantim	city
 Votuporanga	city
 Vouzela	city
-Várzea	city
+Várzea	word
 Várzea Alegre	city
 Várzea Branca	city
 Várzea Grande	city
@@ -6428,7 +6428,7 @@ Várzea Paulista	city
 Várzea da Palma	city
 Várzea da Roça	city
 Várzea do Poço	city
-Vã	city
+Vã	word
 Wall Ferraz	city
 Wanderlândia	city
 Waqooyi Bari	city
@@ -6560,11 +6560,11 @@ Zé Doca	city
 Álvares Machado	city
 Álvaro de Carvalho	city
 Áustria	country
-Ângulo	city
+Ângulo	word
 Érico Cardoso	city
 Évora	city
 Ílhavo	city
 Índia	country
 Óbidos	city
-Óleo	city
+Óleo	word
 Ürümqi	city

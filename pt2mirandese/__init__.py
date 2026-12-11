@@ -638,6 +638,14 @@ def _place_name(tokens, i):
     return " ".join(words)
 
 
+TRANSPORT = {"comboio", "carro", "avião", "autocarro", "barco", "ônibus", "trem", "navio"}
+
+
+def _plain_word(name):
+    """True when a word of the name, bar the connectors, is a common word: Vitória, Esperança, Luz."""
+    return any(w in COMMON for w in name.lower().split() if w not in NAME_CONNECTOR)
+
+
 def _place_ends(tokens, i):
     """True when the name at i is a place: it ends the phrase or a lowercase word that is no subject follows."""
     rest = [t for t in tokens[i + 1:] if not t.isspace()]
@@ -654,7 +662,14 @@ def _place_ends(tokens, i):
     if not WORD.fullmatch(nxt):
         return True
     w = nxt.lower()
+    if w == "de" and rest[j + 1:j + 2] and rest[j + 1].lower() in TRANSPORT:
+        return True
     return w not in NOT_AFTER_PLACE and not (INFINITIVE.search(w) and w not in NOUN_IN_R)
+
+
+def _city(name):
+    """A city in the place list whose words are no common words: foi a Roma is motion, foi a Vitória is ser."""
+    return PLACES.get(name) == "city" and not _plain_word(name)
 
 
 def _preposition(tokens, i, nxt):
@@ -671,7 +686,7 @@ def _preposition(tokens, i, nxt):
     if name[:1].isupper() and not name.isupper():
         if name.lower() not in COMMON and MOTION.fullmatch(before) and _place_ends(tokens, nxt):
             return True
-        if MOTION_OR_SER.fullmatch(before) and PLACES.get(_place_name(tokens, nxt)) == "city" and _place_ends(tokens, nxt):
+        if MOTION_OR_SER.fullmatch(before) and _city(_place_name(tokens, nxt)) and _place_ends(tokens, nxt):
             return True
     w = name.lower()
     return w in PREP_A_BEFORE or (bool(INFINITIVE.search(w)) and w not in NOUN_IN_R)
