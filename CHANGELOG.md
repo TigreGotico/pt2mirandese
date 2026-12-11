@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.1.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.13a1...0.1.0a1)
+
+**Merged pull requests:**
+
+- feat: a place list decides the place reading of a before a name [\#65](https://github.com/TigreGotico/pt2mirandese/pull/65) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.13a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.13a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.12a1...0.0.13a1)
