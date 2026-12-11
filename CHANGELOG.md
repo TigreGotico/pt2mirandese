@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.12a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.12a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.11a1...0.0.12a1)
+
+**Merged pull requests:**
+
+- fix: a capitalised word inside a name is not translated as a common noun [\#61](https://github.com/TigreGotico/pt2mirandese/pull/61) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.11a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.11a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.10a1...0.0.11a1)
