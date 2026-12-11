@@ -38,7 +38,7 @@ The table holds the values of `bench/results.json`. The full-system columns are 
 | `wikimedia_dev.tsv` | 493 | 62.0 | 0.097 | 86.8 | 0.377 | 94.3 |
 | `tatoeba.tsv` | 35 | 35.1 | 0.229 | 50.1 | 0.486 | 63.5 |
 | `convencao.tsv` | 76 | 36.5 | 0.697 | 73.4 | 0.987 | 96.1 |
-| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.036 | 82.6 | 0.248 | 91.2 |
+| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.036 | 82.6 | 0.249 | 91.2 |
 
 ```bash
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py --write bench/results.json
