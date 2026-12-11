@@ -96,7 +96,7 @@ def test_case_and_template_slots_are_kept():
 
 
 @pytest.mark.parametrize("pt, mwl", [
-    ("vai a Santa Tecla", "bai la Santa Tecla"),               # a name, not tecla (boton)
+    ("vai a Santa Tecla", "bai a Santa Tecla"),               # a name, not tecla (boton)
     ("Santa Tecla é bonita", "Santa Tecla ye guapa"),
     ("Santo Agostinho", "Santo Agostico"),                  # a spelling of the name stays
 ])
@@ -164,7 +164,7 @@ def test_a_personal_name_takes_no_article():
     # After cun a name takes no article. As a subject it keeps the article (Isogloss 12(1)/8 p. 12). Places keep theirs.
     assert translate("Falei com o Virgílio.") == "Falei cun Virgílio."
     assert translate("O João foi à casa da Maria.").startswith("L João fui")
-    assert translate("O João foi à casa da Maria.") == "L João fui a la casa de Marie."
+    assert translate("O João foi à casa da Maria.") == "L João fui a la casa de la Marie."
     assert "de la Ouropa" in translate("Ele gosta da Europa.")
 
 
@@ -319,6 +319,10 @@ def test_a_stays_the_preposition_before_a_place_of_several_words(pt, out):
     ("chegou o João", "chegou l João"),
     ("chegou a Beatriz", "chegou la Beatriz"),
     ("Disse que a Maria chegou", "Dixo que la Marie chegou"),
+    ("Disse-lhe a Maria", "Dixe-le la Marie"),
+    ("Levou a Maria a casa", "Lhebou la Marie la casa"),
+    ("casa da Maria", "casa de la Marie"),
+    ("filho do João", "filho de l João"),
 ])
 def test_a_name_as_a_subject_keeps_its_article(pt, mwl):
     assert translate(pt) == mwl
@@ -331,6 +335,14 @@ def test_a_name_as_a_subject_keeps_its_article(pt, mwl):
     ("Disse a Maria que sim", "Dixo a Marie que si"),
     ("Pediu a Maria", "Pediu a Marie"),
     ("Ensinei a Ana", "Ansinei a Ana"),
+    ("Paguei a Maria", "Paguei a Marie"),
+    ("Deixou a Átila o reino", "Deixou a Átila l reino"),
 ])
 def test_a_name_after_a_verb_of_giving_or_saying_takes_a_bare_a(pt, mwl):
+    assert translate(pt) == mwl
+
+
+# Issue #39: after a verb of motion a name that opens like a place keeps the bare preposition, Vasconcellos II p. 334.
+@pytest.mark.parametrize("pt, mwl", [("vai a Santa Tecla", "bai a Santa Tecla"), ("Vou a Santa Maria", "Bou a Santa Marie")])
+def test_a_place_that_opens_with_a_saint_keeps_the_bare_a(pt, mwl):
     assert translate(pt) == mwl

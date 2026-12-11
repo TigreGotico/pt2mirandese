@@ -236,7 +236,7 @@ NAMES = set((resources.files(__package__) / "data" / "names.txt").read_text(enco
 # Rei, Isogloss 12(1)/8, p. 12). After a verb of giving or saying the name is the object, and the preposition a stays
 # bare: cumprei a Antonho Grigúiro la caſa (Vasconcellos 1901, II p. 41). A preposition with an article keeps the
 # preposition alone.
-BEFORE_NAME = {"o": "l", "a": "la", "do": "de", "da": "de", "no": "an", "na": "an", "ao": "a", "à": "a", "pelo": "por",
+BEFORE_NAME = {"o": "l", "a": "la", "do": "de l", "da": "de la", "no": "an", "na": "an", "ao": "a", "à": "a", "pelo": "por",
                "pela": "por"}
 
 # Capitalised common words, which the proper-name rule leaves to the word list and the rules
@@ -252,14 +252,17 @@ _IR = "ir|es|e|imos|em|i|iste|iu|iram|ia|ias|íamos|iam|indo|ido|irei|irá|a|as|
 GIVING = re.compile(
     r"d(?:ar|ou|ei|eu|este|emos|eram|á|ás|amos|ão|ava|avas|ávamos|avam|ando|ado|arei|ará|arão|ê|ês|em|iz|izer|izes"
     r"|izemos|izem|isse|isseste|issemos|isseram|izia|izias|iziam|izendo|ito|irei|irá|irão|iga|igo|igas)"
-    r"|(?:pergunt|mostr|envi|compr|cont|ensin|entreg|empr?est|explic|telefon|mand|devolv|pag|cant|lev)(?:" + _AR + ")"
+    r"|(?:pergunt|mostr|envi|compr|cont|ensin|entreg|empr?est|explic|telefon|mand|devolv|pag|pagu|cant|deix)(?:" + _AR + ")"
     r"|(?:vend|respond|ofere[cç]|escrev|trag)(?:" + _ER + ")"
     r"|(?:ped|pe[cç])(?:" + _IR + ")"
-    r"|(?:disse|diz)-lhe|trouxe")
+    r"|trouxe")
 # A word between the verb and the name that shows another clause.
 CLAUSE_BREAK = {"que", "e", "quando", "se", "porque", "mas", "onde", "como", "ou", "quem", "enquanto"}
 # Feminine given names that do not end in -a.
 FEMININE = {"Beatriz", "Inês", "Isabel", "Raquel", "Carmen", "Mercedes", "Luz", "Ester", "Lurdes", "Dolores"}
+
+
+PLACE_OPENING = {"santa", "santo", "são", "nova", "novo"}
 
 
 def _object_of_giving(tokens, i):
@@ -506,6 +509,10 @@ def translate(text: str) -> str:
             if low == "a" and not tokens[nxt].endswith("a") and tokens[nxt] not in FEMININE:
                 continue
             if low == "a" and _object_of_giving(tokens, i):
+                continue
+            # Santa Tecla, Nova Iorque: after a verb of motion a name that opens like a place is a place.
+            if (low == "a" and tokens[nxt].lower() in PLACE_OPENING
+                    and MOTION.fullmatch(next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower())):
                 continue
             # a place of several words after a verb of motion: chegou a Nova Iorque. The name starts with a common
             # word and goes on with a word that is no given name, unlike Maria José or Ana Maria.
