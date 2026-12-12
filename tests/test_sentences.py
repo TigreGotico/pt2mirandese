@@ -375,3 +375,10 @@ def test_a_place_that_opens_with_a_saint_keeps_the_bare_a(pt, mwl):
 @pytest.mark.xfail(strict=True, reason="#39: deixar takes a direct or an indirect object, and the verb alone cannot tell")
 def test_a_name_after_deixar_as_an_indirect_object_takes_a_bare_a():
     assert translate("Deixou a Átila o reino") == "Deixou a Átila l reino"
+
+
+def test_apos_is_the_preposition_apuis():
+    # Convenção p. 24 lists apuis among the essential prepositions.
+    out = translate("Após a guerra, voltou.")
+    assert "apuis" in out.lower()
+    assert "passado" not in out

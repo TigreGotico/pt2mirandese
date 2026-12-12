@@ -49,7 +49,7 @@ def test_the_learner_leaves_out_a_pair_that_shares_either_sentence(tmp_path):
 def test_the_held_out_list_is_smaller_than_the_list_of_the_package():
     held_out = {r["pt"] for r in evaluate.read(evaluate.HELD_OUT_LIST)}
     package = {r["pt"] for r in evaluate.read(ROOT / "pt2mirandese" / "data" / "lexicon.tsv")}
-    assert (len(held_out), len(package), len(package - held_out)) == (9949, 10097, 167)
+    assert (len(held_out), len(package), len(package - held_out)) == (9948, 10096, 167)
 
 
 def test_a_fresh_run_gives_the_result_file():

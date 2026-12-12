@@ -471,7 +471,7 @@ ano-novo	anho-nuobo	5	5
 anoitece	anuitece	2	2
 anoitecer	anuitecer	7	7
 anomalia	anomalia	5	5
-anos	anhos	3728	3818
+anos	anhos	3726	3816
 anos-luz	anhos-luç	16	16
 anprise	anprise	5	5
 ansiedade	ansiadade	19	20
@@ -1422,7 +1422,7 @@ cavalariças	cabalhariças	2	3
 cavalariço	cabalhariço	2	2
 cavalcanti	cabalhcanti	4	6
 cavaleiro	cabalheiro	65	71
-cavaleiros	cabalheiros	87	105
+cavaleiros	cabalheiros	87	104
 cavalete	cabalhete	4	5
 cavalgada	cabalhgada	2	2
 cavalos	cabalhos	63	67
@@ -1915,7 +1915,7 @@ considerou	cunsidrou	29	45
 considerá-lo	cunsidrá-lo	7	8
 considerá-los	cunsidrá-los	3	3
 consideráveis	cunsidrables	24	26
-considerável	cunsidrable	96	107
+considerável	cunsidrable	96	106
 consistia	cunsistia	45	58
 consistiam	cunsistian	11	11
 consistiria	cunsistirieb	2	4
@@ -2064,7 +2064,7 @@ coordenado	cordenado	5	5
 coordenador	cordenador	14	16
 coordenados	cordenados	5	5
 coordenando	cordenando	2	2
-coordenar	cordenar	13	17
+coordenar	cordenar	12	16
 coordenava	cordenaba	2	2
 coordenação	cordenaçon	37	39
 coordenou	cordenou	6	6
@@ -2179,7 +2179,7 @@ cria	cria	82	85
 cria-se	cria-se	5	6
 criam	crian	29	33
 criam-se	crian-se	4	4
-criança	nino	170	185
+criança	nino	169	184
 criança-soldado	nino-suldado	2	3
 crianças	ninos	258	292
 crias	crias	13	14
@@ -2194,7 +2194,7 @@ criptocristalino	critocristalino	2	2
 criptografia	critografie	8	10
 criptográfico	critográfico	3	4
 criptográficos	critográficos	2	2
-cristianismo	cristandade	197	317
+cristianismo	cristandade	196	316
 cristianização	crestianizaçon	11	16
 cristo'	cristo	2	3
 cristã	crestiana	213	239
@@ -3663,7 +3663,7 @@ espiritual	spritual	133	145
 esplenomegalia	splenomegalia	2	2
 espn	espn	2	2
 espoo	spo	2	2
-esposa	mulhier	69	96
+esposa	mulhier	68	95
 esposas	mulhiers	8	15
 espécie	spece	368	392
 espécies	speces	394	407
@@ -4108,7 +4108,7 @@ fisionomia	fesionomie	7	8
 fizeram-se	fazirun-se	2	4
 fiáveis	cunfiables	5	7
 fiável	cunfiable	2	3
-fiéis	fiéis	73	99
+fiéis	fiéis	72	98
 flaminio	flamenio	3	3
 flamínio	flamenio	2	2
 flautas	fraitas	11	11
@@ -4374,7 +4374,7 @@ gotejamento	goteijamento	2	4
 gouveia	goubeia	5	7
 governabilidade	gobernabelidade	2	2
 governador-geral	gobernador-giral	17	17
-governo	gobierno	1570	1749
+governo	gobierno	1570	1750
 governo-geral	gobierno-giral	2	3
 governor	gobiernor	2	2
 governos	gobiernos	131	159
@@ -5672,7 +5672,7 @@ joia	jóia	7	7
 joias	jóias	13	20
 jong-il	jong-eil	3	3
 jordão	jordan	14	15
-jovem	moço	222	230
+jovem	moço	221	229
 jovens	moços	168	176
 jovis	jovis	2	2
 joão	joão	506	752
@@ -6105,7 +6105,6 @@ loesse	lhoisse	4	4
 logosofia	logosofia	2	2
 logra	lhogra	2	2
 logradouros	lhogradouros	2	3
-lograr	lhograr	2	2
 logrou	lhogrou	9	9
 logístico	lhogístico	4	7
 loire	lhoire	9	14
@@ -6122,7 +6121,7 @@ longamente	lhongamente	5	9
 longas	lhongas	35	64
 longevas	lhongebas	2	2
 longitudinalmente	lhongitudinalmente	2	2
-longo	lhongo	408	892
+longo	lhongo	406	890
 longínqua	lhongínqua	2	5
 longínquas	lhongínquas	3	4
 loo	lo	2	2
@@ -6632,13 +6631,13 @@ nascida	nacida	84	92
 nascidas	nacidas	5	7
 nascido	nacido	224	239
 nascidos	nacidos	24	24
-nascimento	nacimiento	245	266
+nascimento	nacimiento	246	267
 nascimentos	nacimientos	8	11
 nashville	nashville	3	4
 natalia	natalia	2	2
 naturalia	naturalia	4	4
 naufrágio	afogamiento	9	9
-naufrágios	afogamientos	4	4
+naufrágios	afogamientos	3	3
 nauru	ñaouru	4	5
 nauvoo	nauvoo	11	20
 nava	nava	3	3
@@ -6731,7 +6730,7 @@ novecentos	nuobecientos	7	7
 novel	noble	2	3
 novelesca	noblesca	2	3
 novial	novial	8	8
-novo	nuobo	1151	1180
+novo	nuobo	1150	1179
 novogárdia	nobgorod	4	4
 novos	nuobos	469	476
 noz	nuoç	3	3
@@ -6959,7 +6958,7 @@ ocupacionais	acupacionales	2	2
 ocupacional	acupacional	3	4
 ocupada	acupada	83	89
 ocupadas	acupadas	32	33
-ocupado	acupado	75	87
+ocupado	acupado	75	86
 ocupados	acupados	41	46
 ocupam	acupan	28	36
 ocupando	acupando	51	54
@@ -7384,7 +7383,7 @@ pau-brasil	palo-brasil	31	31
 paus	palos	5	9
 pavel	pable	4	5
 pavor	grima	5	5
-país	paíç	2121	2157
+país	paíç	2120	2156
 país-membro	paíç-nembro	3	3
 países-membros	países-nembros	9	9
 pcsd	pdsc	2	2
@@ -7613,7 +7612,7 @@ português	pertués	941	978
 português-francês	pertués-francés	2	2
 portuários	portuários	2	2
 portáteis	portáteles	8	10
-porém	mas	413	450
+porém	mas	411	448
 possa	puoda	137	149
 possam	puodan	77	85
 possamos	puodamos	8	8
@@ -8104,7 +8103,7 @@ reabilitado	reabelitado	2	2
 reabilitação	reabelitaçon	6	10
 readeiros	redadeiros	2	2
 readmitido	readmetido	2	2
-real	rial	602	638
+real	rial	603	639
 realce	rialce	6	6
 realeza	rialeza	24	24
 realidade	rialidade	315	318
@@ -8353,7 +8352,7 @@ resistencia	resistencia	2	2
 resistia	resistia	2	2
 resistores	resistors	3	3
 resolutions	resolutiones	2	2
-resolver	resulber	86	100
+resolver	resulber	86	99
 resolvia	resolbia	2	2
 responde	respunde	14	16
 respondem	respunden	9	11
@@ -8444,7 +8443,7 @@ riebeeck	riebeck	2	2
 rinite	renite	2	2
 rins	rines	10	10
 rinuccio	rinucio	2	2
-rio	riu	1931	1971
+rio	riu	1931	1972
 rio-branquense	riu-branquense	2	2
 rio-grandense	riu-grandense	8	8
 rio-são	riu-san	6	6
@@ -9708,7 +9707,7 @@ visitando	bejitando	11	12
 visitante	bejitante	16	21
 visitantes	bejitantes	35	52
 visitar	bejitar	48	62
-visitas	bejitas	25	31
+visitas	bejitas	26	32
 visitava	bejitaba	4	5
 visitavam	bejitában	4	5
 visitação	bejitaçon	7	9
@@ -9936,7 +9935,7 @@ zł	çł	5	5
 ônibus	carreira	37	72
 última	radadeira	139	272
 últimas	radadeiras	38	74
-último	radadeiro	155	303
+último	radadeiro	155	302
 últimos	redadeiros	220	357
 úrano	ourano	33	34
 úteis	úteles	45	47
