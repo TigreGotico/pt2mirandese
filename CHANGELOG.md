@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.1.2a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.1.1a1...0.1.2a1)
+
+**Merged pull requests:**
+
+- fix: translate após as apuis [\#70](https://github.com/TigreGotico/pt2mirandese/pull/70) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.1a1](https://github.com/TigreGotico/pt2mirandese/tree/0.1.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.1.0a1...0.1.1a1)
