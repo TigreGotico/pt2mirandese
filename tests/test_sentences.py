@@ -382,3 +382,13 @@ def test_apos_is_the_preposition_apuis():
     out = translate("Após a guerra, voltou.")
     assert "apuis" in out.lower()
     assert "passado" not in out
+
+
+@pytest.mark.parametrize("pt, mwl", [
+    ("A lenha está seca.", "La lheinha stá seca."),                 # Vasconcellos 1900 §166; Ferreira 2004 p. 28
+    ("Os anticorpos estão no sangue.", "Ls anticuorpos stan ne l sangre."),  # La Fala Screbida (2024)
+    ("O sapatinho é pequenino.", "L çapatico ye pequeinho."),       # La Fala Screbida (2024); Vasconcellos p. 332
+    ("Os sapatinhos estão secos.", "Ls çapaticos stan secos."),
+])
+def test_sourced_words(pt, mwl):
+    assert translate(pt) == mwl

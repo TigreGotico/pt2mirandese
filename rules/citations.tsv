@@ -78,3 +78,8 @@ R76	weekdays and months	closed	Convenção 1999	Dias da semana; Meses do ano	55	
 R77	initial pl- gave ch- in the oldest words, as in Portuguese	lexical	Vasconcelos 1900 vol. I	Phonetica: pl inicial	307 (printed 283)	nas palavras mais antigas, deu ch-, como em port., ex.: plenu- > mir. cheno	cheio	cheno	printed	yes
 R78	encher > anchir (Portuguese en- > an-)	regular	Convenção 1999	Amostragem de verbos irregulares: anchir, note 38	36	"38 Português ""encher""."	encher	anchir	printed	yes
 R79	após > apuis (preposition; locution apuis de)	closed	Convenção 1999	Preposições 1	24	Formas essenciais: a, an/ en/ ne, ante, antre, apuis, até/ anté, cun, contra, cunforme, cunsante, de, dende, desde, menos, para/ pra/ pa, por/ po, salbo, sin/ sien, subre, trás, tirante.	após	apuis	gloss	no
+R80	lenha > lheinha	closed	Vasconcelos 1900 vol. I	Moção (generos) §166	348 (printed 324)	ligna, pl. de lignum > lheinha (f.)	lenha	lheinha	printed	no
+R81	lenha > lheinha	closed	Ferreira & Cardona Ferreira 2004 (Dicionário de Mirandês-Português, letra M extract v0.1)	modo	28	nun habie ~ de la lheinha arder	lenha	lheinha	gloss	no
+R82	anticorpos > anticuorpos	closed	La Fala Screbida (ALCM 2024)	Adelaide Monteiro	7	Ls anticuorpos, si.	anticorpos	anticuorpos	printed	no
+R83	sapatinhos > çapaticos	closed	La Fala Screbida (ALCM 2024)	Adelaide Monteiro	11-12	cun ls çapaticos calçados	sapatinhos	çapaticos	gloss	no
+R84	sapatinho > çapatico (diminutive -ico replaces a final unstressed a or o)	closed	Vasconcelos 1900 vol. I	Observação 1.ª, regra b)	356 (printed 332)	Os nomes acabados em a e o oraes atonos não precedidos de c (g) formam o deminutivo com substituição d'essa vogal por -ico.	sapatinho	çapatico	gloss	no

@@ -63,6 +63,10 @@ CLOSED = {
     # além > para alhá, apenas > solo, corpus (para alhá 88, solo 167). após > apuis, Convenção p. 24 (essential
     # prepositions, with the locution apuis de).
     "após": "apuis", "além": "para alhá", "apenas": "solo",
+    # lenha > lheinha, Vasconcellos 1900 §166 p. 324 (ligna > lheinha) and Ferreira 2004 p. 28 (la lheinha).
+    # anticorpos > anticuorpos, La Fala Screbida 2024. sapatinho > çapatico, La Fala Screbida 2024, with the -ico
+    # diminutive of Vasconcellos p. 332 b).
+    "lenha": "lheinha", "anticorpos": "anticuorpos", "sapatinho": "çapatico", "sapatinhos": "çapaticos",
     # é > ye, Convenção p. 18, in the Adenda spelling.
     "é": "ye",
     # The tables of ser, star, tener and ir, Convenção p. 34-35 and 46.
