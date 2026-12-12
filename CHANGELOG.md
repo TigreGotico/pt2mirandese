@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3a1](https://github.com/TigreGotico/pt2mirandese/tree/0.1.3a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.1.2a1...0.1.3a1)
+
+**Merged pull requests:**
+
+- fix: add sourced forms lenha, anticorpos and sapatinho\(s\) [\#72](https://github.com/TigreGotico/pt2mirandese/pull/72) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.1.2a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.1.1a1...0.1.2a1)
