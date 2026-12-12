@@ -60,9 +60,9 @@ CLOSED = {
     "fora": "fuora", "então": "anton", "hoje": "hoije", "ainda": "inda", "logo": "lhougo", "amanhã": "manhana",
     "ontem": "onte", "sempre": "siempre", "já": "yá", "também": "tamien", "assim": "assi", "bem": "bien",
     "depois": "depuis", "muito": "mui", "como": "cumo",
-    # após > passado, além > para alhá, apenas > solo, corpus (passado 136, para alhá 88, solo 167). The
-    # Convenção p. 24 prints the preposition apuis, which the corpus does not use.
-    "após": "passado", "além": "para alhá", "apenas": "solo",
+    # além > para alhá, apenas > solo, corpus (para alhá 88, solo 167). após > apuis, Convenção p. 24 (essential
+    # prepositions, with the locution apuis de).
+    "após": "apuis", "além": "para alhá", "apenas": "solo",
     # é > ye, Convenção p. 18, in the Adenda spelling.
     "é": "ye",
     # The tables of ser, star, tener and ir, Convenção p. 34-35 and 46.

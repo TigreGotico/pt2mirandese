@@ -77,3 +77,4 @@ R75	hundreds: cien, duziêntos, treziêntos, quatro ciêntos	closed	Convenção 
 R76	weekdays and months	closed	Convenção 1999	Dias da semana; Meses do ano	55	Segunda, Terça, Quarta, Quinta, Sesta, Sábado, Deimingo / Demingo.	domingo	deimingo	gloss	yes
 R77	initial pl- gave ch- in the oldest words, as in Portuguese	lexical	Vasconcelos 1900 vol. I	Phonetica: pl inicial	307 (printed 283)	nas palavras mais antigas, deu ch-, como em port., ex.: plenu- > mir. cheno	cheio	cheno	printed	yes
 R78	encher > anchir (Portuguese en- > an-)	regular	Convenção 1999	Amostragem de verbos irregulares: anchir, note 38	36	"38 Português ""encher""."	encher	anchir	printed	yes
+R79	após > apuis (preposition; locution apuis de)	closed	Convenção 1999	Preposições 1	24	Formas essenciais: a, an/ en/ ne, ante, antre, apuis, até/ anté, cun, contra, cunforme, cunsante, de, dende, desde, menos, para/ pra/ pa, por/ po, salbo, sin/ sien, subre, trás, tirante.	após	apuis	gloss	no

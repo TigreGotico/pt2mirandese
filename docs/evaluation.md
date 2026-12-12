@@ -19,7 +19,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/conven
 | Set | Rows | Copy exact | Copy chrF2 | pt2mirandese exact | pt2mirandese chrF2 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | convencao.tsv | 76 | 0.000 | 36.5 | 0.987 | 96.1 |
-| wikimedia_dev.tsv | 493 | 0.000 | 62.0 | 0.377 | 94.3 |
+| wikimedia_dev.tsv | 493 | 0.000 | 62.0 | 0.373 | 94.2 |
 ```
 
 "Exact" accepts the reference or an alternative after lowercasing. chrF2 is corpus chrF from sacrebleu. "Copy" scores the Portuguese input unchanged.
@@ -34,11 +34,11 @@ The table holds the values of `bench/results.json`. The full-system columns are 
 
 | Set | Rows | Copy: chrF2 | Rules alone: exact | Rules alone: chrF2 | Full system: exact | Full system: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `wikimedia_test.tsv` | 1,489 | 62.4 | 0.083 | 87.4 | 0.375 | 94.8 |
-| `wikimedia_dev.tsv` | 493 | 62.0 | 0.097 | 86.8 | 0.377 | 94.3 |
+| `wikimedia_test.tsv` | 1,489 | 62.4 | 0.083 | 87.2 | 0.363 | 94.7 |
+| `wikimedia_dev.tsv` | 493 | 62.0 | 0.097 | 86.7 | 0.373 | 94.2 |
 | `tatoeba.tsv` | 35 | 35.1 | 0.229 | 50.1 | 0.486 | 63.8 |
 | `convencao.tsv` | 76 | 36.5 | 0.697 | 73.4 | 0.987 | 96.1 |
-| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.036 | 82.6 | 0.250 | 91.2 |
+| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.035 | 82.5 | 0.246 | 91.1 |
 
 ```bash
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py --write bench/results.json
@@ -53,15 +53,15 @@ The word lists of the package learn from every file in `gold/`, the test files i
 
 For a held-out score, `scripts/learn_lexicon.py` learns the corpus list again without the test sentences. It leaves out each pair, in each gold file, whose Portuguese or Mirandese sentence is in `wikimedia_test.tsv`, and writes `bench/lexicon_without_test.tsv`. `scripts/evaluate.py --lexicon` then scores the test file with that list and with no verb list, because the verb list comes from the corpus list and the gold files.
 
-![chrF2 on wikimedia_test.tsv: 87.4 for the rules alone, 94.4 with word lists learned without the test sentences, 94.8 with word lists learned from every file, 89.0 for MADLAD.](img/held_out.png)
+![chrF2 on wikimedia_test.tsv: 87.2 for the rules alone, 94.2 with word lists learned without the test sentences, 94.7 with word lists learned from every file, 89.0 for MADLAD.](img/held_out.png)
 
 `img/plot_held_out.py` makes this figure from `bench/results.json`.
 
 | Word lists on `wikimedia_test.tsv` | Exact | chrF2 |
 | :--- | ---: | ---: |
-| None: the rules alone | 0.083 | 87.4 |
-| Learned without the test sentences, no verb list | 0.347 | 94.4 |
-| Learned from every file | 0.375 | 94.8 |
+| None: the rules alone | 0.083 | 87.2 |
+| Learned without the test sentences, no verb list | 0.334 | 94.2 |
+| Learned from every file | 0.363 | 94.7 |
 | MADLAD | 0.144 | 89.0 |
 
 ```bash
@@ -97,7 +97,7 @@ The test split and the Wikipedia files that the list learns from hold text of th
 
 Two other Portuguese to Mirandese systems exist. MADLAD-400 3B (Google, Apache-2.0) is the model that MinT, the Wikimedia translation service, serves for this pair. [tradutor_pertues_mirandes](https://github.com/guillaumeperes/tradutor_pertues_mirandes) is a rule-based translator in JavaScript, with no licence file. Apertium has no Mirandese pair. This page compares pt2mirandese with MADLAD only. `scripts/baselines.py` runs the CTranslate2 build `santhosh/madlad400-3b-ct2` on the CPU in int8, with greedy decoding, and writes `bench/madlad/`.
 
-![chrF2 of MADLAD against the full system: the full system is ahead on every set, by 5.8 to 40.2 points; on convencao.tsv MADLAD scores 55.9 and the full system 96.1.](img/madlad.png)
+![chrF2 of MADLAD against the full system: the full system is ahead on every set, by 5.7 to 40.2 points; on convencao.tsv MADLAD scores 55.9 and the full system 96.1.](img/madlad.png)
 
 `img/plot_madlad.py` makes this figure from `bench/results.json`.
 
