@@ -95,7 +95,7 @@ The test split and the Wikipedia files that the list learns from hold text of th
 
 ## Other systems
 
-Two other Portuguese to Mirandese systems exist. MADLAD-400 3B (Google, Apache-2.0) is the model that MinT, the Wikimedia translation service, serves for this pair. [tradutor_pertues_mirandes](https://github.com/guillaumeperes/tradutor_pertues_mirandes) is a rule-based translator in JavaScript, with no licence file. Apertium has no Mirandese pair. This page compares pt2mirandese with MADLAD only. `scripts/baselines.py` runs the CTranslate2 build `santhosh/madlad400-3b-ct2` on the CPU in int8, with greedy decoding, and writes `bench/madlad/`.
+Three other Portuguese to Mirandese systems exist. MADLAD-400 3B (Google, Apache-2.0) is the model that MinT, the Wikimedia translation service, serves for this pair. [tradutor_pertues_mirandes](https://github.com/guillaumeperes/tradutor_pertues_mirandes) is a rule-based translator in JavaScript, with no licence file. L Palrador is a rule-based translator by Sendim em Linha, scored below. Apertium has no Mirandese pair. This page compares pt2mirandese with MADLAD and with L Palrador. `scripts/baselines.py` runs the CTranslate2 build `santhosh/madlad400-3b-ct2` on the CPU in int8, with greedy decoding, and writes `bench/madlad/`.
 
 ![chrF2 of MADLAD against the full system: the full system is ahead on every set, by 5.7 to 40.2 points; on convencao.tsv MADLAD scores 55.9 and the full system 96.1.](img/madlad.png)
 
@@ -115,6 +115,29 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikime
 The MADLAD scores are in `bench/results.json` too. The command above prints them from the saved output in `bench/madlad/`. Compare them with the full-system column above.
 
 MADLAD learned from web text, which most likely includes the Mirandese Wikipedia, so its wikimedia scores are not held out either. On the everyday Tatoeba sentences it often copies the Portuguese (*Adeus*, *Vamos*) or loses the sense: *Olho por olho, dente por dente* becomes *L'ouro ye l dendro*.
+
+## L Palrador
+
+L Palrador is a rule-based Portuguese to Mirandese translator by Sendim em Linha, at tradutor.sendim.net. The site states no licence, so the repository holds the scores only, in `bench/palrador.json`, and the SHA-256 hash of the file of its outputs (`102c5a7dc367250751e4a34146b48e8ddbf0a4f804de2f3f8e328da5dc85cfcb`). The output text is not stored. `scripts/compare_palrador.py` scores both systems on the rows that L Palrador translated, with the metrics and the normalisation of `scripts/evaluate.py`. It needs the file of outputs, one JSON object per row.
+
+L Palrador was called with its default variety, at 1 request per second. Every row of the three sets was translated, so the row counts are those of the gold files.
+
+| Set | Rows | pt2mirandese: exact | pt2mirandese: chrF2 | L Palrador: exact | L Palrador: chrF2 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `wikimedia_test` | 1,489 | 0.363 | 94.7 | 0.097 | 87.1 |
+| `tatoeba` | 35 | 0.486 | 63.8 | 0.800 | 77.2 |
+| `convencao` | 76 | 0.987 | 96.1 | 0.895 | 89.5 |
+
+```bash
+uv run --with sacrebleu --with-editable . python scripts/compare_palrador.py --runs palrador_gold.jsonl --write bench/palrador.json
+```
+
+Read the table with these limits in mind:
+
+- The reference of `wikimedia_test.tsv` holds translations that editors made with Content Translation. pt2mirandese learned its word lists from the same corpus. This favours pt2mirandese.
+- `tatoeba.tsv` holds sentences that contributors wrote. On this set L Palrador scores higher than pt2mirandese, on chrF2 and on exact matches.
+- `convencao.tsv` holds the examples of the Convenção Ortográfica, and `pt2mirandese/data/convencao.tsv` gives pt2mirandese a word list from the same examples. This favours pt2mirandese too.
+- `tatoeba.tsv` has only 35 rows, so its scores change by several points with a few sentences.
 
 ---
 [← Articles and gender](articles-and-gender.md) · [Home](index.md) · [Sources →](sources.md)
