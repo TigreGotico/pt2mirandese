@@ -17,6 +17,7 @@ import plot_scores
 
 RESULTS = json.loads((ROOT / "bench" / "results.json").read_text(encoding="utf-8"))
 PAGE = (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")
+INDEX = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
 #: wikipedia_mined.tsv takes about 80 s to score, so the fresh run leaves it out.
 FAST = evaluate.SETS[:4]
 
@@ -82,6 +83,13 @@ def test_the_numbers_in_the_text_of_the_page_are_those_of_the_result_file():
                 f"| {r['full']['exact']:.3f} | {r['full']['chrf2']:.1f} |") in PAGE
     assert f"there the translator scores {RESULTS['tatoeba.tsv']['full']['chrf2']:.1f}:" in PAGE
     assert PAGE.count(f"the {RESULTS['wikipedia_mined.tsv']['rows']:,} rows of `wikipedia_mined.tsv`") == 1
+
+
+def test_the_index_scores_are_those_of_the_result_file():
+    r = RESULTS["wikimedia_test.tsv"]
+    assert (f"the rules alone score chrF2 {r['rules']['chrf2']:.1f} against {r['copy']['chrf2']:.1f} for copying "
+            f"the Portuguese. The full system, whose word lists learn from the test file too, scores "
+            f"{r['full']['chrf2']:.1f}.") in INDEX
 
 
 @pytest.mark.parametrize("name, plot", [("scores", plot_scores), ("held_out", plot_held_out), ("madlad", plot_madlad)])
