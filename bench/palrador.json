@@ -1,0 +1,41 @@
+{
+ "sha256": "102c5a7dc367250751e4a34146b48e8ddbf0a4f804de2f3f8e328da5dc85cfcb",
+ "sets": {
+  "wikimedia_test": {
+   "rows_in": 1489,
+   "rows": 1489,
+   "pt2mirandese": {
+    "exact": 0.363,
+    "chrf2": 94.7
+   },
+   "palrador": {
+    "exact": 0.097,
+    "chrf2": 87.1
+   }
+  },
+  "tatoeba": {
+   "rows_in": 35,
+   "rows": 35,
+   "pt2mirandese": {
+    "exact": 0.486,
+    "chrf2": 63.8
+   },
+   "palrador": {
+    "exact": 0.8,
+    "chrf2": 77.2
+   }
+  },
+  "convencao": {
+   "rows_in": 76,
+   "rows": 76,
+   "pt2mirandese": {
+    "exact": 0.987,
+    "chrf2": 96.1
+   },
+   "palrador": {
+    "exact": 0.895,
+    "chrf2": 89.5
+   }
+  }
+ }
+}

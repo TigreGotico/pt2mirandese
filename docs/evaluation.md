@@ -116,5 +116,28 @@ The MADLAD scores are in `bench/results.json` too. The command above prints them
 
 MADLAD learned from web text, which most likely includes the Mirandese Wikipedia, so its wikimedia scores are not held out either. On the everyday Tatoeba sentences it often copies the Portuguese (*Adeus*, *Vamos*) or loses the sense: *Olho por olho, dente por dente* becomes *L'ouro ye l dendro*.
 
+## L Palrador
+
+L Palrador is a rule-based Portuguese to Mirandese translator by Sendim em Linha, at tradutor.sendim.net. The site states no licence, so the repository holds the scores only, in `bench/palrador.json`, and the SHA-256 hash of the file of its outputs (`102c5a7dc367250751e4a34146b48e8ddbf0a4f804de2f3f8e328da5dc85cfcb`). The output text is not stored. `scripts/compare_palrador.py` scores both systems on the rows that L Palrador translated, with the metrics and the normalisation of `scripts/evaluate.py`. It needs the file of outputs, one JSON object per row.
+
+L Palrador was called with its default variety, at 1 request per second. Every row of the three sets was translated, so the row counts are those of the gold files.
+
+| Set | Rows | pt2mirandese: exact | pt2mirandese: chrF2 | L Palrador: exact | L Palrador: chrF2 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `wikimedia_test` | 1,489 | 0.363 | 94.7 | 0.097 | 87.1 |
+| `tatoeba` | 35 | 0.486 | 63.8 | 0.800 | 77.2 |
+| `convencao` | 76 | 0.987 | 96.1 | 0.895 | 89.5 |
+
+```bash
+uv run --with sacrebleu --with-editable . python scripts/compare_palrador.py --runs palrador_gold.jsonl --write bench/palrador.json
+```
+
+Read the table with these limits in mind:
+
+- The reference of `wikimedia_test.tsv` is machine-translated, and pt2mirandese learned its word lists from that corpus. This favours pt2mirandese.
+- `tatoeba.tsv` holds sentences that contributors wrote. On this set L Palrador scores higher than pt2mirandese, on chrF2 and on exact matches.
+- `convencao.tsv` holds the examples of the Convenção Ortográfica, and `data/convencao.tsv` gives pt2mirandese a word list from the same examples. This favours pt2mirandese too.
+- `tatoeba.tsv` has only 35 rows, so its scores change by several points with a few sentences.
+
 ---
 [← Articles and gender](articles-and-gender.md) · [Home](index.md) · [Sources →](sources.md)
