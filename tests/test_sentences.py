@@ -392,3 +392,13 @@ def test_apos_is_the_preposition_apuis():
 ])
 def test_sourced_words(pt, mwl):
     assert translate(pt) == mwl
+
+
+@pytest.mark.parametrize("pt, mwl", [
+    # The article takes the gender of the Mirandese noun when the Portuguese noun shows none by its ending.
+    ("Perdi o ônibus e o celular.", "Perdi la carreira i l telemoble."),  # la carreira: wikimedia_train w00640; l telemoble: wikipedia_backtranslated u39217
+    ("Perdi o autocarro e o telemóvel.", "Perdi la carreira i l telemoble."),
+    ("Os times perderam.", "Las eiquipas perdírun."),                      # las eiquipas: wikipedia_backtranslated u09351
+])
+def test_article_follows_the_mirandese_noun_gender(pt, mwl):
+    assert translate(pt) == mwl

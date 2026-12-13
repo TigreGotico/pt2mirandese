@@ -429,6 +429,7 @@ ENDING_GENDER = {"o": "m", "a": "f"}
 NOUN_GENDER = {"fin": "f", "árble": "m", "arble": "m", "nariç": "f", "narizes": "f", "calor": "f", "quelor": "m", "delor": "m"}
 # A noun that the speaker uses in the plural after an article: o nariz > las narizes.
 PLURAL_AFTER_ARTICLE = {"nariç": "narizes"}
+ACCENTED_END = tuple("áàâãéêíóôõú")
 
 
 def _gender(w: str, plural: bool):
@@ -477,7 +478,14 @@ def _article_gender(tokens, out, words):
         stems = (noun, noun[:-1], noun[:-2]) if plural else (noun,)
         gender = next((NOUN_GENDER[w] for w in stems if w in NOUN_GENDER), None)
         if not gender:
-            source, target = _gender(tokens[nxt].lower(), plural), _gender(noun, plural)
+            source = _gender(tokens[nxt].lower(), plural)
+            # No gender ending (ônibus, time) after o: masculine. Not after a, which is also a preposition; not a
+            # name (o Ônibus Espacial is l Carreira Spacial in the corpus); not -ã, which the lexicon makes -ana.
+            word = tokens[nxt].lower()
+            if (not source and ARTICLE_FORM[form.rpartition(" ")[2]][1] % 2 == 0 and word not in ("de", "em")
+                    and not tokens[nxt][:1].isupper() and not word.rstrip("s" * plural).endswith(ACCENTED_END)):
+                source = "m"
+            target = _gender(noun, plural)
             if not (source and target and source != target):
                 continue
             gender = target
