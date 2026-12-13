@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.5a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.5a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.4a1...0.2.5a1)
+
+**Merged pull requests:**
+
+- fix: keep até as até [\#88](https://github.com/TigreGotico/pt2mirandese/pull/88) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.4a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.4a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.3a1...0.2.4a1)
