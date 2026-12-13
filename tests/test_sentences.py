@@ -392,3 +392,14 @@ def test_apos_is_the_preposition_apuis():
 ])
 def test_sourced_words(pt, mwl):
     assert translate(pt) == mwl
+
+
+@pytest.mark.parametrize("pt, mwl", [
+    # The article takes the gender of a Mirandese noun with a sourced gender when the Portuguese noun shows none.
+    # la carreira: Sendim grammar, preguntas.md l. 352, "ambas las carreiras".
+    ("Perdi o ônibus.", "Perdi la carreira."),
+    ("Perdi o autocarro.", "Perdi la carreira."),                         # guard: the -o ending already decides
+    ("Vi o ônibus espacial.", "Bi l carreira spacial."),                  # l baibén in the corpus: stays masculine
+])
+def test_article_follows_the_sourced_mirandese_noun_gender(pt, mwl):
+    assert translate(pt) == mwl
