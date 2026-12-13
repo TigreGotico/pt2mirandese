@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.1a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.0a1...0.2.1a1)
+
+**Merged pull requests:**
+
+- fix: pass file paths and IP addresses through translate\(\) unchanged [\#76](https://github.com/TigreGotico/pt2mirandese/pull/76) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.1.3a1...0.2.0a1)
