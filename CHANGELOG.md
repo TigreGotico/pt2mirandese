@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.2a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.1a2...0.2.2a1)
+
+**Merged pull requests:**
+
+- fix: the article follows the gender of the Mirandese noun \(ônibus\) [\#81](https://github.com/TigreGotico/pt2mirandese/pull/81) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.1a2](https://github.com/TigreGotico/pt2mirandese/tree/0.2.1a2) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.1a1...0.2.1a2)
