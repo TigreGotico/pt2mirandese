@@ -286,6 +286,9 @@ def test_a_second_place_after_e_keeps_a(pt, mirandese):
     ("Ela foi a Lisboa e a Joana ficou", "Eilha fui a Lisboua i la Joana quedou"),
     ("A Lisboa vai crescer", "La Lisboua bai crecer"),
     ("Fomos a Lisboa e a Madeira", "Fumos a Lisboua i la Madeira"),   # RTP Ensina: «als Açores i a la Madeira»
+    ("Foram a Lisboa. Vi a Lisboa e a Porto", "Fúrun a Lisboua. Bi la Lisboua i la Porto"),
+    ("Foram a Lisboa; amo a Braga e a Porto", "Fúrun a Lisboua; amo la Braga i la Porto"),
+    ("Foram a Lisboa porque amam a Lisboa e a Porto", "Fúrun a Lisboua porque aman la Lisboua i la Porto"),
 ])
 def test_a_second_name_keeps_the_article_without_a_motion_place(pt, mirandese):
     assert translate(pt) == mirandese

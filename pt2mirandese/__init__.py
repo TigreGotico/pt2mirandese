@@ -704,11 +704,11 @@ def _after_place_a(tokens, i):
     if len(words) < 3 or tokens[words[-1]].lower() not in {"e", "ou"}:
         return False
     for end in range(len(words) - 2, 0, -1):
-        if _motion_place_at(tokens, words, end):
-            return True
         word = tokens[words[end]]
-        if not WORD.fullmatch(word) or word.lower() in {"e", "ou", "que"}:
+        if not WORD.fullmatch(word) or word.lower() in {"e", "ou", "que", "porque"}:
             return False
+        if word[:1].isupper() and _motion_place_at(tokens, words, end):
+            return True
         if INFINITIVE.search(word.lower()) and word.lower() not in NOUN_IN_R and _motion_place_at(tokens, words, end - 1):
             return True
     return False
