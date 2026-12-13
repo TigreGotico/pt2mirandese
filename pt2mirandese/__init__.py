@@ -377,6 +377,20 @@ def rules(w: str, name: bool = False) -> str:
 LEXICON_VERB = _verb_table((r["pt"], r["mwl"]) for r in _rows("verbs.tsv"))
 
 
+def _berbos() -> dict:
+    """Map a Portuguese verb form to its Mirandese form, the one with the highest archive count (scripts/build_berbos.py)."""
+    counts = {}
+    for r in _rows("berbos.tsv"):
+        forms = counts.setdefault(r["pt"], {})
+        forms[r["mwl"]] = forms.get(r["mwl"], 0) + int(r["archive_count"])
+    return {pt: max(c, key=c.get) for pt, c in counts.items()}
+
+
+BERBOS = _berbos()
+import os
+BERBOS_MODE = os.environ.get("BERBOS_MODE", "")
+
+
 def word(w: str) -> str:
     """Translate one lowercase word with no context."""
     if w in NATIVE:
@@ -385,12 +399,16 @@ def word(w: str) -> str:
         return CLOSED[w]
     if verb := _conjugate(w, NATIVE_VERB):
         return verb
+    if BERBOS_MODE == "b" and w in BERBOS:
+        return BERBOS[w]
     if w in CONVENCAO:
         return CONVENCAO[w]
     if w in LEXICON:
         return _lh(LEXICON[w])
     if verb := _conjugate(w, LEXICON_VERB):
         return verb
+    if BERBOS_MODE == "a" and w in BERBOS:
+        return BERBOS[w]
     if "-" in w:
         head, *rest = w.split("-")
         head = rules(head) if rest[0] in INFINITIVE_CLITIC and head not in LEXICON else word(head)
