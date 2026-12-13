@@ -256,6 +256,18 @@ def test_a_before_a_proper_name_is_a_preposition():
     assert " la " not in out
 
 
+@pytest.mark.parametrize("pt, mirandese", [
+    ("Eles foram a Lisboa ver o mar", "Eilhes fúrun a Lisboua ber l mar"),
+    ("foram a Lisboa ver", "fúrun a Lisboua ber"),
+    ("Fomos a Lisboa e a Porto", "Fumos a Lisboua i a Porto"),
+])
+def test_a_before_a_place_stays_a_when_words_follow(pt, mirandese):
+    # Convenção p. 24 and Vasconcellos 1901, vol. 2 p. 334 («Se fures a Miranda»): a place after a verb of motion
+    # takes the preposition a. Inference, no source: the Portuguese has no article here, so a stays a preposition
+    # before a purpose infinitive and in a second place after e.
+    assert translate(pt) == mirandese
+
+
 def test_a_before_a_capital_at_the_start_of_a_sentence_stays_an_article():
     assert translate("A Lisboa é grande.").startswith("La ")
 
