@@ -66,6 +66,8 @@ CLOSED = {
     # além > para alhá, apenas > solo, corpus (para alhá 88, solo 167). após > apuis, Convenção p. 24 (essential
     # prepositions, with the locution apuis de).
     "após": "apuis", "além": "para alhá", "apenas": "solo",
+    # até: Convenção p. 24 prints "até/ anté"; até is the form of native texts (La Fala Screbida 16 to 5).
+    "até": "até",
     # lenha > lheinha, Vasconcellos 1900 §166 p. 324 (ligna > lheinha) and Ferreira 2004 p. 28 (la lheinha).
     # anticorpos > anticuorpos, La Fala Screbida 2024. sapatinho > çapatico, La Fala Screbida 2024, with the -ico
     # diminutive of Vasconcellos p. 332 b).
