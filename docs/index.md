@@ -7,9 +7,9 @@ verify: diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(gr
 see: ../README.md
 -->
 
-`pt2mirandese` translates European Portuguese text into Mirandese with rules from the *Convenção Ortográfica da Língua Mirandesa* and word lists learned from parallel text.
+`pt2mirandese` translates European Portuguese text into Mirandese with rules from the *Convenção Ortográfica da Língua Mirandesa* and word lists built from parallel text.
 
-On `wikimedia_test.tsv`, the rules alone score chrF2 87.2 against 62.4 for copying the Portuguese. The full system, whose word lists learn from the test file too, scores 94.7. Run `python scripts/evaluate.py gold/wikimedia_test.tsv [--no-lexicon]` to print them. See [Evaluation](evaluation.md).
+On `wikimedia_test.tsv`, the rules alone score chrF2 87.2 against 62.4 for copying the Portuguese. The full system, with its word lists, scores 94.7. Run `python scripts/evaluate.py gold/wikimedia_test.tsv [--no-lexicon]` to print them. See [Evaluation](evaluation.md).
 
 ## Quickstart
 

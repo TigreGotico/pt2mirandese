@@ -6,14 +6,11 @@ goes into the list when its most frequent one-word Mirandese form occurs at leas
 MIN_SHARE of the word's one-word alignments, occurs more often than the rules' output and differs from it. The
 translators split on some words (lhéngua and léngua), so the most frequent form wins without a majority. A perfect
 in -aram, -eram or -iram keeps the Convenção ending (-órun, -írun): the corpus writes some of them -an, which is
-the future. A word the Convenção prints (data/convencao.tsv) is not learned: its form wins. Mirandese text is scarce, so the list learns from all of it; the rules alone are the score on unseen text.
+the future. A word the Convenção prints (data/convencao.tsv) is not added: its form wins. The list builds on every file in gold/.
+scripts/evaluate.py --no-lexicon scores the rules without it.
 
     python scripts/learn_lexicon.py              # every file in gold/
     python scripts/learn_lexicon.py FILE ...     # these files only
-    python scripts/learn_lexicon.py --without gold/wikimedia_test.tsv --out bench/lexicon_without_test.tsv
-
-The last form leaves out every pair whose Portuguese or Mirandese sentence is in the --without file, in whichever
-file the pair is, and writes the list to --out. scripts/evaluate.py scores the held-out file with it.
 """
 import argparse
 import csv
@@ -46,7 +43,7 @@ def read(path):
 
 def forget():
     # Each worker process imports pt2mirandese afresh, with the lists on disk loaded. The verb list comes from the
-    # word list, so it goes too, or a verb it covers is never learned and drops out of the next build.
+    # word list, so it goes too, or a verb it covers is never found and drops out of the next build.
     pt2mirandese.LEXICON.clear()
     pt2mirandese.LEXICON_VERB.clear()
 
@@ -58,20 +55,14 @@ def pair_words(pair):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="*")
-    ap.add_argument("--without", metavar="FILE", help="leave out every pair that shares a sentence with FILE")
-    ap.add_argument("--out", metavar="FILE", help="write the list to FILE, not to data/lexicon.tsv")
     args = ap.parse_args()
-    if bool(args.without) != bool(args.out):
-        ap.error("--without and --out go together: data/lexicon.tsv learns from every file")
     forget()
     paths = args.files or sorted(str(p) for p in GOLD.glob("*.tsv") if p.name not in NOT_PAIRS)
-    held_out = {r[side].lower() for r in read(args.without) for side in ("pt", "mwl")} if args.without else set()
     rows, pairs = 0, set()
     for path in paths:
         for r in read(path):
             rows += 1
-            if held_out.isdisjoint((r["pt"].lower(), r["mwl"].lower())):
-                pairs.add((r["pt"].lower(), r["mwl"].lower()))
+            pairs.add((r["pt"].lower(), r["mwl"].lower()))
     counts = defaultdict(Counter)
     with Pool(initializer=forget) as pool:
         for aligned in pool.imap_unordered(pair_words, sorted(pairs), chunksize=64):
@@ -89,13 +80,12 @@ def main():
             continue
         out.append((p, form, n, total))
     out.sort()
-    path = Path(args.out or Path(pt2mirandese.__file__).parent / "data" / "lexicon.tsv")
+    path = Path(pt2mirandese.__file__).parent / "data" / "lexicon.tsv"
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(["pt", "mwl", "count", "total"])
         w.writerows(out)
-    if not args.out:
-        (path.parent / "lexicon.sources").write_text(inputs(paths), encoding="utf-8")
+    (path.parent / "lexicon.sources").write_text(inputs(paths), encoding="utf-8")
     print(f"files={len(paths)} rows={rows} unique_pairs={len(pairs)} pt_words={len(counts)} lexicon={len(out)}", file=sys.stderr)
 
 

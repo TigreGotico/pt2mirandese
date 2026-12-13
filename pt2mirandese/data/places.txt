@@ -1,4 +1,4 @@
-# Place names in Portuguese spelling. Wikidata (CC0), scripts/build_places.py, query run 2026-12-11.
+# Place names in Portuguese spelling. Wikidata (CC0), scripts/build_places.py, query run 2026-12-13.
 # Columns: name, class (city, country or word). Names that are also given names in names.txt are left out.
 Abadia de Goiás	city
 Abadia dos Dourados	city
@@ -250,6 +250,7 @@ Angical	city
 Angical do Piauí	city
 Angico	city
 Angicos	city
+Angola	country
 Angra do Heroísmo	city
 Angra dos Reis	city
 Anguera	city
