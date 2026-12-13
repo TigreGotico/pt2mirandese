@@ -263,7 +263,8 @@ def test_a_before_a_proper_name_is_a_preposition():
 ])
 def test_a_before_a_place_stays_a_when_words_follow(pt, mirandese):
     # Convenção p. 24 and Vasconcellos 1901, vol. 2 p. 334 («Se fures a Miranda»): a place after a verb of motion
-    # takes the preposition a, also before a purpose infinitive and after e.
+    # takes the preposition a. Inference, no source: the Portuguese has no article here, so a stays a preposition
+    # before a purpose infinitive and in a second place after e.
     assert translate(pt) == mirandese
 
 
