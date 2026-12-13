@@ -6,7 +6,7 @@
    "chrf2": 62.4
   },
   "full": {
-   "exact": 0.363,
+   "exact": 0.369,
    "chrf2": 94.7
   },
   "madlad": {
@@ -14,8 +14,8 @@
    "chrf2": 89.0
   },
   "held_out": {
-   "exact": 0.334,
-   "chrf2": 94.2
+   "exact": 0.339,
+   "chrf2": 94.3
   },
   "rules": {
    "exact": 0.083,
@@ -29,7 +29,7 @@
    "chrf2": 62.0
   },
   "full": {
-   "exact": 0.373,
+   "exact": 0.377,
    "chrf2": 94.2
   },
   "madlad": {
@@ -86,8 +86,8 @@
    "chrf2": 58.0
   },
   "full": {
-   "exact": 0.246,
-   "chrf2": 91.1
+   "exact": 0.252,
+   "chrf2": 91.2
   },
   "rules": {
    "exact": 0.035,

@@ -19,7 +19,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/conven
 | Set | Rows | Copy exact | Copy chrF2 | pt2mirandese exact | pt2mirandese chrF2 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | convencao.tsv | 76 | 0.000 | 36.5 | 0.987 | 96.1 |
-| wikimedia_dev.tsv | 493 | 0.000 | 62.0 | 0.373 | 94.2 |
+| wikimedia_dev.tsv | 493 | 0.000 | 62.0 | 0.377 | 94.2 |
 ```
 
 "Exact" accepts the reference or an alternative after lowercasing. chrF2 is corpus chrF from sacrebleu. "Copy" scores the Portuguese input unchanged.
@@ -34,11 +34,11 @@ The table holds the values of `bench/results.json`. The full-system columns are 
 
 | Set | Rows | Copy: chrF2 | Rules alone: exact | Rules alone: chrF2 | Full system: exact | Full system: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `wikimedia_test.tsv` | 1,489 | 62.4 | 0.083 | 87.2 | 0.363 | 94.7 |
-| `wikimedia_dev.tsv` | 493 | 62.0 | 0.097 | 86.7 | 0.373 | 94.2 |
+| `wikimedia_test.tsv` | 1,489 | 62.4 | 0.083 | 87.2 | 0.369 | 94.7 |
+| `wikimedia_dev.tsv` | 493 | 62.0 | 0.097 | 86.7 | 0.377 | 94.2 |
 | `tatoeba.tsv` | 35 | 35.1 | 0.229 | 50.1 | 0.486 | 63.8 |
 | `convencao.tsv` | 76 | 36.5 | 0.697 | 73.4 | 0.987 | 96.1 |
-| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.035 | 82.5 | 0.246 | 91.1 |
+| `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.035 | 82.5 | 0.252 | 91.2 |
 
 ```bash
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py --write bench/results.json
@@ -53,15 +53,15 @@ The word lists of the package learn from every file in `gold/`, the test files i
 
 For a held-out score, `scripts/learn_lexicon.py` learns the corpus list again without the test sentences. It leaves out each pair, in each gold file, whose Portuguese or Mirandese sentence is in `wikimedia_test.tsv`, and writes `bench/lexicon_without_test.tsv`. `scripts/evaluate.py --lexicon` then scores the test file with that list and with no verb list, because the verb list comes from the corpus list and the gold files.
 
-![chrF2 on wikimedia_test.tsv: 87.2 for the rules alone, 94.2 with word lists learned without the test sentences, 94.7 with word lists learned from every file, 89.0 for MADLAD.](img/held_out.png)
+![chrF2 on wikimedia_test.tsv: 87.2 for the rules alone, 94.3 with word lists learned without the test sentences, 94.7 with word lists learned from every file, 89.0 for MADLAD.](img/held_out.png)
 
 `img/plot_held_out.py` makes this figure from `bench/results.json`.
 
 | Word lists on `wikimedia_test.tsv` | Exact | chrF2 |
 | :--- | ---: | ---: |
 | None: the rules alone | 0.083 | 87.2 |
-| Learned without the test sentences, no verb list | 0.334 | 94.2 |
-| Learned from every file | 0.363 | 94.7 |
+| Learned without the test sentences, no verb list | 0.339 | 94.3 |
+| Learned from every file | 0.369 | 94.7 |
 | MADLAD | 0.144 | 89.0 |
 
 ```bash
