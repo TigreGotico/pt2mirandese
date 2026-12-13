@@ -424,3 +424,17 @@ def test_article_follows_the_sourced_mirandese_noun_gender(pt, mwl):
 ])
 def test_determiners_follow_the_sourced_mirandese_noun_gender(pt, mwl):
     assert translate(pt) == mwl
+
+
+@pytest.mark.parametrize("pt, mwl", [
+    ("Dei àquele homem.", "Dei a aquel home."),
+    ("àquela casa", "a aqueilha casa"),
+    ("àqueles homens", "a aqueilhes homes"),
+    ("àquelas casas", "a aqueilhas casas"),
+    ("Chegou àquilo.", "Chegou a aquilho."),
+])
+def test_a_plus_demonstrative_stays_apart(pt, mwl):
+    # Sendim grammar, pornomes 3.1-3.3: only de and an/ne fuse with a demonstrative (daquel, naquel); every other
+    # preposition is written apart. Convenção p. 24: a fuses only with the masculine article. The pronoun forms
+    # aquel, aqueilha, aqueilhes, aqueilhas, aquilho are in CLOSED.
+    assert translate(pt) == mwl

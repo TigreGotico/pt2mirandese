@@ -44,6 +44,9 @@ CLOSED = {
     # isto, isso > esto, esso, corpus (esto 31, esso 58; isto 0, isso 1).
     "isto": "esto", "isso": "esso",
     "daquele": "d'aquel", "daquela": "d'aqueilha", "naquele": "naquel", "naquela": "naqueilha",
+    # a + demonstrative stays apart: only de and an/ne fuse with it, Sendim grammar, pornomes 3.1-3.3.
+    "àquele": "a aquel", "àquela": "a aqueilha", "àqueles": "a aqueilhes", "àquelas": "a aqueilhas",
+    "àquilo": "a aquilho",
     # Indefinites and interrogatives, Convenção p. 28.
     "algum": "algun", "alguma": "algua", "nenhum": "ningun", "nenhuma": "ningua", "alguém": "alguien",
     "ninguém": "naide", "quem": "quien", "quais": "quales", "tudo": "todo", "certo": "cierto",
