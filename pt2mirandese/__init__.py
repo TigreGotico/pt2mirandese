@@ -44,6 +44,9 @@ CLOSED = {
     # isto, isso > esto, esso, corpus (esto 31, esso 58; isto 0, isso 1).
     "isto": "esto", "isso": "esso",
     "daquele": "d'aquel", "daquela": "d'aqueilha", "naquele": "naquel", "naquela": "naqueilha",
+    # a + demonstrative stays apart: only de and an/ne fuse with it, Sendim grammar, pornomes 3.1-3.3.
+    "àquele": "a aquel", "àquela": "a aqueilha", "àqueles": "a aqueilhes", "àquelas": "a aqueilhas",
+    "àquilo": "a aquilho",
     # Indefinites and interrogatives, Convenção p. 28.
     "algum": "algun", "alguma": "algua", "nenhum": "ningun", "nenhuma": "ningua", "alguém": "alguien",
     "ninguém": "naide", "quem": "quien", "quais": "quales", "tudo": "todo", "certo": "cierto",
@@ -561,6 +564,12 @@ def translate(text: str) -> str:
             out[i] = _case(tokens[i], BEFORE_NAME[low])
             if not out[i]:
                 out[i + 1] = ""
+            continue
+        # àquilo que is al que: the grammar, preguntas (dá toda la rezon al que dizes), and the corpus.
+        if low == "àquilo" and nxt == i + 2 and tokens[nxt].lower() == "que":
+            out[i] = _case(tokens[i], "al que")
+            out[i + 1] = out[nxt] = ""
+            skip.add(nxt)
             continue
         if low in ARTICLE_AFTER and nxt == i + 2 and tokens[nxt].lower() in ARTICLE_AFTER[low]:
             out[i] = _case(tokens[i], ARTICLE_AFTER[low][tokens[nxt].lower()])
