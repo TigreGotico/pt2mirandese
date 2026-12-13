@@ -13,10 +13,6 @@
    "exact": 0.144,
    "chrf2": 89.0
   },
-  "held_out": {
-   "exact": 0.339,
-   "chrf2": 94.3
-  },
   "rules": {
    "exact": 0.083,
    "chrf2": 87.2

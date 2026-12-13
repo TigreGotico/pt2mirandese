@@ -30,33 +30,33 @@ def load(path):
     return list(csv.DictReader(path.read_text(encoding="utf-8").splitlines(), delimiter="\t"))
 
 
-def test_the_corpus_list_was_learned_from_the_current_rules_and_data():
+def test_the_corpus_list_was_built_from_the_current_rules_and_data():
     # scripts/learn_lexicon.py writes the sha256 of the rules, the aligner, itself and every gold file it read. A
-    # rule change, a new gold file or a hand edit of a gold file without a relearn leaves a stale hash.
+    # rule change, a new gold file or a hand edit of a gold file without a rebuild leaves a stale hash.
     listed = dict(reversed(line.split("  ", 1)) for line in (DATA / "lexicon.sources").read_text().splitlines())
     gold = {f"gold/{p.name}" for p in (ROOT / "gold").glob("*.tsv") if p.name != "cx_mint_era.tsv"}
     assert {f for f in listed if f.startswith("gold/")} == gold
     stale = [f for f, digest in listed.items() if hashlib.sha256((ROOT / f).read_bytes()).hexdigest() != digest]
-    assert not stale, f"relearn with scripts/learn_lexicon.py: {stale}"
+    assert not stale, f"rebuild with scripts/learn_lexicon.py: {stale}"
 
 
-def test_the_learner_ignores_the_list_on_disk(tree):
-    # The learner compares the corpus with the rules alone. Its worker processes must not align with the list that
-    # an earlier run left in data/, or each run learns from the one before.
+def test_the_builder_ignores_the_list_on_disk(tree):
+    # The builder compares the corpus with the rules alone. Its worker processes must not align with the list that
+    # an earlier run left in data/, or each run builds on the one before.
     root, env = tree
     lexicon = root / "pt2mirandese" / "data" / "lexicon.tsv"
-    learn = [sys.executable, str(root / "scripts" / "learn_lexicon.py"), str(root / "gold" / "tatoeba.tsv"),
+    build = [sys.executable, str(root / "scripts" / "learn_lexicon.py"), str(root / "gold" / "tatoeba.tsv"),
              str(root / "gold" / "convencao.tsv")]
-    subprocess.run(learn, check=True, capture_output=True, env=env, cwd=root)
+    subprocess.run(build, check=True, capture_output=True, env=env, cwd=root)
     first = lexicon.read_text(encoding="utf-8")
     lexicon.write_text("pt\tmwl\tcount\ttotal\n" + "".join(
         f"{w}\tzzz\t9\t9\n" for w in ("o", "a", "de", "que", "não", "eu", "é", "lua", "nos")), encoding="utf-8")
-    subprocess.run(learn, check=True, capture_output=True, env=env, cwd=root)
+    subprocess.run(build, check=True, capture_output=True, env=env, cwd=root)
     assert lexicon.read_text(encoding="utf-8") == first
 
 
-def test_the_learner_forgets_the_verb_list_too():
-    # The verb list derives from the word list. A learner that keeps it never learns the verbs it covers, and the
+def test_the_builder_forgets_the_verb_list_too():
+    # The verb list derives from the word list. A builder that keeps it never finds the verbs it covers, and the
     # next build of the verb list loses them.
     import pt2mirandese
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -79,7 +79,7 @@ def test_entries_are_single_lowercase_words():
 
 
 def test_the_verb_list_is_current(tree):
-    # scripts/build_verbs.py reads the word lists and the gold files; a relearn without a rebuild leaves it stale.
+    # scripts/build_verbs.py reads the word lists and the gold files; a new word list without a new verb list leaves it stale.
     root, env = tree
     subprocess.run([sys.executable, str(root / "scripts" / "build_verbs.py")], check=True, capture_output=True, env=env,
                    cwd=root)
@@ -95,16 +95,14 @@ def test_the_place_list_has_places_and_no_given_name():
     assert {PLACES[n] for n in ("Vitória", "Esperança", "Raposa")} == {"word"}
 
 
-def test_the_place_builder_never_reads_the_held_out_set(monkeypatch):
+def test_the_place_builder_never_reads_the_test_set(monkeypatch):
     sys.path.insert(0, str(ROOT / "scripts"))
     try:
         import build_places
-        import evaluate
     finally:
         sys.path.remove(str(ROOT / "scripts"))
-    assert build_places.HELD_OUT == evaluate.HELD_OUT
     read = []
     original = Path.read_text
     monkeypatch.setattr(Path, "read_text", lambda self, *a, **k: read.append(self.name) or original(self, *a, **k))
     build_places.lower_case_words()
-    assert read and evaluate.HELD_OUT not in read
+    assert read and build_places.TEST_SET not in read

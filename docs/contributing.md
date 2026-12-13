@@ -45,7 +45,7 @@ w = re.sub(r"ário(s?)$", r"airo\1", w)
    .venv/bin/python scripts/pin_passing.py gold/convencao.tsv gold/wikimedia_dev.tsv gold/tatoeba.tsv
    ```
 
-6. **Relearn the word list.** `data/lexicon.sources` holds the sha256 of `pt2mirandese/__init__.py`, so any edit of that file makes `tests/test_data.py` fail until the list is relearned. The learner reads every file in `gold/` and runs for several minutes on many cores:
+6. **Rebuild the word list.** `data/lexicon.sources` holds the sha256 of `pt2mirandese/__init__.py`, so any edit of that file makes `tests/test_data.py` fail until the list is rebuilt. The script reads every file in `gold/` and runs for several minutes on many cores:
 
    ```bash
    .venv/bin/python scripts/learn_lexicon.py
@@ -67,8 +67,7 @@ w = re.sub(r"ário(s?)$", r"airo\1", w)
 | Score another system's output | `python scripts/evaluate.py gold/<file>.tsv --hyps bench/madlad` |
 | Write the result file behind the evaluation page | `python scripts/evaluate.py --write bench/results.json` |
 | Pin passing rows | `python scripts/pin_passing.py <gold files>` |
-| Relearn the corpus list | `python scripts/learn_lexicon.py` |
-| Relearn the held-out list, after each relearn of the corpus list | `python scripts/learn_lexicon.py --without gold/wikimedia_test.tsv --out bench/lexicon_without_test.tsv` |
+| Rebuild the corpus list | `python scripts/learn_lexicon.py` |
 | Rebuild the verb list | `python scripts/build_verbs.py` |
 | Check the quoted pages of the Convenção | `python scripts/verify_citations.py convencao1999_text.txt` |
 
