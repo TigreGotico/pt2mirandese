@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1a2](https://github.com/TigreGotico/pt2mirandese/tree/0.2.1a2) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.1a1...0.2.1a2)
+
+**Merged pull requests:**
+
+- docs: take the index scores from bench/results.json [\#78](https://github.com/TigreGotico/pt2mirandese/pull/78) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.1a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.1a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.0a1...0.2.1a1)
