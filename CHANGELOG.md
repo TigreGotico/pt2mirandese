@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.3.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.5a2...0.3.0a1)
+
+**Merged pull requests:**
+
+- feat: weight the word-list pairs by source [\#92](https://github.com/TigreGotico/pt2mirandese/pull/92) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.5a2](https://github.com/TigreGotico/pt2mirandese/tree/0.2.5a2) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.5a1...0.2.5a2)
