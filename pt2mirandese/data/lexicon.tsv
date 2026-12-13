@@ -1254,7 +1254,7 @@ cafeeira	cafeira	6	6
 cafeeiras	cafeiras	4	4
 caia	caia	10	10
 caiam	caian	2	2
-cair	caer	62	73
+cair	caer	62	75
 cais	cales	13	17
 calabria	calabria	5	5
 calado	calhado	9	9
@@ -2301,7 +2301,7 @@ cédulas	notas	7	11
 céptica	cética	2	2
 cépticos	céticos	2	2
 céu'	cielo'	3	3
-céus	cielos	41	42
+céus	cielos	41	44
 céus'	cielos	2	2
 cíclopes	ciclopes	2	2
 círculo	círclo	65	82
@@ -2408,7 +2408,7 @@ denominar-se	chamar-se	4	4
 denominava	chamaba	4	4
 denominação	chamaçon	54	67
 denominações	chamaçones	57	73
-dente	diente	12	13
+dente	diente	16	17
 denuncia	denuncia	6	8
 denver	denber	2	3
 denário	denário	2	3
@@ -2924,7 +2924,7 @@ dificultavam	deficultában	3	3
 difundem	difúnden	3	3
 difundia	difundia	3	3
 difíceis	defíceles	52	55
-difícil	defícel	167	205
+difícil	defícel	167	207
 digna	dina	14	16
 dignas	dinas	10	10
 digno	dino	20	22
@@ -3137,7 +3137,7 @@ défice	déficit	9	12
 déli	délhi	8	9
 dérbi	derby	2	2
 dívida	díbeda	27	31
-dívidas	díbedas	44	50
+dívidas	díbedas	46	52
 dúvida	dúbeda	96	102
 dúvidas	dúbedas	57	61
 dürer	durer	17	17
@@ -3669,7 +3669,7 @@ erótico	erótico	7	9
 eróticos	eróticos	8	9
 esboços	rabiscos	7	12
 escadarias	scaleiras	4	6
-escadas	scaleiras	7	8
+escadas	scaleiras	9	10
 escalante	escalante	3	3
 escolas	scuolas	293	299
 escolhem	scólhen	4	9
@@ -4423,7 +4423,7 @@ gorbatchov	gorbacheb	3	3
 gordeep	gordep	3	3
 gordos	graxos	3	4
 gosta	gusta	12	12
-gostam	gustan	6	8
+gostam	gustan	6	10
 gostar	gustar	10	14
 gostaria	gustarie	13	13
 gostariam	gustarian	3	3
@@ -5484,7 +5484,7 @@ interessados	antressados	22	25
 interessam	antressan	5	5
 interessando	antressando	2	2
 interessando-se	antressando-se	2	2
-interessante	antressante	63	65
+interessante	antressante	65	67
 interessantes	antressantes	36	38
 interessar	antressar	8	9
 interessar-se	antressar-se	6	7
@@ -7154,7 +7154,7 @@ olhar	mirar	40	40
 olhares	mirares	2	2
 olharmos	mirarmos	2	2
 olhava	miraba	4	4
-olho	uolho	112	115
+olho	uolho	116	119
 oligarquia	ouligarquia	10	14
 oligarquias	ouligarquias	7	7
 olimpia	oulimpia	2	2
@@ -7516,7 +7516,7 @@ pejorativa	peijoratiba	5	7
 pejorativamente	peijoratibamente	2	2
 pejorativo	peijoratibo	6	7
 pejorativos	peijoratibos	3	3
-pele	piel	82	87
+pele	piel	82	93
 peles	piels	14	18
 penha	peinha	18	20
 penhas	peinhas	7	7
@@ -7933,7 +7933,7 @@ produtivas	pordutibas	10	13
 produtividade	pordutebidade	26	56
 produtivo	pordutibo	25	29
 produtivos	pordutibos	11	11
-produto	perduto	188	218
+produto	perduto	190	220
 produtor	perdutor	55	74
 produtora	perdutora	13	17
 produtoras	perdutoras	7	12
@@ -8132,7 +8132,7 @@ pôde-se	pudo-se	4	4
 pānini	pāneni	6	8
 quadriculado	gradeamiento	2	2
 quadrivium	quadrebiun	2	3
-qualidade	culidade	184	280
+qualidade	culidade	186	282
 qualidades	culidades	33	48
 quantidade	cantidade	222	349
 quantidades	cantidades	54	97
@@ -8226,7 +8226,7 @@ reabilitado	reabelitado	2	2
 reabilitação	reabelitaçon	6	10
 readeiros	redadeiros	2	2
 readmitido	readmetido	2	2
-real	rial	609	645
+real	rial	611	647
 realce	rialce	6	6
 realeza	rialeza	24	24
 realidade	rialidade	321	324
@@ -8664,7 +8664,6 @@ sanitários	sanitários	6	7
 sans	sanes	2	2
 sans-culottes	sanes-culottes	7	7
 santarém	santarén	47	62
-santificado	santificáu	2	5
 santuário	santuário	67	77
 santuários	santuários	32	40
 santíssimo	santíssemo	5	7
@@ -8789,7 +8788,7 @@ septimânia	setimania	4	5
 septuaginta	setuaginta	12	12
 septímio	setímio	5	6
 sequencia	sequencia	3	4
-sequer	sequiera	36	43
+sequer	sequiera	38	45
 seqüência	sequéncia	12	12
 serbos	serboi	2	2
 sereia	sereia	4	4
@@ -9708,7 +9707,7 @@ veerashaiva	berashaiba	4	4
 vega	vega	3	5
 veia	bena	6	6
 veias	benas	5	5
-veio	bieno	108	187
+veio	bieno	110	189
 veja-se	beija-se	9	12
 vel	vel	2	2
 velejadores	beleijadores	2	2
@@ -9887,7 +9886,7 @@ viète	viète	2	2
 viúva	biúda	32	47
 vm	vm	2	2
 voar	bolar	19	19
-vocês	bós	5	6
+vocês	bós	7	8
 vodu	bodou	3	6
 vogelhaus	vogelhaus	2	2
 volapük	volapük	4	6
@@ -9918,7 +9917,7 @@ volumes	belumes	91	101
 voluminis	bolumenis	2	2
 voluntários	boluntários	31	48
 von	von	153	261
-vontade	buntade	177	205
+vontade	buntade	179	207
 vontades	buntades	6	6
 voo	bo	26	56
 voos	bos	25	60
@@ -10086,7 +10085,7 @@ zł	çł	5	5
 últimos	redadeiros	220	365
 úrano	ourano	33	34
 úteis	úteles	45	47
-útil	útele	86	87
+útil	útele	88	89
 über	uber	7	8
 ŋa	ŋla	2	2
 ŋɡoɣe	ŋɡlɣi	2	2
