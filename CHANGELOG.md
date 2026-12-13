@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.1.3a1...0.2.0a1)
+
+**Merged pull requests:**
+
+- feat: compare with L Palrador on the gold sets [\#74](https://github.com/TigreGotico/pt2mirandese/pull/74) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.3a1](https://github.com/TigreGotico/pt2mirandese/tree/0.1.3a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.1.2a1...0.1.3a1)
