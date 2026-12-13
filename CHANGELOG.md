@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.4a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.4a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.3a1...0.2.4a1)
+
+**Merged pull requests:**
+
+- fix: write a + demonstrative apart, àquilo que as al que [\#86](https://github.com/TigreGotico/pt2mirandese/pull/86) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.3a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.3a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.2a1...0.2.3a1)
