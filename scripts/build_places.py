@@ -28,6 +28,7 @@ CLASSES = {
     "municipalities of Portugal": "wdt:P31 wd:Q13217644",
     "municipalities of Brazil": "wdt:P31 wd:Q3184121",
     "capital cities": "wdt:P31 wd:Q5119",
+    "capitals of sovereign states": "^wdt:P36 ?state. ?state wdt:P31 wd:Q3624078",
     "cities of 500,000 or more": "wdt:P31/wdt:P279* wd:Q515; wdt:P1082 ?pop. FILTER(?pop >= 500000)",
 }
 NAME = re.compile(r"[A-ZÀ-Ý][\wÀ-ÿ'.-]*(?: (?:de|do|da|dos|das|e|d'|[A-ZÀ-Ý][\wÀ-ÿ'.-]*))*")

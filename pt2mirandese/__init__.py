@@ -697,11 +697,26 @@ def _plain_word(name):
 
 
 def _after_place_a(tokens, i):
-    """True when the a at i follows e or ou and a place that a verb of motion governs: foram a Lisboa e a Porto."""
+    """True when the a at i follows e or ou and a place that a verb of motion governs: foram a Lisboa e a Porto.
+    A purpose infinitive phrase may stand between the two places: foram a Lisboa ver o mar e a Porto. That
+    extension is an inference, no source: the second a repeats the preposition of the first."""
     words = [k for k in range(i) if not tokens[k].isspace()]
     if len(words) < 3 or tokens[words[-1]].lower() not in {"e", "ou"}:
         return False
-    k = len(words) - 2
+    for end in range(len(words) - 2, 0, -1):
+        if _motion_place_at(tokens, words, end):
+            return True
+        word = tokens[words[end]]
+        if not WORD.fullmatch(word) or word.lower() in {"e", "ou", "que"}:
+            return False
+        if INFINITIVE.search(word.lower()) and word.lower() not in NOUN_IN_R and _motion_place_at(tokens, words, end - 1):
+            return True
+    return False
+
+
+def _motion_place_at(tokens, words, end):
+    """True when the word at words[end] ends a place in the list that follows a, and a follows a verb of motion."""
+    k = end
     while k > 0 and (tokens[words[k - 1]][:1].isupper() or tokens[words[k - 1]].lower() in NAME_CONNECTOR):
         k -= 1
     name = _place_name(tokens, words[k])

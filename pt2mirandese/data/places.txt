@@ -238,6 +238,7 @@ Andijon	city
 Andirá	city
 Andorinha	city
 Andorra	country
+Andorra-a-Velha	city
 Andradas	city
 Andradina	city
 Andrelândia	city
@@ -291,6 +292,7 @@ Aparecida do Rio Doce	city
 Aparecida do Rio Negro	city
 Aparecida do Taboado	city
 Aperibé	city
+Apia	city
 Apiacá	city
 Apiacás	city
 Apiaí	city
@@ -543,6 +545,7 @@ Bangladesh	country
 Banguecoque	city
 Bangui	city
 Banjarmasin	city
+Banjul	city
 Bannach	city
 Banzaê	city
 Baoding	city
@@ -622,6 +625,7 @@ Barão de Melgaço	city
 Barão de Monte Alto	city
 Barão do Triunfo	city
 Barém	country
+Basseterre	city
 Bastos	city
 Bataguassu	city
 Batalha	word
@@ -659,6 +663,7 @@ Belgrado	city
 Belize	country
 Belmiro Braga	city
 Belmonte	city
+Belmopan	city
 Belo Campo	city
 Belo Horizonte	city
 Belo Jardim	city
@@ -724,9 +729,11 @@ Biritinga	city
 Birmingham	city
 Birmânia	country
 Bisqueque	city
+Bissau	city
 Bituruna	city
 Biñan	city
 Blantyre	city
+Bloemfontein	city
 Blumenau	city
 Boa Esperança	city
 Boa Esperança do Iguaçu	city
@@ -820,6 +827,7 @@ Borda da Mata	city
 Borebi	city
 Borrazópolis	city
 Borá	city
+Bosaso	city
 Bossoroca	city
 Boston	city
 Botelhos	city
@@ -877,6 +885,7 @@ Bremen	city
 Breslávia	city
 Breu Branco	city
 Breves	word
+Bridgetown	city
 Brisbane	city
 Britânia	city
 Brochier	city
@@ -888,6 +897,7 @@ Brumado	city
 Brunei	country
 Brunópolis	city
 Brusque	city
+Bruxelas	city
 Brás Pires	city
 Bucaramanga	city
 Bucareste	city
@@ -1049,6 +1059,7 @@ Camarões	country
 Camaçari	city
 Cambará	city
 Cambará do Sul	city
+Camberra	city
 Cambira	city
 Camboja	country
 Camboriú	city
@@ -1304,6 +1315,7 @@ Castelo de Vide	city
 Castelo do Piauí	city
 Castelândia	city
 Castilho	city
+Castries	city
 Castro	city
 Castro Alves	city
 Castro Daire	city
@@ -1449,6 +1461,7 @@ Cidade Gaúcha	city
 Cidade Ocidental	city
 Cidade Quezon	city
 Cidade da Guatemala	city
+Cidade de Bruxelas	city
 Cidade de Cebu	city
 Cidade de Ho Chi Minh	city
 Cidade de Xiaogan	city
@@ -1817,6 +1830,7 @@ Djibouti	city
 Djibuti	city
 Dnipro	city
 Dobrada	word
+Dodoma	city
 Dois Córregos	city
 Dois Irmãos	city
 Dois Irmãos das Missões	city
@@ -2153,6 +2167,7 @@ Frutuoso Gomes	city
 Fucheu	city
 Fukuoka	city
 Funabashi	city
+Funafuti	city
 Funchal	city
 Fundão	city
 Funilândia	city
@@ -2162,6 +2177,7 @@ Fuzhou	city
 Fátima do Sul	city
 Fénix	city
 Fênix	city
+Gaborone	city
 Gabriel Monteiro	city
 Gabão	country
 Gado Bravo	city
@@ -2199,6 +2215,7 @@ General Sampaio	city
 General Santos	city
 Gentio do Ouro	city
 George Town	city
+Georgetown	city
 Getulina	city
 Getúlio Vargas	city
 Geórgia	country
@@ -2363,6 +2380,7 @@ Guiné Equatorial	country
 Guiné-Bissau	country
 Guiratinga	city
 Guiricema	city
+Guitega	city
 Guiyang	city
 Gujranwala	city
 Gurgaon	city
@@ -2425,6 +2443,7 @@ Hohhot	city
 Holambra	city
 Honduras	country
 Hong Kong	city
+Honiara	city
 Honório Serpa	city
 Horizonte	word
 Horizontina	city
@@ -2453,12 +2472,14 @@ Hómece	city
 Iacanga	city
 Iaciara	city
 Iacri	city
+Iamussucro	city
 Iapu	city
 Iaras	city
 Iaroslavl	city
 Iati	city
 Iaundé	city
 Iaçu	city
+Iași	city
 Ibadã	city
 Ibagué	city
 Ibaiti	city
@@ -2968,6 +2989,7 @@ Jericó	city
 Jeriquara	city
 Jerumenha	city
 Jerusalém	city
+Jerusalém Oriental	city
 Jerônimo Monteiro	city
 Jesuânia	city
 Jesuítas	word
@@ -3100,11 +3122,13 @@ Kermanshah	city
 Khabarovsk	city
 Kiev	city
 Kigali	city
+Kingstown	city
 Kirkuk	city
 Kitakyushu	city
 Kitwe	city
 Klang	city
 Kosovo	country
+Kotte	city
 Krasnoyarsk	city
 Kryvyi Rih	city
 Kuala Lumpur	city
@@ -3263,6 +3287,7 @@ Linyi	city
 Lisboa	city
 Lishui	city
 Lituânia	country
+Liubliana	city
 Liupanshui	city
 Liuzhou	city
 Liverpool	city
@@ -3270,6 +3295,7 @@ Livramento	city
 Livramento de Nossa Senhora	city
 Lizarda	city
 Loanda	city
+Lobamba	city
 Lobato	city
 Logradouro	word
 Lokoja	city
@@ -3358,6 +3384,8 @@ Madagáscar	country
 Madeiro	city
 Madre de Deus	city
 Madre de Deus de Minas	city
+Madri	city
+Madrid	city
 Madurai	city
 Maetinga	city
 Mafra	city
@@ -3375,6 +3403,7 @@ Major Gercino	city
 Major Izidoro	city
 Major Sales	city
 Major Vieira	city
+Majuro	city
 Makurdi	city
 Malabo	city
 Malacacheta	city
@@ -3389,6 +3418,7 @@ Malhador	city
 Mali	country
 Malta	city
 Malásia	country
+Malé	city
 Mamanguape	city
 Mambaí	city
 Mamborê	city
@@ -3396,6 +3426,7 @@ Mamonas	city
 Mampituba	city
 Manacapuru	city
 Managua	city
+Manama	city
 Manaquiri	city
 Manari	city
 Manaus	city
@@ -3506,6 +3537,7 @@ Marzagão	city
 Mascate	city
 Mascate e Omã	country
 Mascote	word
+Maseru	city
 Massapê	city
 Massapê do Piauí	city
 Massaranduba	city
@@ -3566,6 +3598,7 @@ Maçambará	city
 Mação	city
 Mbale	city
 Mealhada	city
+Mebabane	city
 Medan	city
 Medeiros	city
 Medeiros Neto	city
@@ -3815,8 +3848,8 @@ Mértola	city
 Métropole de Lyon	city
 México	country
 Mêda	city
-Mónaco	country
-Mônaco	country
+Mónaco	city
+Mônaco	city
 Naberejnye Chelny	city
 Nacip Raydan	city
 Nagoia	city
@@ -3866,11 +3899,13 @@ Nepal	country
 Nerópolis	city
 Neves Paulista	city
 Neópolis	city
+Ngerulmud	city
 Nhamundá	city
 Nhandeara	city
 Niamey	city
 Nicarágua	country
 Nicolau Vergueiro	city
+Nicósia	city
 Nigéria	country
 Niigata	city
 Nilo Peçanha	city
@@ -3927,6 +3962,7 @@ Nova Castilho	city
 Nova Colinas	city
 Nova Crixás	city
 Nova Cruz	city
+Nova Deli	city
 Nova Era	city
 Nova Erechim	city
 Nova Esperança	city
@@ -4033,6 +4069,7 @@ Novo Triunfo	city
 Novo Xingu	city
 Novorizonte	city
 Novosibirsk	city
+Nuku'alofa	city
 Nuporanga	city
 Nuremberg	city
 Nuremberga	city
@@ -4147,6 +4184,7 @@ Palestina do Pará	city
 Palhano	city
 Palhoça	city
 Palimbão	city
+Paliquir	city
 Palma	word
 Palma Sola	city
 Palmares	city
@@ -4201,6 +4239,7 @@ Paraibano	word
 Paraibuna	city
 Paraipaba	city
 Paraisópolis	city
+Paramaribo	city
 Parambu	city
 Paramirim	city
 Paramoti	city
@@ -4523,6 +4562,7 @@ Plácido de Castro	city
 Pocinhos	city
 Poconé	city
 Pocrane	city
+Podgorica	city
 Pohang	city
 Pointe-Noire	city
 Pojuca	city
@@ -4570,6 +4610,8 @@ Porangatu	city
 Porciúncula	city
 Porecatu	city
 Port Harcourt	city
+Port Louis	city
+Port Moresby	city
 Portalegre	city
 Porteiras	city
 Porteirinha	city
@@ -4596,10 +4638,12 @@ Porto Firme	city
 Porto Franco	city
 Porto Grande	city
 Porto Lucena	city
+Porto Luís	city
 Porto Mauá	city
 Porto Moniz	city
 Porto Murtinho	city
 Porto Nacional	city
+Porto Novo	city
 Porto Príncipe	city
 Porto Real	city
 Porto Real do Colégio	city
@@ -4612,6 +4656,7 @@ Porto Sudão	city
 Porto União	city
 Porto Velho	city
 Porto Vera Cruz	city
+Porto Vila	city
 Porto Vitória	city
 Porto Walter	city
 Porto Xavier	city
@@ -4656,6 +4701,7 @@ Prado Ferreira	city
 Prados	word
 Pradópolis	city
 Praga	word
+Praia	word
 Praia Grande	city
 Praia Norte	city
 Praia da Vitória	city
@@ -4697,6 +4743,7 @@ Primeiro de Maio	city
 Princesa	word
 Princesa Isabel	city
 Principado de Waldeck	country
+Pristina	city
 Proença-a-Nova	city
 Professor Jamil	city
 Progresso	word
@@ -4787,6 +4834,7 @@ Rafard	city
 Raipur	city
 Rajkot	city
 Ramadi	city
+Ramallah	city
 Ramilândia	city
 Rancharia	city
 Ranchi	city
@@ -4990,6 +5038,7 @@ Rondon do Pará	city
 Rondonópolis	city
 Roque Gonzales	city
 Rorainópolis	city
+Roseau	city
 Roseira	city
 Rostov do Don	city
 Rosário	city
@@ -5024,6 +5073,8 @@ Sagrada Família	city
 Sagres	city
 Saharanpur	city
 Sahiwal	city
+Saipan	city
+Saipã	city
 Sairé	city
 Saitama	city
 Sakai	city
@@ -5069,10 +5120,12 @@ Samoa	country
 Sampaio	city
 San Andrés	city
 San Diego	city
+San José	city
 San Luis Potosí	city
-San Marino	country
+San Marino	city
 San Miguel de Tucumán	city
 San Pedro Sula	city
+San Salvador	city
 Sananduva	city
 Sanclerlândia	city
 Sandolândia	city
@@ -5314,6 +5367,7 @@ Sapucaí-Mirim	city
 Sapé	city
 Saquarema	city
 Saragoça	city
+Sarajevo	city
 Sarandi	city
 Sarapuí	city
 Saratov	city
@@ -5521,6 +5575,7 @@ Sri Lanka	country
 Srinagar	city
 Stuttgart	city
 Subang Jaya	city
+Sucre	city
 Sucupira	city
 Sucupira do Norte	city
 Sucupira do Riachão	city
@@ -5544,6 +5599,7 @@ Surate	city
 Suriname	country
 Surubim	city
 Sussuapara	city
+Suva	city
 Suwon	city
 Suzano	city
 Suzanápolis	city
@@ -5926,6 +5982,7 @@ Taizhou	city
 Taió	city
 Tajiquistão	country
 Talismã	city
+Tallinn	city
 Tamale	city
 Tamandaré	city
 Tamarana	city
@@ -5971,7 +6028,9 @@ Taquarivaí	city
 Taquarussu	city
 Taquaruçu do Sul	city
 Tarabai	city
+Taraua do Sul	city
 Tarauacá	city
+Tarawa do Sul	city
 Tarouca	city
 Tarrafas	city
 Tartarugalzinho	city
@@ -6024,6 +6083,7 @@ Tesouro	word
 Teutônia	city
 Teófilo Otoni	city
 Theobroma	city
+Thimbu	city
 Thiruvananthapuram	city
 Tianguá	city
 Tianjin	city
@@ -6259,6 +6319,7 @@ Utsunomiya	city
 Uzbequistão	country
 Vacaria	city
 Vadodara	city
+Vaduz	city
 Vagos	word
 Vale Real	city
 Vale Verde	city
@@ -6270,6 +6331,7 @@ Vale do Sol	city
 Valentim Gentil	city
 Valença	city
 Valença do Piauí	city
+Valeta	city
 Valinhos	city
 Valledupar	city
 Valongo	city
@@ -6300,7 +6362,7 @@ Varzedo	city
 Varzelândia	city
 Vasai-Virar	city
 Vassouras	city
-Vaticano	country
+Vaticano	city
 Vazante	city
 Velas	word
 Venda Nova do Imigrante	city
@@ -6333,6 +6395,7 @@ Vianópolis	city
 Vicente Dutra	city
 Vicentinópolis	city
 Victor Graeff	city
+Victoria	city
 Victoria de Durango	city
 Vidal Ramos	city
 Videira	word
@@ -6441,6 +6504,7 @@ Wenceslau Guimarães	city
 Wenling	city
 Wenzhou	city
 Westfália	city
+Windhoek	city
 Window Rock	city
 Winnipeg	city
 Witmarsum	city
@@ -6475,6 +6539,7 @@ Xinyu	city
 Xinzhou	city
 Xique-Xique	city
 Xuzhou	city
+Yamoussoukro	city
 Yan	city
 Yan'an	city
 Yancheng	city

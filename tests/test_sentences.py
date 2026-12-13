@@ -268,6 +268,29 @@ def test_a_before_a_place_stays_a_when_words_follow(pt, mirandese):
     assert translate(pt) == mirandese
 
 
+@pytest.mark.parametrize("pt, mirandese", [
+    ("Foram a Lisboa e a Madrid", "Fúrun a Lisboua i a Madrid"),
+    ("Foram a Lisboa e a Bruxelas", "Fúrun a Lisboua i a Bruxelas"),
+    ("foram a Lisboa ver o mar e a Porto", "fúrun a Lisboua ber l mar i a Porto"),
+    ("Foram a Lisboa ver o mar ou a Porto", "Fúrun a Lisboua ber l mar ó a Porto"),
+])
+def test_a_second_place_after_e_keeps_a(pt, mirandese):
+    # Convenção p. 24 and Vasconcellos 1901, vol. 2 p. 334: a before a place after a verb of motion. Inference, no
+    # source: a capital in the place list, and a second place after a purpose infinitive phrase, repeat that a.
+    assert translate(pt) == mirandese
+
+
+@pytest.mark.parametrize("pt, mirandese", [
+    ("Vi a Lisboa e a Porto", "Bi la Lisboua i la Porto"),
+    ("Fomos a Lisboa e a Maria", "Fumos a Lisboua i la Marie"),
+    ("Ela foi a Lisboa e a Joana ficou", "Eilha fui a Lisboua i la Joana quedou"),
+    ("A Lisboa vai crescer", "La Lisboua bai crecer"),
+    ("Fomos a Lisboa e a Madeira", "Fumos a Lisboua i la Madeira"),   # RTP Ensina: «als Açores i a la Madeira»
+])
+def test_a_second_name_keeps_the_article_without_a_motion_place(pt, mirandese):
+    assert translate(pt) == mirandese
+
+
 def test_a_before_a_capital_at_the_start_of_a_sentence_stays_an_article():
     assert translate("A Lisboa é grande.").startswith("La ")
 
