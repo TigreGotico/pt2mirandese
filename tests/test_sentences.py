@@ -273,6 +273,9 @@ def test_a_before_a_place_stays_a_when_words_follow(pt, mirandese):
     ("Foram a Lisboa e a Bruxelas", "Fúrun a Lisboua i a Bruxelas"),
     ("foram a Lisboa ver o mar e a Porto", "fúrun a Lisboua ber l mar i a Porto"),
     ("Foram a Lisboa ver o mar ou a Porto", "Fúrun a Lisboua ber l mar ó a Porto"),
+    ("Foram a Lisboa e a São Paulo", "Fúrun a Lisboua i a São Paulo"),
+    ("Foram a Lisboa e a Nova Iorque", "Fúrun a Lisboua i a Nuoba Iorque"),
+    ("Fomos a Lisboa ou a Rio de Janeiro", "Fumos a Lisboua ó a Riu de Janeiro"),
 ])
 def test_a_second_place_after_e_keeps_a(pt, mirandese):
     # Convenção p. 24 and Vasconcellos 1901, vol. 2 p. 334: a before a place after a verb of motion. Inference, no
@@ -285,6 +288,9 @@ def test_a_second_place_after_e_keeps_a(pt, mirandese):
     ("Fomos a Lisboa e a Maria", "Fumos a Lisboua i la Marie"),
     ("Ela foi a Lisboa e a Joana ficou", "Eilha fui a Lisboua i la Joana quedou"),
     ("A Lisboa vai crescer", "La Lisboua bai crecer"),
+    ("Vi a Lisboa e a São Paulo", "Bi la Lisboua i la São Paulo"),
+    ("Foram a Lisboa. Vi a Nova Iorque e a São Paulo", "Fúrun a Lisboua. Bi la Nuoba Iorque i la São Paulo"),
+    ("Fomos a Lisboa e a Maria José", "Fumos a Lisboua i la Marie José"),
     ("Fomos a Lisboa e a Madeira", "Fumos a Lisboua i la Madeira"),   # RTP Ensina: «als Açores i a la Madeira»
     ("Foram a Lisboa. Vi a Lisboa e a Porto", "Fúrun a Lisboua. Bi la Lisboua i la Porto"),
     ("Foram a Lisboa; amo a Braga e a Porto", "Fúrun a Lisboua; amo la Braga i la Porto"),

@@ -560,6 +560,9 @@ def translate(text: str) -> str:
             place = _place_name(tokens, nxt)
             if low == "a" and motion and place in PLACES and _place_ends(tokens, nxt, purpose=_city(place)):
                 continue
+            # Fomos a Lisboa e a Nova Iorque: a second place after the conjunction takes the same preposition.
+            if low == "a" and place in PLACES and _after_place_a(tokens, i) and _place_ends(tokens, nxt, purpose=True):
+                continue
             # Santa Tecla: after a verb of motion a name of a saint that ends the phrase is a place, in the list or not.
             # A word after it (vai a Santa Teresa falar) shows a subject. Nova Era is a place only in the list.
             if low == "a" and motion and tokens[nxt].lower() in SAINT and _place_ends(tokens, nxt):
@@ -769,7 +772,7 @@ def _preposition(tokens, i, nxt):
         if MOTION_OR_SER.fullmatch(before) and _city(place) and _place_ends(tokens, nxt, purpose=True):
             return True
     # Fomos a Lisboa e a Porto: a second place after the conjunction takes the same preposition.
-    if name[:1].isupper() and name in PLACES and _after_place_a(tokens, i) and _place_ends(tokens, nxt, purpose=True):
+    if name[:1].isupper() and _place_name(tokens, nxt) in PLACES and _after_place_a(tokens, i) and _place_ends(tokens, nxt, purpose=True):
         return True
     w = name.lower()
     return w in PREP_A_BEFORE or (bool(INFINITIVE.search(w)) and w not in NOUN_IN_R)
