@@ -334,7 +334,13 @@ def test_a_stays_the_article_when_the_name_is_not_a_place(pt, start):
     ("A capital foi a Luz.", "La capital fui la Lhuç."),
     ("Foi a Paris de comboio.", "Fui a Paris de camboio."),
     ("foram a Primeira Guerra Mundial", "fúrun la Purmeira Guerra Mundial"),
-    ("vai a Santa Teresa falar", "bai la Santa Teresa falar"),
+    ("vai a Santa Eulália falar", "bai la Santa Eulália falar"),   # saint name, not in the place list
+    ("vai a Santa Teresa falar", "bai a Santa Teresa falar"),   # Santa Teresa is in the place list
+    ("Foram a São Paulo ver o mar", "Fúrun a São Paulo ber l mar"),   # saint name, in the place list
+    ("Foram a São Francisco ver o mar.", "Fúrun a São Francisco ber l mar."),
+    ("Foram a São Paulo, ver o mar", "Fúrun a São Paulo, ber l mar"),
+    ("Foram a São Paulo que viram o mar", "Fúrun la São Paulo que bíran l mar"),
+    ("Foram a São Paulo porque queriam ver o mar", "Fúrun a São Paulo porque querien ber l mar"),
     ("vai a Santa Tecla", "bai a Santa Tecla"),
     ("chegou a Nova Rainha.", "chegou la Nuoba Reina."),   # not in the place list
     ("chegou a Nova Iorque.", "chegou a Nuoba Iorque."),   # in the place list
