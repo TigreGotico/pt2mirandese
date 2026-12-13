@@ -430,7 +430,9 @@ NOUN_GENDER = {"fin": "f", "árble": "m", "arble": "m", "nariç": "f", "narizes"
 # A noun that the speaker uses in the plural after an article: o nariz > las narizes.
 PLURAL_AFTER_ARTICLE = {"nariç": "narizes"}
 # A noun with no gender ending in Portuguese (ônibus) takes the gender of its Mirandese noun when a source gives it.
-# carreira: Sendim grammar, preguntas.md l. 352, "ambas las carreiras".
+# carreira, the bus: La Fala Screbida (ALCM 2024), La spalda: "I toca, la carreira a çpejar garotos a bozear";
+# Froles Mirandesas, Cuontas andrento outras cuontas: "la carreira apuis de çcarregar bagaiges i passageiros ne l Porto".
+# Sendim grammar, preguntas.md l. 352, "ambas las carreiras", supports the gender.
 SOURCED_GENDER = {"carreira": "f"}
 
 
@@ -445,7 +447,12 @@ def _gender(w: str, plural: bool):
 # The forms of an article and of a contraction that ends in one, by gender and number: (m, f, m plural, f plural).
 ARTICLE_FORMS = [("l", "la", "ls", "las"), ("pul", "pula", "puls", "pulas"), ("cul", "cula", "culs", "culas"),
                  ("ne l", "na", "ne ls", "nas"), ("al", "a la", "als", "a las")]
-ARTICLE_FORM = {form: (forms, n) for forms in ARTICLE_FORMS for n, form in enumerate(forms)}
+# The other determiners take the gender of a noun with a sourced gender only: the corpus keeps the Portuguese gender
+# at the lexicon nouns of the other gender (un solo). Sendim grammar: artigo.md l. 289-291, pornomes.md l. 501-502.
+OTHER_DETERMINERS = [("un", "ua", "uns", "uas"), ("dun", "dua", "duns", "duas"), ("nun", "nua", "nuns", "nuas"),
+                     ("este", "esta", "estes", "estas"), ("esse", "essa", "esses", "essas")]
+ARTICLE_FORM = {form: (forms, n) for forms in ARTICLE_FORMS + OTHER_DETERMINERS for n, form in enumerate(forms)}
+OTHER_FORM = {form for forms in OTHER_DETERMINERS for form in forms}
 
 
 def _retag(form: str, gender: str, plural: bool) -> str:
@@ -465,6 +472,13 @@ def _article_form(form: str):
     return ARTICLE_FORM[last][1] >= 2
 
 
+def _not_a_noun(tokens, i):
+    """A name (o Ônibus Espacial is l Carreira Spacial in the corpus), a noun followed by espacial (l baibén), or a
+    word that is no noun (o de uma)."""
+    return (tokens[i][:1].isupper() or tokens[i].lower() in ("de", "em")
+            or tokens[i + 2:i + 3] in (["espacial"], ["Espacial"], ["espaciais"], ["Espaciais"]))
+
+
 def _article_gender(tokens, out, words):
     for n, i in enumerate(words[:-1]):
         # com o writes cul and blanks the article, so the noun is the next word that has output.
@@ -474,19 +488,22 @@ def _article_gender(tokens, out, words):
         if plural is None or nxt is None or any(out[k].strip() for k in range(i + 1, nxt)):
             continue
         noun = out[nxt].lower()
+        if form.rpartition(" ")[2] in OTHER_FORM and not (noun in SOURCED_GENDER or noun[:-1] in SOURCED_GENDER):
+            continue
         if noun in PLURAL_AFTER_ARTICLE:
             out[nxt] = _case(out[nxt], PLURAL_AFTER_ARTICLE[noun])
             noun, plural = PLURAL_AFTER_ARTICLE[noun], True
+        # A sourced noun after a plural determiner: ônibus is also the Portuguese plural, so the noun gets the -s.
+        if (plural and noun in SOURCED_GENDER and not _not_a_noun(tokens, nxt)):
+            out[nxt] = _case(out[nxt], noun + "s")
+            noun = noun + "s"
+        sourced = SOURCED_GENDER.get(noun[:-1] if plural else noun) == "f" and not _not_a_noun(tokens, nxt)
         stems = (noun, noun[:-1], noun[:-2]) if plural else (noun,)
         gender = next((NOUN_GENDER[w] for w in stems if w in NOUN_GENDER), None)
         if not gender:
             source = _gender(tokens[nxt].lower(), plural)
-            # After o a noun with no gender ending is masculine, unless it is a name (o Ônibus Espacial is
-            # l Carreira Spacial in the corpus), is followed by espacial (l baibén), or is not a noun (o de uma).
-            word = tokens[nxt].lower()
-            if (not source and ARTICLE_FORM[form.rpartition(" ")[2]][1] % 2 == 0 and not tokens[nxt][:1].isupper()
-                    and word not in ("de", "em") and tokens[nxt + 2:nxt + 3] != ["espacial"] and tokens[nxt + 2:nxt + 3] != ["Espacial"]
-                    and SOURCED_GENDER.get(noun[:-1] if plural else noun) == "f"):
+            # After a determiner a noun with no gender ending is masculine when it has the sourced feminine gender.
+            if not source and sourced:
                 source = "m"
             target = _gender(noun, plural)
             if not (source and target and source != target):
