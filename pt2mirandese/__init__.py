@@ -709,7 +709,7 @@ def _after_place_a(tokens, i):
             return False
         if word[:1].isupper() and _motion_place_at(tokens, words, end):
             return True
-        if INFINITIVE.search(word.lower()) and word.lower() not in NOUN_IN_R and _motion_place_at(tokens, words, end - 1):
+        if INFINITIVE.search(word.lower()) and word.lower() not in NOUN_IN_R and tokens[words[end - 1]][:1].isupper() and WORD.fullmatch(tokens[words[end - 1]]) and _motion_place_at(tokens, words, end - 1):
             return True
     return False
 

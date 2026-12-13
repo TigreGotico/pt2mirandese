@@ -289,6 +289,8 @@ def test_a_second_place_after_e_keeps_a(pt, mirandese):
     ("Foram a Lisboa. Vi a Lisboa e a Porto", "Fúrun a Lisboua. Bi la Lisboua i la Porto"),
     ("Foram a Lisboa; amo a Braga e a Porto", "Fúrun a Lisboua; amo la Braga i la Porto"),
     ("Foram a Lisboa porque amam a Lisboa e a Porto", "Fúrun a Lisboua porque aman la Lisboua i la Porto"),
+    ("Foi a Lisboa. Comer a Braga e a Porto", "Fui a Lisboua. Comer la Braga i la Porto"),
+    ("Foram a Lisboa, ver o mar e a Porto", "Fúrun a Lisboua, ber l mar i la Porto"),
 ])
 def test_a_second_name_keeps_the_article_without_a_motion_place(pt, mirandese):
     assert translate(pt) == mirandese
