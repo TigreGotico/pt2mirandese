@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1a1](https://github.com/TigreGotico/pt2mirandese/tree/0.3.1a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.0a1...0.3.1a1)
+
+**Merged pull requests:**
+
+- fix: a before a place name stays a when words follow [\#94](https://github.com/TigreGotico/pt2mirandese/pull/94) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.3.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.5a2...0.3.0a1)
