@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.4a1](https://github.com/TigreGotico/pt2mirandese/tree/0.3.4a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.3a1...0.3.4a1)
+
+**Merged pull requests:**
+
+- fix: a second place of several words keeps the preposition a [\#100](https://github.com/TigreGotico/pt2mirandese/pull/100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.3a1](https://github.com/TigreGotico/pt2mirandese/tree/0.3.3a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.2a1...0.3.3a1)
