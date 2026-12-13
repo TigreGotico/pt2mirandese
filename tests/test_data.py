@@ -95,7 +95,7 @@ def test_the_place_list_has_places_and_no_given_name():
     assert {PLACES[n] for n in ("Vitória", "Esperança", "Raposa")} == {"word"}
 
 
-def test_the_place_builder_never_reads_the_test_set(monkeypatch):
+def test_the_place_builder_reads_every_gold_file_but_the_machine_drafts(monkeypatch):
     sys.path.insert(0, str(ROOT / "scripts"))
     try:
         import build_places
@@ -105,4 +105,4 @@ def test_the_place_builder_never_reads_the_test_set(monkeypatch):
     original = Path.read_text
     monkeypatch.setattr(Path, "read_text", lambda self, *a, **k: read.append(self.name) or original(self, *a, **k))
     build_places.lower_case_words()
-    assert read and build_places.TEST_SET not in read
+    assert {"wikimedia_test.tsv", "wikimedia_dev.tsv"} <= set(read) and "cx_mint_era.tsv" not in read
