@@ -395,10 +395,12 @@ def test_sourced_words(pt, mwl):
 
 
 @pytest.mark.parametrize("pt, mwl", [
-    # The article takes the gender of the Mirandese noun when the Portuguese noun shows none by its ending.
-    ("Perdi o ônibus e o celular.", "Perdi la carreira i l telemoble."),  # la carreira: wikimedia_train w00640; l telemoble: wikipedia_backtranslated u39217
-    ("Perdi o autocarro e o telemóvel.", "Perdi la carreira i l telemoble."),
-    ("Os times perderam.", "Las eiquipas perdírun."),                      # las eiquipas: wikipedia_backtranslated u09351
+    # The article takes the gender of a Mirandese noun with a sourced gender when the Portuguese noun shows none.
+    # la carreira: Sendim grammar, preguntas.md l. 352, "ambas las carreiras".
+    ("Perdi o ônibus.", "Perdi la carreira."),
+    ("Perdi o autocarro.", "Perdi la carreira."),
+    ("Vi o ônibus espacial.", "Bi l carreira spacial."),                  # l baibén in the corpus: stays masculine
+    ("o vermelho-carne", "l burmeilho-chicha"),                           # the head of a compound decides
 ])
-def test_article_follows_the_mirandese_noun_gender(pt, mwl):
+def test_article_follows_the_sourced_mirandese_noun_gender(pt, mwl):
     assert translate(pt) == mwl

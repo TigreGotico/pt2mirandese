@@ -429,7 +429,10 @@ ENDING_GENDER = {"o": "m", "a": "f"}
 NOUN_GENDER = {"fin": "f", "árble": "m", "arble": "m", "nariç": "f", "narizes": "f", "calor": "f", "quelor": "m", "delor": "m"}
 # A noun that the speaker uses in the plural after an article: o nariz > las narizes.
 PLURAL_AFTER_ARTICLE = {"nariç": "narizes"}
-ACCENTED_END = tuple("áàâãéêíóôõú")
+# A noun with no gender ending in Portuguese (ônibus) takes the gender of its Mirandese noun when a source gives it.
+# The head of a hyphenated compound decides.
+# carreira: Sendim grammar, preguntas.md l. 352, "ambas las carreiras".
+SOURCED_GENDER = {"carreira": "f"}
 
 
 def _gender(w: str, plural: bool):
@@ -479,11 +482,13 @@ def _article_gender(tokens, out, words):
         gender = next((NOUN_GENDER[w] for w in stems if w in NOUN_GENDER), None)
         if not gender:
             source = _gender(tokens[nxt].lower(), plural)
-            # No gender ending (ônibus, time) after o: masculine. Not after a, which is also a preposition; not a
-            # name (o Ônibus Espacial is l Carreira Spacial in the corpus); not -ã, which the lexicon makes -ana.
+            # After o a noun with no gender ending is masculine, unless it is a name (o Ônibus Espacial is
+            # l Carreira Spacial in the corpus), is followed by espacial (l baibén), or is not a noun (o de uma).
             word = tokens[nxt].lower()
-            if (not source and ARTICLE_FORM[form.rpartition(" ")[2]][1] % 2 == 0 and word not in ("de", "em")
-                    and not tokens[nxt][:1].isupper() and not word.rstrip("s" * plural).endswith(ACCENTED_END)):
+            head = noun.split("-")[0]
+            if (not source and ARTICLE_FORM[form.rpartition(" ")[2]][1] % 2 == 0 and not tokens[nxt][:1].isupper()
+                    and word not in ("de", "em") and tokens[nxt + 2:nxt + 3] != ["espacial"] and tokens[nxt + 2:nxt + 3] != ["Espacial"]
+                    and SOURCED_GENDER.get(head[:-1] if plural else head) == "f"):
                 source = "m"
             target = _gender(noun, plural)
             if not (source and target and source != target):
