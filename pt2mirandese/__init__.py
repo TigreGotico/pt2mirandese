@@ -406,9 +406,15 @@ def _case(src: str, out: str) -> str:
     return out
 
 
-# A slot, a URL, an e-mail address, a handle or tag, a word, a space or one other character. All but the word stay
-# as they are.
-TOKEN = re.compile(r"\{[^}]*\}|https?://\S+|(?<!\w)[@#]\w{2,}(?:[.-]\w+)*|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w-]{2,}(?:\.[\w-]+)*\.[a-z]{2,}/\S*"
+# A slot, a URL, an IP address, a file path, an e-mail address, a handle or tag, a word, a space or one other character.
+# All but the word stay as they are. An address or a path ends on a character that is not punctuation, so the sentence
+# punctuation after it stays outside. A POSIX path has two segments at least, so e/ou and 10/12/2024 are not paths.
+_END = r"[^\s.,;:!?)\]}'\"»…]"
+TOKEN = re.compile(r"\{[^}]*\}|https?://\S+"
+                   rf"|(?<![\w.])\d{{1,3}}(?:\.\d{{1,3}}){{3}}(?::\d+)?(?:/\S*{_END})?"  # IP[:port][/path]
+                   rf"|(?<![\w/.:-])/[\w.~+-]*[\w~+-](?:/[\w.~+-]*[\w~+-])+/?"  # POSIX absolute path
+                   rf"|(?<!\w)[A-Za-z]:\\\S*{_END}"  # Windows path
+                   r"|(?<!\w)[@#]\w{2,}(?:[.-]\w+)*|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[\w-]{2,}(?:\.[\w-]+)*\.[a-z]{2,}/\S*"
                    r"|www\.\S+|[^\W\d_]+(?:-[^\W\d_]+)*|\s+|.", re.UNICODE)
 WORD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*", re.UNICODE)
 ROMAN = re.compile(r"[IVXLCDM]+")
