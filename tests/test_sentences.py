@@ -450,3 +450,10 @@ def test_aquilo_que_is_al_que(pt, mwl):
     # Sendim grammar, preguntas: "dá toda la rezon al que dizes", "Algo aparecido al que se passou"; La Fala
     # Screbida (ALCM 2024): "cun bós i al que calhaba"; Convenção p. 24: a + l > al.
     assert translate(pt) == mwl
+
+
+def test_ate_stays_ate_for_until_and_even():
+    # Convenção p. 24 lists até/ anté. La Fala Screbida: até 16, anté 5; Sendim, Preguntas: até 34, anté 1.
+    assert translate("Fui até Lisboa.") == "Fui até Lisboua."
+    assert translate("Ele ficou até tarde.") == "El quedou até tarde."
+    assert translate("Até o presidente veio.") == "Até l persidente bieno."
