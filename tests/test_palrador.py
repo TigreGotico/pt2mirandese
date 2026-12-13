@@ -28,7 +28,7 @@ def test_the_page_holds_the_table_and_the_hash_of_the_result_file():
 
 def test_the_page_states_the_limits_of_the_comparison():
     assert "L Palrador was called with its default variety, at 1 request per second." in PAGE
-    assert "reference of `wikimedia_test.tsv` is machine-translated" in PAGE
+    assert "reference of `wikimedia_test.tsv` holds translations that editors made with Content Translation" in PAGE
     tatoeba = RESULT["sets"]["tatoeba"]
     assert tatoeba["palrador"]["chrf2"] > tatoeba["pt2mirandese"]["chrf2"]
     assert "On this set L Palrador scores higher" in PAGE

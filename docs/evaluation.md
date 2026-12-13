@@ -95,7 +95,7 @@ The test split and the Wikipedia files that the list learns from hold text of th
 
 ## Other systems
 
-Two other Portuguese to Mirandese systems exist. MADLAD-400 3B (Google, Apache-2.0) is the model that MinT, the Wikimedia translation service, serves for this pair. [tradutor_pertues_mirandes](https://github.com/guillaumeperes/tradutor_pertues_mirandes) is a rule-based translator in JavaScript, with no licence file. Apertium has no Mirandese pair. This page compares pt2mirandese with MADLAD only. `scripts/baselines.py` runs the CTranslate2 build `santhosh/madlad400-3b-ct2` on the CPU in int8, with greedy decoding, and writes `bench/madlad/`.
+Three other Portuguese to Mirandese systems exist. MADLAD-400 3B (Google, Apache-2.0) is the model that MinT, the Wikimedia translation service, serves for this pair. [tradutor_pertues_mirandes](https://github.com/guillaumeperes/tradutor_pertues_mirandes) is a rule-based translator in JavaScript, with no licence file. L Palrador is a rule-based translator by Sendim em Linha, scored below. Apertium has no Mirandese pair. This page compares pt2mirandese with MADLAD and with L Palrador. `scripts/baselines.py` runs the CTranslate2 build `santhosh/madlad400-3b-ct2` on the CPU in int8, with greedy decoding, and writes `bench/madlad/`.
 
 ![chrF2 of MADLAD against the full system: the full system is ahead on every set, by 5.7 to 40.2 points; on convencao.tsv MADLAD scores 55.9 and the full system 96.1.](img/madlad.png)
 
@@ -134,9 +134,9 @@ uv run --with sacrebleu --with-editable . python scripts/compare_palrador.py --r
 
 Read the table with these limits in mind:
 
-- The reference of `wikimedia_test.tsv` is machine-translated, and pt2mirandese learned its word lists from that corpus. This favours pt2mirandese.
+- The reference of `wikimedia_test.tsv` holds translations that editors made with Content Translation. pt2mirandese learned its word lists from the same corpus. This favours pt2mirandese.
 - `tatoeba.tsv` holds sentences that contributors wrote. On this set L Palrador scores higher than pt2mirandese, on chrF2 and on exact matches.
-- `convencao.tsv` holds the examples of the Convenção Ortográfica, and `data/convencao.tsv` gives pt2mirandese a word list from the same examples. This favours pt2mirandese too.
+- `convencao.tsv` holds the examples of the Convenção Ortográfica, and `pt2mirandese/data/convencao.tsv` gives pt2mirandese a word list from the same examples. This favours pt2mirandese too.
 - `tatoeba.tsv` has only 35 rows, so its scores change by several points with a few sentences.
 
 ---
