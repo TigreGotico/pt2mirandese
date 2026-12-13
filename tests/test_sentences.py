@@ -396,7 +396,9 @@ def test_sourced_words(pt, mwl):
 
 @pytest.mark.parametrize("pt, mwl", [
     # The article takes the gender of a Mirandese noun with a sourced gender when the Portuguese noun shows none.
-    # la carreira: Sendim grammar, preguntas.md l. 352, "ambas las carreiras".
+    # la carreira, the bus: La Fala Screbida (ALCM 2024), alcm2024_la_fala_screbida_aemd.html, La spalda, "I toca, la
+    # carreira a çpejar garotos a bozear"; t2s_frolesmirandesas_cuontas-andrento-outras-cuontas-modos.html, "la
+    # carreira apuis de çcarregar bagaiges i passageiros ne l Porto"; Sendim grammar, preguntas.md l. 352.
     ("Perdi o ônibus.", "Perdi la carreira."),
     ("Perdi o autocarro.", "Perdi la carreira."),                         # guard: the -o ending already decides
     ("Vi o ônibus espacial.", "Bi l carreira spacial."),                  # l baibén in the corpus: stays masculine
@@ -407,9 +409,9 @@ def test_article_follows_the_sourced_mirandese_noun_gender(pt, mwl):
 
 @pytest.mark.parametrize("pt, mwl", [
     # The plural, the indefinite article and the demonstratives follow the sourced noun gender too. Sources in
-    # Papers/Languages/Iberian/Mirandese/sendim_gramatica/: las carreiras, preguntas.md l. 352; the indefinite
-    # article, un uns / ua uas, artigo.md l. 289-291; este estes / esta estas, pornomes.md l. 501-502, and
-    # "esta panadeira", abc.md l. 580.
+    # Papers/Languages/Iberian/Mirandese/: la carreira (the bus) is feminine in the two texts cited above; las carreiras,
+    # sendim_gramatica/preguntas.md l. 352; the indefinite article, un uns / ua uas, sendim_gramatica/artigo.md
+    # l. 289-291; este estes / esta estas, sendim_gramatica/pornomes.md l. 501-502, and "esta panadeira", abc.md l. 580.
     ("Perdi os ônibus.", "Perdi las carreiras."),                         # ônibus is also the Portuguese plural
     ("Perdi um ônibus.", "Perdi ua carreira."),
     ("Perdi uns ônibus.", "Perdi uas carreiras."),

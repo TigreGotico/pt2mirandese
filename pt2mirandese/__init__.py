@@ -430,7 +430,9 @@ NOUN_GENDER = {"fin": "f", "árble": "m", "arble": "m", "nariç": "f", "narizes"
 # A noun that the speaker uses in the plural after an article: o nariz > las narizes.
 PLURAL_AFTER_ARTICLE = {"nariç": "narizes"}
 # A noun with no gender ending in Portuguese (ônibus) takes the gender of its Mirandese noun when a source gives it.
-# carreira: Sendim grammar, preguntas.md l. 352, "ambas las carreiras".
+# carreira, the bus: La Fala Screbida (ALCM 2024), La spalda: "I toca, la carreira a çpejar garotos a bozear";
+# Froles Mirandesas, Cuontas andrento outras cuontas: "la carreira apuis de çcarregar bagaiges i passageiros ne l Porto".
+# Sendim grammar, preguntas.md l. 352, "ambas las carreiras", supports the gender.
 SOURCED_GENDER = {"carreira": "f"}
 
 
