@@ -565,6 +565,12 @@ def translate(text: str) -> str:
             if not out[i]:
                 out[i + 1] = ""
             continue
+        # àquilo que is al que: the grammar, preguntas (dá toda la rezon al que dizes), and the corpus.
+        if low == "àquilo" and nxt == i + 2 and tokens[nxt].lower() == "que":
+            out[i] = _case(tokens[i], "al que")
+            out[i + 1] = out[nxt] = ""
+            skip.add(nxt)
+            continue
         if low in ARTICLE_AFTER and nxt == i + 2 and tokens[nxt].lower() in ARTICLE_AFTER[low]:
             out[i] = _case(tokens[i], ARTICLE_AFTER[low][tokens[nxt].lower()])
             out[i + 1] = out[nxt] = ""

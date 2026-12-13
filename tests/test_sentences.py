@@ -434,7 +434,19 @@ def test_determiners_follow_the_sourced_mirandese_noun_gender(pt, mwl):
     ("Chegou àquilo.", "Chegou a aquilho."),
 ])
 def test_a_plus_demonstrative_stays_apart(pt, mwl):
-    # Sendim grammar, pornomes 3.1-3.3: only de and an/ne fuse with a demonstrative (daquel, naquel); every other
-    # preposition is written apart. Convenção p. 24: a fuses only with the masculine article. The pronoun forms
-    # aquel, aqueilha, aqueilhes, aqueilhas, aquilho are in CLOSED.
+    # Vasconcellos, Estudos II (1901), note to v. 185, printed p. 307: "Como em mirandês não se faz crase de a + a
+    # (vid. Grammatica, § 38), o ms. tem a quel = a (a)quel"; Philologia I (1900) §38, printed p. 210.
+    # Sendim grammar, preguntas: "solo stou a respunder a aqueilhes casos de que falei arriba". Pornomes 3.1-3.3:
+    # only de and an/ne fuse with a demonstrative (daquel, naquel). The singular and neuter spellings follow the
+    # attested plural pattern.
+    assert translate(pt) == mwl
+
+
+@pytest.mark.parametrize("pt, mwl", [
+    ("Dá razão àquilo que dizes.", "Dá rezon al que dizes."),
+    ("Àquilo que disse não respondeu.", "Al que dixo nun respundiu."),
+])
+def test_aquilo_que_is_al_que(pt, mwl):
+    # Sendim grammar, preguntas: "dá toda la rezon al que dizes", "Algo aparecido al que se passou"; La Fala
+    # Screbida (ALCM 2024): "cun bós i al que calhaba"; Convenção p. 24: a + l > al.
     assert translate(pt) == mwl
