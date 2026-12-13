@@ -403,3 +403,22 @@ def test_sourced_words(pt, mwl):
 ])
 def test_article_follows_the_sourced_mirandese_noun_gender(pt, mwl):
     assert translate(pt) == mwl
+
+
+@pytest.mark.parametrize("pt, mwl", [
+    # The plural, the indefinite article and the demonstratives follow the sourced noun gender too. Sources in
+    # Papers/Languages/Iberian/Mirandese/sendim_gramatica/: las carreiras, preguntas.md l. 352; the indefinite
+    # article, un uns / ua uas, artigo.md l. 289-291; este estes / esta estas, pornomes.md l. 501-502, and
+    # "esta panadeira", abc.md l. 580.
+    ("Perdi os ônibus.", "Perdi las carreiras."),                         # ônibus is also the Portuguese plural
+    ("Perdi um ônibus.", "Perdi ua carreira."),
+    ("Perdi uns ônibus.", "Perdi uas carreiras."),
+    ("Perdi este ônibus.", "Perdi esta carreira."),
+    ("Perdi estes ônibus.", "Perdi estas carreiras."),
+    ("Perdi um autocarro.", "Perdi ua carreira."),                        # the -o ending decides the Portuguese gender
+    ("Perdi o livro.", "Perdi l lhibro."),                                # guard: the gender does not change
+    ("Vi um ônibus espacial.", "Bi un carreira spacial."),                # l baibén in the corpus: stays masculine
+    ("Vi um Ônibus.", "Bi un Carreira."),                                 # guard: a name stays masculine
+])
+def test_determiners_follow_the_sourced_mirandese_noun_gender(pt, mwl):
+    assert translate(pt) == mwl
