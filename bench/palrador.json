@@ -5,7 +5,7 @@
    "rows_in": 1489,
    "rows": 1489,
    "pt2mirandese": {
-    "exact": 0.363,
+    "exact": 0.369,
     "chrf2": 94.7
    },
    "palrador": {
@@ -18,7 +18,7 @@
    "rows": 35,
    "pt2mirandese": {
     "exact": 0.486,
-    "chrf2": 63.8
+    "chrf2": 64.3
    },
    "palrador": {
     "exact": 0.8,

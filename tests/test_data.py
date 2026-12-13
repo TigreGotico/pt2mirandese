@@ -106,3 +106,58 @@ def test_the_place_builder_reads_every_gold_file_but_the_machine_drafts(monkeypa
     monkeypatch.setattr(Path, "read_text", lambda self, *a, **k: read.append(self.name) or original(self, *a, **k))
     build_places.lower_case_words()
     assert {"wikimedia_test.tsv", "wikimedia_dev.tsv"} <= set(read) and "cx_mint_era.tsv" not in read
+
+
+def build_from(tree, **files):
+    """Run the builder on synthetic gold files, written as `name -> [(pt, mwl)]` under the copy's tree."""
+    root, env = tree
+    (root / "synthetic").mkdir()
+    paths = []
+    for name, rows in files.items():
+        path = root / "synthetic" / name
+        path.write_text("id\tpt\tmwl\n" + "".join(f"{i}\t{pt}\t{mwl}\n" for i, (pt, mwl) in enumerate(rows)),
+                        encoding="utf-8")
+        paths.append(str(path))
+    run = subprocess.run([sys.executable, str(root / "scripts" / "learn_lexicon.py"), *paths],
+                         capture_output=True, text=True, env=env, cwd=root)
+    return run, root / "pt2mirandese" / "data" / "lexicon.tsv"
+
+
+def test_a_native_form_that_occurs_twice_beats_a_wikipedia_form_that_occurs_five_times(tree):
+    # barco is in the rules as barco. Tatoeba (weight 3) writes naibe twice: 6. Wikipedia (weight 1) writes batel
+    # five times: 5.
+    native = [(f"vi o barco {n}", f"bi l naibe {n}") for n in ("ana", "rui")]
+    wiki = [(f"vi o barco {n}", f"bi l batel {n}") for n in ("eva", "ivo", "ugo", "ema", "ari")]
+    run, lexicon = build_from(tree, **{"tatoeba.tsv": native, "wikimedia_train.tsv": wiki})
+    assert run.returncode == 0, run.stderr
+    entries = {r["pt"]: r for r in load(lexicon)}
+    assert (entries["barco"]["mwl"], entries["barco"]["count"], entries["barco"]["total"]) == ("naibe", "6", "11")
+
+
+def test_a_pair_in_two_files_counts_once_at_the_higher_weight(tree):
+    pairs = [(f"vi o barco {n}", f"bi l naibe {n}") for n in ("ana", "rui")]
+    run, lexicon = build_from(tree, **{"tatoeba.tsv": pairs, "wikimedia_train.tsv": pairs})
+    assert run.returncode == 0, run.stderr
+    entries = {r["pt"]: r for r in load(lexicon)}
+    assert (entries["barco"]["mwl"], entries["barco"]["count"], entries["barco"]["total"]) == ("naibe", "6", "6")
+
+
+def test_a_form_that_occurs_once_does_not_enter_the_list_whatever_its_weight(tree):
+    run, lexicon = build_from(tree, **{"tatoeba.tsv": [("vi o barco ana", "bi l naibe ana")]})
+    assert run.returncode == 0, run.stderr
+    assert "barco" not in {r["pt"] for r in load(lexicon)}
+
+
+def test_a_heavy_form_that_occurs_once_does_not_beat_a_form_that_occurs_twice(tree):
+    native = [("vi o barco ana", "bi l naibe ana")]
+    wiki = [(f"vi o barco {n}", f"bi l batel {n}") for n in ("eva", "ivo")]
+    run, lexicon = build_from(tree, **{"tatoeba.tsv": native, "wikimedia_train.tsv": wiki})
+    assert run.returncode == 0, run.stderr
+    entries = {r["pt"]: r for r in load(lexicon)}
+    assert (entries["barco"]["mwl"], entries["barco"]["count"], entries["barco"]["total"]) == ("batel", "2", "5")
+
+
+def test_a_gold_file_without_a_weight_stops_the_builder(tree):
+    run, _ = build_from(tree, **{"mystery.tsv": [("vi o barco", "bi l naibe")]})
+    assert run.returncode != 0
+    assert "mystery.tsv" in run.stderr
