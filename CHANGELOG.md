@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.3a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.2a1...0.2.3a1)
+
+**Merged pull requests:**
+
+- fix: determiners follow the sourced gender of the Mirandese noun [\#84](https://github.com/TigreGotico/pt2mirandese/pull/84) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.2.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.2.2a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.2.1a2...0.2.2a1)
