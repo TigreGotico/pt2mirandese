@@ -558,7 +558,7 @@ def translate(text: str) -> str:
             motion = MOTION.fullmatch(next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower())
             # A name in the place list after a verb of motion is a place: chegou a Nova Iorque, foram a Lisboa.
             place = _place_name(tokens, nxt)
-            if low == "a" and motion and place in PLACES and _place_ends(tokens, nxt, purpose=_city(place) and tokens[nxt].lower() not in SAINT):
+            if low == "a" and motion and place in PLACES and _place_ends(tokens, nxt, purpose=_city(place)):
                 continue
             # Santa Tecla: after a verb of motion a name of a saint that ends the phrase is a place, in the list or not.
             # A word after it (vai a Santa Teresa falar) shows a subject. Nova Era is a place only in the list.
@@ -766,7 +766,7 @@ def _preposition(tokens, i, nxt):
         if name.lower() not in COMMON and MOTION.fullmatch(before) and _place_ends(tokens, nxt):
             return True
         place = _place_name(tokens, nxt)
-        if MOTION_OR_SER.fullmatch(before) and _city(place) and _place_ends(tokens, nxt, purpose=name.lower() not in SAINT):
+        if MOTION_OR_SER.fullmatch(before) and _city(place) and _place_ends(tokens, nxt, purpose=True):
             return True
     # Fomos a Lisboa e a Porto: a second place after the conjunction takes the same preposition.
     if name[:1].isupper() and name in PLACES and _after_place_a(tokens, i) and _place_ends(tokens, nxt, purpose=True):
