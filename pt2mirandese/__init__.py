@@ -557,7 +557,8 @@ def translate(text: str) -> str:
                 continue
             motion = MOTION.fullmatch(next((t for t in reversed(tokens[:i]) if not t.isspace()), "").lower())
             # A name in the place list after a verb of motion is a place: chegou a Nova Iorque, foram a Lisboa.
-            if low == "a" and motion and _place_name(tokens, nxt) in PLACES and _place_ends(tokens, nxt):
+            place = _place_name(tokens, nxt)
+            if low == "a" and motion and place in PLACES and _place_ends(tokens, nxt, purpose=_city(place) and tokens[nxt].lower() not in SAINT):
                 continue
             # Santa Tecla: after a verb of motion a name of a saint that ends the phrase is a place, in the list or not.
             # A word after it (vai a Santa Teresa falar) shows a subject. Nova Era is a place only in the list.
@@ -695,8 +696,22 @@ def _plain_word(name):
     return any(w in COMMON for w in name.lower().split() if w not in NAME_CONNECTOR)
 
 
-def _place_ends(tokens, i):
-    """True when the name at i is a place: it ends the phrase or a lowercase word that is no subject follows."""
+def _after_place_a(tokens, i):
+    """True when the a at i follows e or ou and a place that a verb of motion governs: foram a Lisboa e a Porto."""
+    words = [k for k in range(i) if not tokens[k].isspace()]
+    if len(words) < 3 or tokens[words[-1]].lower() not in {"e", "ou"}:
+        return False
+    k = len(words) - 2
+    while k > 0 and (tokens[words[k - 1]][:1].isupper() or tokens[words[k - 1]].lower() in NAME_CONNECTOR):
+        k -= 1
+    name = _place_name(tokens, words[k])
+    before = tokens[words[k - 1]].lower() if k > 0 else ""
+    return k >= 2 and before == "a" and name in PLACES and bool(MOTION_OR_SER.fullmatch(tokens[words[k - 2]].lower()))
+
+
+def _place_ends(tokens, i, purpose=False):
+    """True when the name at i is a place: it ends the phrase or a lowercase word that is no subject follows.
+    With purpose, an infinitive after the name is a purpose clause (foram a Lisboa ver o mar), not a subject."""
     rest = [t for t in tokens[i + 1:] if not t.isspace()]
     # skip the rest of the name: capitalised words and a connector between two of them (Rio de Janeiro)
     j = 0
@@ -713,7 +728,7 @@ def _place_ends(tokens, i):
     w = nxt.lower()
     if w == "de" and rest[j + 1:j + 2] and rest[j + 1].lower() in TRANSPORT:
         return True
-    return w not in NOT_AFTER_PLACE and not (INFINITIVE.search(w) and w not in NOUN_IN_R)
+    return w not in NOT_AFTER_PLACE and (purpose or not (INFINITIVE.search(w) and w not in NOUN_IN_R))
 
 
 def _city(name):
@@ -735,8 +750,12 @@ def _preposition(tokens, i, nxt):
     if name[:1].isupper() and not name.isupper():
         if name.lower() not in COMMON and MOTION.fullmatch(before) and _place_ends(tokens, nxt):
             return True
-        if MOTION_OR_SER.fullmatch(before) and _city(_place_name(tokens, nxt)) and _place_ends(tokens, nxt):
+        place = _place_name(tokens, nxt)
+        if MOTION_OR_SER.fullmatch(before) and _city(place) and _place_ends(tokens, nxt, purpose=name.lower() not in SAINT):
             return True
+    # Fomos a Lisboa e a Porto: a second place after the conjunction takes the same preposition.
+    if name[:1].isupper() and name in PLACES and _after_place_a(tokens, i) and _place_ends(tokens, nxt, purpose=True):
+        return True
     w = name.lower()
     return w in PREP_A_BEFORE or (bool(INFINITIVE.search(w)) and w not in NOUN_IN_R)
 
