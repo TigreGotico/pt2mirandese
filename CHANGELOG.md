@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.5a2](https://github.com/TigreGotico/pt2mirandese/tree/0.3.5a2) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.5a1...0.3.5a2)
+
+**Merged pull requests:**
+
+- refactor: move the word tables to data files [\#104](https://github.com/TigreGotico/pt2mirandese/pull/104) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.5a1](https://github.com/TigreGotico/pt2mirandese/tree/0.3.5a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.4a1...0.3.5a1)
