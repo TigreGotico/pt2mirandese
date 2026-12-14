@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.4.2a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.4.1a2...0.4.2a1)
+
+**Merged pull requests:**
+
+- fix: keep a vowel-less acronym in a line of capitals [\#112](https://github.com/TigreGotico/pt2mirandese/pull/112) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.1a2](https://github.com/TigreGotico/pt2mirandese/tree/0.4.1a2) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.4.1a1...0.4.1a2)
@@ -380,7 +388,6 @@
 - feat: native speaker corrections, MADLAD baseline and browser demo [\#5](https://github.com/TigreGotico/pt2mirandese/pull/5) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat: add the Lhenguabase word list and clean the Tatoeba gold [\#3](https://github.com/TigreGotico/pt2mirandese/pull/3) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat: learn the word list from all parallel data and follow the Convenção [\#2](https://github.com/TigreGotico/pt2mirandese/pull/2) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- Configure Renovate [\#1](https://github.com/TigreGotico/pt2mirandese/pull/1) ([renovate[bot]](https://github.com/apps/renovate))
 
 
 
