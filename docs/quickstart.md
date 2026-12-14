@@ -1,7 +1,7 @@
 # Quickstart
 <!-- agent-hint
-covers: how to install pt2mirandese and call translate, word and rules
-source: pt2mirandese/__init__.py:translate, word, rules, main; pyproject.toml
+covers: how to install pt2mirandese and call translate, to_portuguese, word and rules
+source: pt2mirandese/__init__.py:translate, word, rules, main; pt2mirandese/reverse.py:to_portuguese; pyproject.toml
 generated: no
 verify: python3 -c "from pt2mirandese import translate as t; assert t('O livro do meu pai está na mesa.')=='L lhibro de l miu pai stá na mesa.'"
 see: how-it-works.md
@@ -26,6 +26,15 @@ from pt2mirandese import translate, word
 translate("Ela foi com o irmão para a escola e começou a escrever um poema.")
 # 'Eilha fui cul armano pa la scola i ampeçou a screbir un poema.'
 word("história")   # 'stória'
+```
+
+`to_portuguese` goes the other way. It takes one Mirandese sentence or line and keeps a word that no word list holds:
+
+```python
+from pt2mirandese.reverse import to_portuguese
+
+to_portuguese("L lhibro de l miu pai stá na mesa.")
+# 'O livro do meu pai está na mesa.'
 ```
 
 ## Steps

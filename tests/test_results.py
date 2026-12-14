@@ -22,8 +22,8 @@ FAST = evaluate.SETS[:4]
 
 def test_the_result_file_has_every_set_and_system():
     assert tuple(RESULTS) == evaluate.SETS
-    systems = ["copy", "full", "madlad", "rows", "rules"]
-    assert [sorted(r) for r in RESULTS.values()] == [systems] * 4 + [["copy", "full", "rows", "rules"]]
+    systems = ["copy", "full", "madlad", "reverse", "reverse_copy", "rows", "rules"]
+    assert [sorted(r) for r in RESULTS.values()] == [systems] * 4 + [["copy", "full", "reverse", "reverse_copy", "rows", "rules"]]
 
 
 def test_a_fresh_run_gives_the_result_file():
@@ -43,9 +43,10 @@ def test_a_fresh_run_gives_the_wikipedia_mined_row():
     assert json.loads(out) == {"wikipedia_mined.tsv": RESULTS["wikipedia_mined.tsv"]}
 
 
-def test_the_page_holds_the_two_tables_of_the_result_file():
+def test_the_page_holds_the_three_tables_of_the_result_file():
     assert evaluate.scores_table(RESULTS) in PAGE
     assert evaluate.madlad_table(RESULTS) in PAGE
+    assert evaluate.reverse_table(RESULTS) in PAGE
 
 
 def test_the_numbers_in_the_text_of_the_page_are_those_of_the_result_file():

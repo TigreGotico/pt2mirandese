@@ -30,6 +30,8 @@ translate("Ela foi com o irmão para a escola e começou a escrever um poema.")
 word("história")   # 'stória'
 ```
 
+`to_portuguese`, from `pt2mirandese.reverse`, translates Mirandese into Portuguese with the same word lists in reverse: `to_portuguese("L lhibro de l miu pai stá na mesa.")` gives `O livro do meu pai está na mesa.`
+
 `translate` takes one sentence or line and keeps template slots such as `{name}`. `word` converts one lowercase word with no context. A demo runs in the browser: [TigreGotico/pt2mirandese](https://huggingface.co/spaces/TigreGotico/pt2mirandese) on Hugging Face. The page runs this package with Pyodide, and `space/` holds its source.
 
 ## Documentation
