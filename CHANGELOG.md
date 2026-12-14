@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.4.0a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.5a2...0.4.0a1)
+
+**Merged pull requests:**
+
+- feat: translate Mirandese to Portuguese with the word lists in reverse [\#106](https://github.com/TigreGotico/pt2mirandese/pull/106) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.5a2](https://github.com/TigreGotico/pt2mirandese/tree/0.3.5a2) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.5a1...0.3.5a2)
