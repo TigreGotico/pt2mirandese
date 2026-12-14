@@ -75,3 +75,14 @@ def test_many_path_segments_translate_in_linear_time():
 
 def test_path_with_a_hidden_folder_unchanged():
     assert translate("Abre /home/ana/.config/história.md.") == "Abre /home/ana/.config/história.md."
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("TV", "TV"),
+    ("A TV", "LA TV"),
+    ("ONU", "ONU"),
+    ("UM", "UN"),
+    ("CASA", "CASA"),
+])
+def test_in_a_line_of_capitals_only_an_acronym_without_a_vowel_stays(text, expected):
+    assert translate(text) == expected
