@@ -526,3 +526,16 @@ def test_ate_stays_ate_for_until_and_even():
     assert translate("Fui até Lisboa.") == "Fui até Lisboua."
     assert translate("Ele ficou até tarde.") == "El quedou até tarde."
     assert translate("Até o presidente veio.") == "Até l persidente bieno."
+
+
+@pytest.mark.parametrize("pt, mwl", [
+    ("Fui àquele sítio.", "Fui a aquel sítio."),
+    ("Fui àquela casa.", "Fui a aqueilha casa."),
+    ("Dei àqueles homens.", "Dei a aqueilhes homes."),
+    ("Dei àquelas mulheres.", "Dei a aqueilhas mulhieres."),
+])
+def test_a_stays_apart_from_a_demonstrative(pt, mwl):
+    # Convenção 1999 p. 24: «a preposição a contrai-se apenas com o artigo masculino»; p. 27 lists
+    # aquel, aqueilha, aqueilhes, aqueilhas. Vasconcellos 1901 vol. II p. 307: «em mirandês não se
+    # faz crase de a + a».
+    assert translate(pt) == mwl
