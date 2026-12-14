@@ -561,7 +561,7 @@ def translate(text: str) -> str:
             if low == "a" and motion and place in PLACES and _place_ends(tokens, nxt, purpose=_city(place)):
                 continue
             # Fomos a Lisboa e a Nova Iorque: a second place after the conjunction takes the same preposition.
-            if low == "a" and place in PLACES and _after_place_a(tokens, i) and _place_ends(tokens, nxt, purpose=True):
+            if low == "a" and place in PLACES and _after_place_a(tokens, i) and _place_ends(tokens, nxt, purpose=True, second=True):
                 continue
             # Santa Tecla: after a verb of motion a name of a saint that ends the phrase is a place, in the list or not.
             # A word after it (vai a Santa Teresa falar) shows a subject. Nova Era is a place only in the list.
@@ -727,9 +727,25 @@ def _motion_place_at(tokens, words, end):
     return k >= 2 and before == "a" and name in PLACES and bool(MOTION_OR_SER.fullmatch(tokens[words[k - 2]].lower()))
 
 
-def _place_ends(tokens, i, purpose=False):
+# Endings that only a finite verb has (the preterite, imperfect, future and the third person plural of
+# PT_AR, PT_ER and PT_IR); infinitives, participles and gerunds are not finite. The endings -a, -as, -e, -em and
+# -ia are left out, because nouns and adverbs (ontem, história) end the same way.
+FINITE_ENDING = re.compile(r"\w{2,}(ou|aram|eram|iram|iu|eu|ava|avam|ará|erá|irá|arão|erão|irão|am)")
+FINITE_IRREGULAR = {"é", "são", "está", "estão", "foi", "foram", "fez", "fizeram", "disse", "disseram", "veio",
+                    "vieram", "viu", "viram", "deu", "deram", "teve", "tiveram", "tem", "têm", "era", "eram",
+                    "pôde", "puderam", "quis", "quiseram", "soube", "souberam", "pôs", "puseram", "trouxe",
+                    "trouxeram"}
+
+
+def _finite_verb(w):
+    """True when the lowercase word w is a finite verb form, which a name before it is the subject of."""
+    return w in FINITE_IRREGULAR or bool(FINITE_ENDING.fullmatch(w))
+
+
+def _place_ends(tokens, i, purpose=False, second=False):
     """True when the name at i is a place: it ends the phrase or a lowercase word that is no subject follows.
-    With purpose, an infinitive after the name is a purpose clause (foram a Lisboa ver o mar), not a subject."""
+    With purpose, an infinitive after the name is a purpose clause (foram a Lisboa ver o mar), not a subject.
+    With second, a finite verb after the name shows a subject: Fomos a Lisboa e a Braga chegou."""
     rest = [t for t in tokens[i + 1:] if not t.isspace()]
     # skip the rest of the name: capitalised words and a connector between two of them (Rio de Janeiro)
     j = 0
@@ -746,6 +762,8 @@ def _place_ends(tokens, i, purpose=False):
     w = nxt.lower()
     if w == "de" and rest[j + 1:j + 2] and rest[j + 1].lower() in TRANSPORT:
         return True
+    if second and _finite_verb(w):
+        return False
     return w not in NOT_AFTER_PLACE and (purpose or not (INFINITIVE.search(w) and w not in NOUN_IN_R))
 
 
@@ -772,7 +790,7 @@ def _preposition(tokens, i, nxt):
         if MOTION_OR_SER.fullmatch(before) and _city(place) and _place_ends(tokens, nxt, purpose=True):
             return True
     # Fomos a Lisboa e a Porto: a second place after the conjunction takes the same preposition.
-    if name[:1].isupper() and _place_name(tokens, nxt) in PLACES and _after_place_a(tokens, i) and _place_ends(tokens, nxt, purpose=True):
+    if name[:1].isupper() and _place_name(tokens, nxt) in PLACES and _after_place_a(tokens, i) and _place_ends(tokens, nxt, purpose=True, second=True):
         return True
     w = name.lower()
     return w in PREP_A_BEFORE or (bool(INFINITIVE.search(w)) and w not in NOUN_IN_R)
