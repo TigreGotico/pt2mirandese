@@ -11,6 +11,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "docs" / "img"))
 import evaluate
 import plot_madlad
+import plot_palrador
+import plot_reverse
 import plot_scores
 
 RESULTS = json.loads((ROOT / "bench" / "results.json").read_text(encoding="utf-8"))
@@ -65,12 +67,14 @@ def test_the_index_scores_are_those_of_the_result_file():
             f"{r['full']['chrf2']:.1f}.") in INDEX
 
 
-@pytest.mark.parametrize("name, plot", [("scores", plot_scores), ("madlad", plot_madlad)])
-def test_each_figure_holds_the_data_of_the_result_file(name, plot):
+@pytest.mark.parametrize("name, plot, source", [
+    ("scores", plot_scores, "results"), ("madlad", plot_madlad, "results"),
+    ("reverse", plot_reverse, "results"), ("palrador", plot_palrador, "palrador")])
+def test_each_figure_holds_the_data_of_the_result_file(name, plot, source):
     stored = json.loads((ROOT / "docs" / "img" / f"{name}.json").read_text(encoding="utf-8"))
     assert stored == plot.data()
     assert f"![{plot.alt(stored)}](img/{name}.png)" in PAGE
-    assert f"`img/plot_{name}.py` makes this figure from `bench/results.json`." in PAGE
+    assert f"`img/plot_{name}.py` makes this figure from `bench/{source}.json`." in PAGE
     assert (ROOT / "docs" / "img" / f"{name}.png").stat().st_size > 0
 
 

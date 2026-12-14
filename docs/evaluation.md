@@ -51,6 +51,10 @@ The first command scores every set with each system, writes the result file and 
 
 `to_portuguese` reads the word lists of the translator in reverse. `scripts/evaluate.py --reverse` scores it on a gold file against the `pt` column, with the Mirandese text itself as the copy baseline. The exact column counts a row when the output equals the Portuguese after lowercasing. The word lists are built from the files in `gold/`, as for the scores above, so these scores measure the word lists on the text they come from.
 
+![chrF2 of the copy against to_portuguese: to_portuguese is ahead of the copy on every set, by 21.4 to 56.3 points; on convencao.tsv the copy scores 38.8 and to_portuguese 95.1.](img/reverse.png)
+
+`img/plot_reverse.py` makes this figure from `bench/results.json`.
+
 | Set | Rows | Copy: exact | Copy: chrF2 | `to_portuguese`: exact | `to_portuguese`: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | `wikimedia_test.tsv` | 1,489 | 0.000 | 63.0 | 0.070 | 85.3 |
@@ -112,6 +116,10 @@ MADLAD was trained on web text, which most likely includes the Mirandese Wikiped
 L Palrador is a rule-based Portuguese to Mirandese translator by Sendim em Linha, at tradutor.sendim.net. The site states no licence, so the repository holds the scores only, in `bench/palrador.json`, and the SHA-256 hash of the file of its outputs (`102c5a7dc367250751e4a34146b48e8ddbf0a4f804de2f3f8e328da5dc85cfcb`). The output text is not stored. `scripts/compare_palrador.py` scores both systems on the rows that L Palrador translated, with the metrics and the normalisation of `scripts/evaluate.py`. It needs the file of outputs, one JSON object per row.
 
 L Palrador was called with its default variety, at 1 request per second. Every row of the three sets was translated, so the row counts are those of the gold files.
+
+![chrF2 of pt2mirandese against L Palrador: pt2mirandese is ahead on 2 of 3 sets and behind on tatoeba, where it scores 64.3 and L Palrador 77.2.](img/palrador.png)
+
+`img/plot_palrador.py` makes this figure from `bench/palrador.json`.
 
 | Set | Rows | pt2mirandese: exact | pt2mirandese: chrF2 | L Palrador: exact | L Palrador: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
