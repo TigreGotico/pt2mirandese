@@ -97,3 +97,9 @@ def test_the_tilde_spelling_of_ua_is_uma():
     # gold/convencao.tsv R03 (Convenção p. 19 and 24): ũa is uma. data/closed.tsv lists ua.
     assert to_portuguese("ũa casa") == "uma casa"
     assert to_portuguese("Ũa mulhier") == "Uma mulher"
+
+
+def test_tilde_words_in_the_convencao_table_keep_their_reading():
+    # gold/convencao.tsv: algũas is algumas, ningũas is nenhumas.
+    assert to_portuguese("algũas") == "algumas"
+    assert to_portuguese("ningũas") == "nenhumas"
