@@ -13,6 +13,14 @@
    "exact": 0.144,
    "chrf2": 89.0
   },
+  "reverse": {
+   "exact": 0.065,
+   "chrf2": 85.1
+  },
+  "reverse_copy": {
+   "exact": 0.0,
+   "chrf2": 63.0
+  },
   "rules": {
    "exact": 0.083,
    "chrf2": 87.2
@@ -31,6 +39,14 @@
   "madlad": {
    "exact": 0.114,
    "chrf2": 88.4
+  },
+  "reverse": {
+   "exact": 0.053,
+   "chrf2": 84.0
+  },
+  "reverse_copy": {
+   "exact": 0.0,
+   "chrf2": 62.8
   },
   "rules": {
    "exact": 0.097,
@@ -51,6 +67,14 @@
    "exact": 0.029,
    "chrf2": 48.0
   },
+  "reverse": {
+   "exact": 0.371,
+   "chrf2": 59.9
+  },
+  "reverse_copy": {
+   "exact": 0.029,
+   "chrf2": 36.9
+  },
   "rules": {
    "exact": 0.229,
    "chrf2": 50.1
@@ -70,6 +94,14 @@
    "exact": 0.276,
    "chrf2": 55.9
   },
+  "reverse": {
+   "exact": 0.908,
+   "chrf2": 94.5
+  },
+  "reverse_copy": {
+   "exact": 0.0,
+   "chrf2": 38.8
+  },
   "rules": {
    "exact": 0.697,
    "chrf2": 73.4
@@ -84,6 +116,14 @@
   "full": {
    "exact": 0.252,
    "chrf2": 91.2
+  },
+  "reverse": {
+   "exact": 0.031,
+   "chrf2": 80.6
+  },
+  "reverse_copy": {
+   "exact": 0.0,
+   "chrf2": 58.6
   },
   "rules": {
    "exact": 0.035,

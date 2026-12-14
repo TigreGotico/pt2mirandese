@@ -723,5 +723,7 @@ def main():
         print(translate(line.rstrip("\n")))
 
 
+from pt2mirandese.reverse import to_portuguese  # noqa: E402  (reverse.py imports the names above)
+
 if __name__ == "__main__":
     main()

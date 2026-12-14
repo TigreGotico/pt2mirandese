@@ -47,6 +47,24 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikime
 
 The first command scores every set with each system, writes the result file and prints the two score tables of this page. Most of its time goes to the 54,360 rows of `wikipedia_mined.tsv`. The second command scores one set and prints the first 20 rows that differ. Add `--no-lexicon` for the rules alone.
 
+## Mirandese to Portuguese
+
+`to_portuguese` reads the word lists of the translator in reverse. `scripts/evaluate.py --reverse` scores it on a gold file against the `pt` column, with the Mirandese text itself as the copy baseline. The exact column counts a row when the output equals the Portuguese after lowercasing. The word lists are built from the files in `gold/`, as for the scores above, so these scores measure the word lists on the text they come from.
+
+| Set | Rows | Copy: exact | Copy: chrF2 | `to_portuguese`: exact | `to_portuguese`: chrF2 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `wikimedia_test.tsv` | 1,489 | 0.000 | 63.0 | 0.065 | 85.1 |
+| `wikimedia_dev.tsv` | 493 | 0.000 | 62.8 | 0.053 | 84.0 |
+| `tatoeba.tsv` | 35 | 0.029 | 36.9 | 0.371 | 59.9 |
+| `convencao.tsv` | 76 | 0.000 | 38.8 | 0.908 | 94.5 |
+| `wikipedia_mined.tsv` | 54,360 | 0.000 | 58.6 | 0.031 | 80.6 |
+
+```bash
+uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/convencao.tsv gold/tatoeba.tsv --reverse
+```
+
+The `--write` command stores the reverse scores under `reverse` and `reverse_copy` for each set. The `pt` side of `convencao.tsv` is a gloss for some rows, and the `pt` side of `wikimedia_*.tsv` is the source text of a Wikipedia translation, so a correct Portuguese sentence can differ from it in wording.
+
 ## Notes on the data
 
 The package uses all the parallel text there is, because Mirandese text is scarce. The test files are part of it. The scores describe the data the word lists come from, and they do not describe other kinds of text. The Tatoeba row of the Scores table shows how the translator does on everyday sentences.
