@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1a1](https://github.com/TigreGotico/pt2mirandese/tree/0.4.1a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.4.0a1...0.4.1a1)
+
+**Merged pull requests:**
+
+- fix\(space\): sync space/ with the live Space page [\#108](https://github.com/TigreGotico/pt2mirandese/pull/108) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.4.0a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.5a2...0.4.0a1)
