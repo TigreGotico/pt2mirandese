@@ -1,7 +1,7 @@
 """to_portuguese reads the word lists in reverse. Expected Portuguese comes from the gold files and the Convenção tables."""
 import pytest
 
-from pt2mirandese import to_portuguese
+from pt2mirandese.reverse import to_portuguese
 from pt2mirandese.reverse import MWL_TO_PT
 
 
@@ -91,3 +91,9 @@ def test_lines_are_translated_one_by_one():
 ])
 def test_the_reading_is_one_that_the_forward_translator_gives_back(mwl, pt):
     assert to_portuguese(mwl) == pt
+
+
+def test_the_tilde_spelling_of_ua_is_uma():
+    # gold/convencao.tsv R03 (Convenção p. 19 and 24): ũa is uma. data/closed.tsv lists ua.
+    assert to_portuguese("ũa casa") == "uma casa"
+    assert to_portuguese("Ũa mulhier") == "Uma mulher"

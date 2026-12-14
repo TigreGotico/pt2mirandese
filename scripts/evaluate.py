@@ -19,8 +19,8 @@ from pathlib import Path
 from sacrebleu.metrics import CHRF
 
 import pt2mirandese
-from pt2mirandese import (COMMON, CONVENCAO, LEXICON, LEXICON_VERB, LH, NAMES, NATIVE, NATIVE_VERB, PLACES, to_portuguese,
-                          translate)
+from pt2mirandese import (COMMON, CONVENCAO, LEXICON, LEXICON_VERB, LH, NAMES, NATIVE, NATIVE_VERB, PLACES, translate)
+from pt2mirandese.reverse import to_portuguese
 
 
 def norm(s):

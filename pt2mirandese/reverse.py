@@ -85,6 +85,7 @@ def _article(noun: str) -> str:
 
 def _word(low: str) -> str:
     """The Portuguese of one lowercase Mirandese word, or the word itself when no table has it."""
+    low = low.replace("ũ", "u")  # Convenção p. 19: ũa is a spelling of ua
     if low in WORDS:
         return WORDS[low]
     for mwl, pt in SUFFIX:

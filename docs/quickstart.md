@@ -31,7 +31,7 @@ word("história")   # 'stória'
 `to_portuguese` goes the other way. It takes one Mirandese sentence or line and keeps a word that no word list holds:
 
 ```python
-from pt2mirandese import to_portuguese
+from pt2mirandese.reverse import to_portuguese
 
 to_portuguese("L lhibro de l miu pai stá na mesa.")
 # 'O livro do meu pai está na mesa.'

@@ -95,8 +95,8 @@
    "chrf2": 55.9
   },
   "reverse": {
-   "exact": 0.921,
-   "chrf2": 94.8
+   "exact": 0.934,
+   "chrf2": 95.1
   },
   "reverse_copy": {
    "exact": 0.0,
