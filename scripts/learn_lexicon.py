@@ -45,7 +45,9 @@ SOURCE_WEIGHT = {
     "wikipedia_mined.tsv": 1,
     "wikipedia_backtranslated.tsv": 1,
 }
-CODE = ["pt2mirandese/__init__.py", "pt2mirandese/data/convencao.tsv", "scripts/align.py", "scripts/learn_lexicon.py"]
+CODE = ["pt2mirandese/__init__.py", "pt2mirandese/data/convencao.tsv", "pt2mirandese/data/closed.tsv",
+        "pt2mirandese/data/article_after.tsv", "pt2mirandese/data/enclitic.tsv", "pt2mirandese/data/noun_gender.tsv",
+        "pt2mirandese/data/word_classes.tsv", "scripts/align.py", "scripts/learn_lexicon.py"]
 
 
 def inputs(paths):
