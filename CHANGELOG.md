@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.5a1](https://github.com/TigreGotico/pt2mirandese/tree/0.3.5a1) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.4a1...0.3.5a1)
+
+**Merged pull requests:**
+
+- fix: a name that is a subject after e a takes the article [\#102](https://github.com/TigreGotico/pt2mirandese/pull/102) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.3.4a1](https://github.com/TigreGotico/pt2mirandese/tree/0.3.4a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.3.3a1...0.3.4a1)
