@@ -515,8 +515,8 @@ def translate(text: str) -> str:
                 and tokens[nxt].islower() and not tokens[nxt].endswith(("os", "as")):
             out[i] = _case(tokens[i], "mos")
             continue
-        # An acronym in mixed-case text stays as it is: TV, IVA, EUA.
-        if tokens[i].isupper() and len(low) > 1 and not all_caps:
+        # An acronym in mixed-case text stays as it is: TV, IVA, EUA. In a line of capitals only one without a vowel does.
+        if tokens[i].isupper() and len(low) > 1 and (not all_caps or (low not in LEXICON and not NUCLEUS.search(low))):
             continue
         # The word after Santa or São is part of a name: Santa Tecla keeps Tecla, not boton. A list form that
         # spells the name differently (Agostinho, Agostico) stays.
