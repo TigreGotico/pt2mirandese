@@ -276,10 +276,27 @@ def test_a_before_a_place_stays_a_when_words_follow(pt, mirandese):
     ("Foram a Lisboa e a São Paulo", "Fúrun a Lisboua i a São Paulo"),
     ("Foram a Lisboa e a Nova Iorque", "Fúrun a Lisboua i a Nuoba Iorque"),
     ("Fomos a Lisboa ou a Rio de Janeiro", "Fumos a Lisboua ó a Riu de Janeiro"),
+    ("Foram a Lisboa e a Nova Iorque.", "Fúrun a Lisboua i a Nuoba Iorque."),
+    ("Foram a Lisboa e a Porto ver o mar", "Fúrun a Lisboua i a Porto ber l mar"),
+    ("Foram a Lisboa e a Porto ver", "Fúrun a Lisboua i a Porto ber"),
+    ("Fomos a Lisboa e a Braga ontem", "Fumos a Lisboua i a Braga onte"),
+    ("Fomos a Lisboa e a Braga, chegou.", "Fumos a Lisboua i a Braga, chegou."),
+    ("Fomos a Lisboa e a Braga; chegou", "Fumos a Lisboua i a Braga; chegou"),
 ])
 def test_a_second_place_after_e_keeps_a(pt, mirandese):
     # Convenção p. 24 and Vasconcellos 1901, vol. 2 p. 334: a before a place after a verb of motion. Inference, no
     # source: a capital in the place list, and a second place after a purpose infinitive phrase, repeat that a.
+    assert translate(pt) == mirandese
+
+
+@pytest.mark.parametrize("pt, mirandese", [
+    ("Fomos a Lisboa e a Braga chegou.", "Fumos a Lisboua i la Braga chegou."),
+    ("Fomos a Lisboa e a Santa Maria chegou.", "Fumos a Lisboua i la Santa Marie chegou."),
+    ("Fomos a Lisboa e a Santa Maria Madalena chegou.", "Fumos a Lisboua i la Santa Marie Madalena chegou."),
+    ("Fomos a Lisboa e a Braga chegaram cedo", "Fumos a Lisboua i la Braga chegórun cedo"),
+])
+def test_a_second_name_before_a_finite_verb_is_a_subject(pt, mirandese):
+    # Inference, no source: a finite verb after the name shows a subject, as in Ela foi a Lisboa e a Joana ficou.
     assert translate(pt) == mirandese
 
 
