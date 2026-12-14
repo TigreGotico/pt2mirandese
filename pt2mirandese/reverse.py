@@ -12,7 +12,7 @@ import sys
 import unicodedata
 
 from pt2mirandese import (ARTICLE_AFTER, CLOSED, CONJUGATIONS, TOKEN, WORD, _case, _native, _rows, _starts_sentence,
-                          rules)
+                          rules, translate, word)
 
 
 def _forms(rows):
@@ -24,27 +24,46 @@ def _forms(rows):
 
 
 def _build() -> dict:
-    """The map from a Mirandese form to a Portuguese form, filled from the weakest source to the strongest."""
-    table = {}
+    """The map from a Mirandese form to the Portuguese reading that the forward translator gives back."""
+    readings = {}
 
-    def fill(pairs):
-        """Write each Mirandese form once, so the first row of a table wins, over the forms of the weaker tables."""
-        seen = {}
-        for mwl, pt in pairs:
-            seen.setdefault(mwl.lower(), pt)
-        table.update(seen)
+    def add(rank, pairs):
+        """Record each reading as (rank, count, Portuguese), in table order. A higher rank is a stronger source."""
+        for row, (mwl, pt, count) in enumerate(pairs):
+            readings.setdefault(mwl.lower(), []).append((rank, count, -row, pt))
 
-    fill((mwl, pt) for pt, mwl in _forms((r["pt"], r["mwl"]) for r in _rows("verbs.tsv")))
-    by_count = sorted(_rows("lexicon.tsv"), key=lambda r: (-int(r["count"]), r["pt"]))
-    fill((r["mwl"], r["pt"]) for r in by_count)
-    for name in ("wiktionary.tsv", "lhenguabase.tsv"):
-        fill((r["mwl"], r["pt"]) for r in _rows(name))
-    fill((r["mwl"], r["pt"]) for r in _rows("convencao.tsv"))
-    fill((form, pt) for pt, form in CLOSED.items())
-    fill((form, f"{prep} {article}") for prep, articles in ARTICLE_AFTER.items() for article, form in articles.items())
-    fill((mwl, pt) for pt, mwl in _forms((r["pt"], r["mwl"]) for r in _native if r["kind"] == "verb"))
-    fill((r["mwl"], r["pt"]) for r in _native if r["kind"] == "word")
-    return {mwl: pt for mwl, pt in table.items() if mwl != pt}
+    add(0, ((mwl, pt, 0) for pt, mwl in _forms((r["pt"], r["mwl"]) for r in _rows("verbs.tsv"))))
+    add(1, ((r["mwl"], r["pt"], int(r["count"])) for r in _rows("lexicon.tsv")))
+    for rank, name in ((2, "wiktionary.tsv"), (3, "lhenguabase.tsv"), (4, "convencao.tsv")):
+        add(rank, ((r["mwl"], r["pt"], 0) for r in _rows(name)))
+    add(5, ((form, pt, 0) for pt, form in CLOSED.items()))
+    contractions = {f"{prep} {article}": form for prep, articles in ARTICLE_AFTER.items()
+                    for article, form in articles.items()}
+    add(6, ((form, pt, 0) for pt, form in contractions.items()))
+    add(7, ((mwl, pt, 0) for pt, mwl in _forms((r["pt"], r["mwl"]) for r in _native if r["kind"] == "verb")))
+    add(8, ((r["mwl"], r["pt"], 0) for r in _native if r["kind"] == "word"))
+    # A Portuguese contraction spelling (num, dum) ends in the article of its two words (em um, de um) and gives the
+    # same form. A word with another ending (não) is a reading of its own.
+    spelled = {pt for pt, form in CLOSED.items() for words, f in contractions.items()
+               if form == f and pt != words.split()[1] and pt.endswith(words.split()[1])} | set(contractions)
+
+    def pick(mwl, found):
+        # Keep the readings that the forward translator turns back into the form, or all when none does. A reading
+        # of the counted tables that differs from the form in the gender letter only (a for o) is a gender slip of the alignment
+        # (passada > passado), so the form itself wins when the forward translator leaves it alone. A sourced table
+        # (Convenção, closed, contractions, native) reads it otherwise: la is a, nun is não. Then a word before a
+        # contraction, the stronger source, the higher count, the earlier row.
+        back = [r for r in found if (translate(r[3]) if " " in r[3] else word(r[3])) == mwl] or found
+        sourced = [r for r in back if r[0] >= 4]
+        slip = [r for r in back if r[0] < 4 and len(r[3]) == len(mwl) and r[3][:-1] == mwl[:-1]
+                and {r[3][-1], mwl[-1]} == {"a", "o"}]
+        if slip and not sourced and word(mwl) == mwl:
+            return mwl
+        return max(sourced or back, key=lambda r: (r[3] not in spelled, r[0], r[1], " " in r[3], r[2]))[3]
+
+    table = {mwl: pick(mwl, found) for mwl, found in readings.items()}
+    table = {mwl: pt for mwl, pt in table.items() if mwl != pt}
+    return table
 
 
 MWL_TO_PT = _build()

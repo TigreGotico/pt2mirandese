@@ -53,11 +53,11 @@ The first command scores every set with each system, writes the result file and 
 
 | Set | Rows | Copy: exact | Copy: chrF2 | `to_portuguese`: exact | `to_portuguese`: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `wikimedia_test.tsv` | 1,489 | 0.000 | 63.0 | 0.065 | 85.1 |
-| `wikimedia_dev.tsv` | 493 | 0.000 | 62.8 | 0.053 | 84.0 |
-| `tatoeba.tsv` | 35 | 0.029 | 36.9 | 0.371 | 59.9 |
-| `convencao.tsv` | 76 | 0.000 | 38.8 | 0.908 | 94.5 |
-| `wikipedia_mined.tsv` | 54,360 | 0.000 | 58.6 | 0.031 | 80.6 |
+| `wikimedia_test.tsv` | 1,489 | 0.000 | 63.0 | 0.070 | 85.3 |
+| `wikimedia_dev.tsv` | 493 | 0.000 | 62.8 | 0.055 | 84.2 |
+| `tatoeba.tsv` | 35 | 0.029 | 36.9 | 0.371 | 60.6 |
+| `convencao.tsv` | 76 | 0.000 | 38.8 | 0.921 | 94.8 |
+| `wikipedia_mined.tsv` | 54,360 | 0.000 | 58.6 | 0.033 | 80.8 |
 
 ```bash
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/convencao.tsv gold/tatoeba.tsv --reverse

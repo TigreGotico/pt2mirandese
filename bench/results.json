@@ -14,8 +14,8 @@
    "chrf2": 89.0
   },
   "reverse": {
-   "exact": 0.065,
-   "chrf2": 85.1
+   "exact": 0.07,
+   "chrf2": 85.3
   },
   "reverse_copy": {
    "exact": 0.0,
@@ -41,8 +41,8 @@
    "chrf2": 88.4
   },
   "reverse": {
-   "exact": 0.053,
-   "chrf2": 84.0
+   "exact": 0.055,
+   "chrf2": 84.2
   },
   "reverse_copy": {
    "exact": 0.0,
@@ -69,7 +69,7 @@
   },
   "reverse": {
    "exact": 0.371,
-   "chrf2": 59.9
+   "chrf2": 60.6
   },
   "reverse_copy": {
    "exact": 0.029,
@@ -95,8 +95,8 @@
    "chrf2": 55.9
   },
   "reverse": {
-   "exact": 0.908,
-   "chrf2": 94.5
+   "exact": 0.921,
+   "chrf2": 94.8
   },
   "reverse_copy": {
    "exact": 0.0,
@@ -118,8 +118,8 @@
    "chrf2": 91.2
   },
   "reverse": {
-   "exact": 0.031,
-   "chrf2": 80.6
+   "exact": 0.033,
+   "chrf2": 80.8
   },
   "reverse_copy": {
    "exact": 0.0,

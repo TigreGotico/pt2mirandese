@@ -23,7 +23,7 @@ def test_a_gold_row_comes_back_as_its_portuguese(mwl, pt):
 
 
 @pytest.mark.parametrize("mwl, pt", [
-    ("dun", "de um"), ("dua", "de uma"), ("nun", "em um"),  # data/article_after.tsv
+    ("dun", "de um"), ("dua", "de uma"),  # data/article_after.tsv
     ("ne l", "no"), ("ne ls", "nos"), ("de l", "do"), ("de la", "da"), ("de ls", "dos"),  # data/closed.tsv, gold R07
     ("pa l", "para o"), ("pa la", "para a"), ("culs", "com os"),  # data/article_after.tsv
 ])
@@ -75,3 +75,19 @@ def test_a_conjugated_verb_form_goes_back_to_its_stem():
 
 def test_lines_are_translated_one_by_one():
     assert to_portuguese("L miu pai\nLa mie mai") == "O meu pai\nA minha mãe"
+
+
+@pytest.mark.parametrize("mwl, pt", [
+    # gold/convencao.tsv R50: nun is não. data/closed.tsv reads num and não as nun, and em um as nun.
+    ("Nun sei.", "Não sei."),
+    ("You nun quiero.", "Eu não quero."),
+    ("nun", "não"),
+    # The forward translator leaves passado alone, so the stray lexicon row passada > passado does not apply.
+    ("Passado l reinado.", "Passado o reinado."),
+    ("passado", "passado"),
+    # data/article_after.tsv: de um > dun.
+    ("dun", "de um"),
+    ("Dun home", "De um homem"),
+])
+def test_the_reading_is_one_that_the_forward_translator_gives_back(mwl, pt):
+    assert to_portuguese(mwl) == pt
