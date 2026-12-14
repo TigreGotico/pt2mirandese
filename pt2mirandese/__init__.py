@@ -18,108 +18,28 @@ import unicodedata
 from difflib import SequenceMatcher
 from importlib import resources
 
-# Closed classes from the Convenção tables. Articles, Convenção p. 23; un, ũa, p. 19 and 24, written ua as the
-# Convenção allows (p. 19) and as the corpus writes it (ua 993, ũa 2).
-CLOSED = {
-    "o": "l", "a": "la", "os": "ls", "as": "las", "um": "un", "uma": "ua", "uns": "uns", "umas": "uas",
-    # Contractions, Convenção p. 24-25.
-    "ao": "al", "aos": "als", "à": "a la", "às": "a las", "do": "de l", "da": "de la", "dos": "de ls",
-    "das": "de las", "no": "ne l", "na": "na", "nos": "ne ls", "nas": "nas", "pelo": "pul", "pela": "pula",
-    "pelos": "puls", "pelas": "pulas", "num": "nun", "numa": "nua", "nuns": "nuns", "numas": "nuas", "dum": "dun",
-    "duma": "dua", "duns": "duns", "dumas": "duas",
-    # Personal pronouns, Convenção p. 25-26.
-    "eu": "you", "ele": "el", "ela": "eilha", "eles": "eilhes", "elas": "eilhas", "vós": "bós", "lhe": "le",
-    "lhes": "les", "mim": "mi", "comigo": "cumigo", "contigo": "cuntigo",
-    # consigo > cunsigo, corpus (2); the Convenção p. 26 table gives cun el for the 3rd person.
-    "consigo": "cunsigo",
-    "dele": "del", "dela": "deilha", "deles": "deilhes", "delas": "deilhas",
-    # Possessives, Convenção p. 27.
-    "meu": "miu", "minha": "mie", "meus": "mius", "minhas": "mies", "teu": "tou", "tua": "tue", "teus": "tous",
-    "tuas": "tues", "seu": "sou", "sua": "sue", "seus": "sous", "suas": "sues", "nosso": "nuosso",
-    "nossa": "nuossa", "nossos": "nuossos", "nossas": "nuossas", "vosso": "buosso", "vossa": "buossa",
-    # Demonstratives, Convenção p. 27.
-    "aquele": "aquel", "aquela": "aqueilha", "aqueles": "aqueilhes", "aquelas": "aqueilhas", "aquilo": "aquilho",
-    "este": "este", "esta": "esta", "estes": "estes", "estas": "estas", "esse": "esse", "essa": "essa",
-    "esses": "esses", "essas": "essas",
-    # isto, isso > esto, esso, corpus (esto 31, esso 58; isto 0, isso 1).
-    "isto": "esto", "isso": "esso",
-    "daquele": "d'aquel", "daquela": "d'aqueilha", "naquele": "naquel", "naquela": "naqueilha",
-    # a + demonstrative stays apart: only de and an/ne fuse with it, Sendim grammar, pornomes 3.1-3.3.
-    "àquele": "a aquel", "àquela": "a aqueilha", "àqueles": "a aqueilhes", "àquelas": "a aqueilhas",
-    "àquilo": "a aquilho",
-    # Indefinites and interrogatives, Convenção p. 28.
-    "algum": "algun", "alguma": "algua", "nenhum": "ningun", "nenhuma": "ningua", "alguém": "alguien",
-    "ninguém": "naide", "quem": "quien", "quais": "quales", "tudo": "todo", "certo": "cierto",
-    "certa": "cierta",
-    # mais, Convenção p. 28 (más / mais); corpus: mais 548, más 5.
-    "mais": "mais",
-    # Conjunctions, Convenção p. 28; ou > ó, corpus (ó 358, ou 13).
-    "e": "i", "nem": "nin", "pois": "puis", "ou": "ó",
-    # Prepositions, Convenção p. 24; com > cun, corpus (cun 590, com 54). desde > zde, corpus (zde 84, dende 12,
-    # desde 0); the Convenção p. 24 prints dende and desde.
-    "em": "an", "com": "cun", "entre": "antre", "sobre": "subre", "sem": "sin", "desde": "zde",
-    # Adverbs, Convenção p. 29-30; não > nun, p. 29.
-    "não": "nun", "aqui": "eiqui", "ali": "eilhi", "lá": "alhá", "onde": "adonde", "dentro": "drento",
-    "fora": "fuora", "então": "anton", "hoje": "hoije", "ainda": "inda", "logo": "lhougo", "amanhã": "manhana",
-    "ontem": "onte", "sempre": "siempre", "já": "yá", "também": "tamien", "assim": "assi", "bem": "bien",
-    "depois": "depuis", "muito": "mui", "como": "cumo",
-    # além > para alhá, apenas > solo, corpus (para alhá 88, solo 167). após > apuis, Convenção p. 24 (essential
-    # prepositions, with the locution apuis de).
-    "após": "apuis", "além": "para alhá", "apenas": "solo",
-    # até: Convenção p. 24 prints "até/ anté"; até is the form of native texts (La Fala Screbida 16 to 5).
-    "até": "até",
-    # lenha > lheinha, Vasconcellos 1900 §166 p. 324 (ligna > lheinha) and Ferreira 2004 p. 28 (la lheinha).
-    # anticorpos > anticuorpos, La Fala Screbida 2024. sapatinho > çapatico, La Fala Screbida 2024, with the -ico
-    # diminutive of Vasconcellos p. 332 b).
-    "lenha": "lheinha", "anticorpos": "anticuorpos", "sapatinho": "çapatico", "sapatinhos": "çapaticos",
-    # é > ye, Convenção p. 18, in the Adenda spelling.
-    "é": "ye",
-    # The tables of ser, star, tener and ir, Convenção p. 34-35 and 46.
-    "sou": "sou", "és": "sós", "são": "son", "somos": "somos", "foi": "fui", "foram": "fúrun", "eram": "éran",
-    "estou": "stou", "estás": "stás", "está": "stá", "estamos": "stamos", "estão": "stan", "estar": "star",
-    "estava": "staba", "estavam": "stában", "esteve": "stubo",
-    "ter": "tener", "tenho": "tengo", "tens": "tenes", "tem": "ten", "temos": "tenemos", "têm": "ténen",
-    "tinha": "tenie", "tinham": "tenien", "teria": "tenerie", "teriam": "tenerien", "teve": "tubo",
-    "tendo": "tenendo", "tido": "tenido",
-    "vou": "bou", "vais": "bás", "vai": "bai", "vamos": "bamos", "vão": "ban", "há": "hai",
-    # poder has no table in the Convenção; pode > puode, corpus (77).
-    "pode": "puode", "podem": "puoden",
-    # Present tense of the irregular verbs fazer, dezir, ber, benir, querer and saber, Convenção p. 37-50.
-    "faço": "fago", "faz": "faç", "fazem": "fázen", "digo": "digo", "diz": "diç", "dizem": "dízen",
-    "vejo": "beio", "vês": "bés", "vê": "bei", "veem": "béien", "vêem": "béien", "venho": "bengo", "vens": "benes",
-    "vem": "ben", "vêm": "bénen", "vir": "benir", "quero": "quiero", "queres": "quieres", "quer": "quier",
-    "querem": "quieren", "sabem": "sáben",
-    # Weekdays, Convenção p. 55, which prints Deimingo / Demingo.
-    "domingo": "demingo",
-    # Numerals, Convenção p. 55.
-    "dois": "dous", "duas": "dues", "três": "trés", "sete": "siete", "oito": "uito", "nove": "nuobe",
-    "dez": "dieç", "cem": "cien",
-}
-# A Portuguese word that a contraction or a preposition turns into two words, and the article it ends in.
-# de um > dun and em um > nun, Convenção p. 25.
-ARTICLE_AFTER = {"com": {"o": "cul", "a": "cula", "os": "culs", "as": "culas"},
-                 "para": {"o": "pa l", "a": "pa la", "os": "pa ls", "as": "pa las"},
-                 "de": {"um": "dun", "uma": "dua", "uns": "duns", "umas": "duas"},
-                 "em": {"um": "nun", "uma": "nua", "uns": "nuns", "umas": "nuas"}}
-# Portuguese a is the article la, but stays the preposition a before an infinitive, a numeral or a pronoun:
-# ampeçou a screbir, a 3 de Maio, a el. Corpus counts of the preposition a: before an infinitive 411, before a
-# number 40, before a pronoun or determiner 140. A feminine possessive takes the article: la sue (195), a sue (0).
-PREP_A_BEFORE = {"um", "uma", "uns", "umas", "ele", "ela", "eles", "elas", "este", "esta", "estes", "estas", "esse",
-                 "essa", "esses", "essas", "isso", "isto", "todos", "todas", "outros", "outras", "cada", "partir",
-                 "respeito", "mim", "ti", "si", "nós", "vós", "você", "vocês", "quem", "qual", "quais", "seu", "seus",
-                 "meu", "nosso", "pé", "cavalo", "fim", "menos", "pouco"}
+
+def _table(name) -> list:
+    """The rows of a data file as lists of columns. Blank lines and lines that start with # are comments."""
+    text = (resources.files(__package__) / "data" / name).read_text(encoding="utf-8")
+    return [line.split("\t") for line in text.splitlines() if line and not line.startswith("#")]
+
+
+# The word lists of data/word_classes.tsv, by class.
+_CLASSES = {}
+for _word, _class in _table("word_classes.tsv"):
+    _CLASSES.setdefault(_class, set()).add(_word)
+
+# Word tables: data/closed.tsv, article_after.tsv, enclitic.tsv, noun_gender.tsv and word_classes.tsv.
+CLOSED = dict(_table("closed.tsv"))
+ARTICLE_AFTER = {}
+for _prep, _article, _form in _table("article_after.tsv"):
+    ARTICLE_AFTER.setdefault(_prep, {})[_article] = _form
+PREP_A_BEFORE = _CLASSES["prep_a_before"]
 NOUN_IN_R = {"mulher", "colher"}
-# Words after which Portuguese puts an object pronoun before the verb. nos after them is the pronoun only when the
-# next word is a lowercase word that does not end in -os or -as, as a verb form does: já nos anos is a contraction.
-BEFORE_CLITIC = {"não", "que", "se", "também", "já", "nunca", "quem", "onde", "quando", "porque", "ainda",
-                 "sempre", "nem", "lhe", "eles", "elas", "nós"}
+BEFORE_CLITIC = _CLASSES["before_clitic"]
 INFINITIVE = re.compile(r"(ar|er|ir|ôr)(-\w+)?$")
-# Object pronouns after a hyphen, Convenção p. 22 and 25; an indirect and a direct pronoun stay apart, Convenção
-# p. 26: dá-me-lo, mos-lo, bos-lo.
-ENCLITIC = {"mo": "me-lo", "ma": "me-la", "mos": "me-los", "mas": "me-las", "to": "te-lo", "ta": "te-la",
-            "lho": "le-lo", "lha": "le-la", "lhos": "le-los", "lhas": "le-las", "no": "mos", "vo": "bos",
-            "o": "lo", "a": "la", "os": "los", "as": "las", "lhe": "le", "lhes": "les", "nos": "mos", "vos": "bos",
-            "me": "me", "te": "te", "se": "se", "lo": "lo", "la": "la", "los": "los", "las": "las"}
+ENCLITIC = dict(_table("enclitic.tsv"))
 # A verb before -lo, -la, -los, -las is an infinitive that lost its r (vê-la, dá-lo), Convenção p. 20: perdé-lo.
 INFINITIVE_CLITIC = {"lo", "la", "los", "las"}
 # Endings, longest first. Each is (Portuguese, Mirandese).
@@ -430,8 +350,7 @@ ROMAN = re.compile(r"[IVXLCDM]+")
 # the definite article follows the Mirandese noun: la tierra, l nino. Vasconcelos, Estudos de Philologia Mirandesa II,
 # has the article with the noun in its texts: defender la tierra, Fai ú ciento, comiu l caldo todo.
 ENDING_GENDER = {"o": "m", "a": "f"}
-# Nouns whose ending does not show the gender, as a native speaker gives them: la fin, l'árble, la calor, l quelor, l delor.
-NOUN_GENDER = {"fin": "f", "árble": "m", "arble": "m", "nariç": "f", "narizes": "f", "calor": "f", "quelor": "m", "delor": "m"}
+NOUN_GENDER = dict(_table("noun_gender.tsv"))
 # A noun that the speaker uses in the plural after an article: o nariz > las narizes.
 PLURAL_AFTER_ARTICLE = {"nariç": "narizes"}
 # A noun with no gender ending in Portuguese (ônibus) takes the gender of its Mirandese noun when a source gives it.
@@ -620,15 +539,10 @@ def translate(text: str) -> str:
     return _elide("".join(out))
 
 
-# muito is mui before an adjective or an adverb (mui grande, mui debrebe) and muito before a noun, a preposition or a
-# pause, as a native speaker reports: Fai muitos dies. The nouns are those that follow muito in the gold files.
-MUITO_BEFORE = {"de", "do", "da", "dos", "das", "a", "à", "ao", "aos", "às", "o", "os", "as", "um", "uma", "e", "ou",
-                "em", "no", "na", "nos", "nas", "por", "pelo", "pela", "para", "com", "que", "se", "sobre", "mas",
-                "porque", "quando", "como"}
-MUITO_NOUN = {"tempo", "sucesso", "dinheiro", "cuidado", "trabalho", "interesse", "humor", "poder", "frio", "calor",
-              "medo", "sono", "gosto", "jeito", "esforço", "respeito", "amor", "prazer", "barulho", "vento", "sol"}
-# After these verbs muito is a quantity: há muito tempo, tenho muito trabalho.
-MUITO_VERB = {"faz", "fazia", "fez", "há", "havia", "houve", "tem", "tenho", "tinha", "tive", "teve", "temos", "têm"}
+# Word lists in data/word_classes.tsv.
+MUITO_BEFORE = _CLASSES["muito_before"]
+MUITO_NOUN = _CLASSES["muito_noun"]
+MUITO_VERB = _CLASSES["muito_verb"]
 
 
 def _muito(tokens, words, n):
@@ -731,10 +645,7 @@ def _motion_place_at(tokens, words, end):
 # PT_AR, PT_ER and PT_IR); infinitives, participles and gerunds are not finite. The endings -a, -as, -e, -em and
 # -ia are left out, because nouns and adverbs (ontem, história) end the same way.
 FINITE_ENDING = re.compile(r"\w{2,}(ou|aram|eram|iram|iu|eu|ava|avam|ará|erá|irá|arão|erão|irão|am)")
-FINITE_IRREGULAR = {"é", "são", "está", "estão", "foi", "foram", "fez", "fizeram", "disse", "disseram", "veio",
-                    "vieram", "viu", "viram", "deu", "deram", "teve", "tiveram", "tem", "têm", "era", "eram",
-                    "pôde", "puderam", "quis", "quiseram", "soube", "souberam", "pôs", "puseram", "trouxe",
-                    "trouxeram"}
+FINITE_IRREGULAR = _CLASSES["finite_irregular"]
 
 
 def _finite_verb(w):
