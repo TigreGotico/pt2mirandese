@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.5.0a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.4.2a2...0.5.0a1)
+
+**Merged pull requests:**
+
+- feat: add the Sendim grammar sets to the gold files [\#116](https://github.com/TigreGotico/pt2mirandese/pull/116) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.2a2](https://github.com/TigreGotico/pt2mirandese/tree/0.4.2a2) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.4.2a1...0.4.2a2)
@@ -392,8 +400,6 @@
 
 - ci: add the alpha and stable release workflows [\#8](https://github.com/TigreGotico/pt2mirandese/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: spell regular verb endings as the Convenção model verbs [\#7](https://github.com/TigreGotico/pt2mirandese/pull/7) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: carry a verb's Mirandese stem to all its forms [\#6](https://github.com/TigreGotico/pt2mirandese/pull/6) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: native speaker corrections, MADLAD baseline and browser demo [\#5](https://github.com/TigreGotico/pt2mirandese/pull/5) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 
 
