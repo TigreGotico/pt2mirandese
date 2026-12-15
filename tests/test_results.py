@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "docs" / "img"))
 import evaluate
 import plot_madlad
+import plot_opus
 import plot_palrador
 import plot_reverse
 import plot_scores
@@ -24,8 +25,10 @@ FAST = tuple(s for s in evaluate.SETS if s != "wikipedia_mined.tsv")
 
 def test_the_result_file_has_every_set_and_system():
     assert tuple(RESULTS) == evaluate.SETS
-    systems = ["copy", "full", "madlad", "reverse", "reverse_copy", "rows", "rules"]
-    assert [sorted(r) for r in RESULTS.values()] == [systems] * 4 + [["copy", "full", "reverse", "reverse_copy", "rows", "rules"]] * 3
+    base = ["copy", "full", "reverse", "reverse_copy", "rows", "rules"]
+    opus = sorted(base + ["opus", "opus_reverse"])
+    assert [sorted(r) for r in RESULTS.values()] == (
+        [sorted(opus + ["madlad"])] * 4 + [base] + [opus] * 2)
 
 
 def test_a_fresh_run_gives_the_result_file():
@@ -48,6 +51,7 @@ def test_a_fresh_run_gives_the_wikipedia_mined_row():
 def test_the_page_holds_the_three_tables_of_the_result_file():
     assert evaluate.scores_table(RESULTS) in PAGE
     assert evaluate.madlad_table(RESULTS) in PAGE
+    assert evaluate.opus_table(RESULTS) in PAGE
     assert evaluate.reverse_table(RESULTS) in PAGE
 
 
@@ -68,7 +72,7 @@ def test_the_index_scores_are_those_of_the_result_file():
 
 
 @pytest.mark.parametrize("name, plot, source", [
-    ("scores", plot_scores, "results"), ("madlad", plot_madlad, "results"),
+    ("scores", plot_scores, "results"), ("madlad", plot_madlad, "results"), ("opus", plot_opus, "results"),
     ("reverse", plot_reverse, "results"), ("palrador", plot_palrador, "palrador")])
 def test_each_figure_holds_the_data_of_the_result_file(name, plot, source):
     stored = json.loads((ROOT / "docs" / "img" / f"{name}.json").read_text(encoding="utf-8"))
@@ -91,3 +95,40 @@ def test_the_madlad_alt_text_claims_only_what_the_data_shows():
     assert plot_madlad.alt(d) == (
         "chrF2 of MADLAD against the full system: the full system is ahead on 3 of 4 sets; "
         "on convencao.tsv MADLAD scores 55.9 and the full system 96.1.")
+
+
+OVERLAP = json.loads((ROOT / "bench" / "opus-mt-overlap.json").read_text(encoding="utf-8"))
+FIRST_STAGE = "pretraining (pt2mirandese synthetic)"
+SECOND_STAGE = "fine-tune (native_backtranslated + wikisource_literary_v2)"
+
+
+def test_the_opus_mt_outputs_have_one_row_for_each_gold_row():
+    for system in ("opus-mt-pt-mwl", "opus-mt-mwl-pt"):
+        for path in sorted((ROOT / "bench" / system).glob("*.tsv")):
+            gold = evaluate.read(ROOT / "gold" / path.name)
+            hyps = evaluate.read(path)
+            assert [h["id"] for h in hyps] == [r["id"] for r in gold]
+            assert all(h["hyp"].strip() for h in hyps)
+
+
+def test_the_opus_mt_limits_are_those_of_the_overlap_file():
+    sets = OVERLAP["sets"]
+    # The pair counts of the training stages are those of the model cards.
+    assert "used 986,878 pairs: Portuguese sentences" in PAGE
+    assert "(56,589 pairs:" in PAGE and "(5,006 pairs:" in PAGE
+    assert OVERLAP["training pairs"][SECOND_STAGE] == 56_589 + 5_006
+    test6, dev6 = sets["wikimedia_test.tsv"], sets["wikimedia_dev.tsv"]
+    assert (f"shared with the first-stage pairs by {test6[FIRST_STAGE]['mwl_6gram']} rows of `wikimedia_test.tsv` and "
+            f"{dev6[FIRST_STAGE]['mwl_6gram']} rows of `wikimedia_dev.tsv`, and with the second-stage pairs by "
+            f"{test6[SECOND_STAGE]['mwl_6gram']} and {dev6[SECOND_STAGE]['mwl_6gram']} rows") in PAGE
+    test, dev = sets["wikimedia_test.tsv"][FIRST_STAGE], sets["wikimedia_dev.tsv"][FIRST_STAGE]
+    assert (f"{test['pt']} rows of {sets['wikimedia_test.tsv']['rows']:,} have their Portuguese side in the first-stage "
+            f"pairs, and {test['pair']} have the whole pair") in PAGE
+    assert f"the counts are {dev['pt']} and {dev['pair']} of {sets['wikimedia_dev.tsv']['rows']}" in PAGE
+    assert sets["convencao.tsv"][SECOND_STAGE]["ids"]["pair"] == ["R06"]
+    assert "In `convencao.tsv`, one row (R06) is in the second-stage pairs." in PAGE
+    assert "No row of `tatoeba.tsv`, `sendim_sentences.tsv` or `sendim_vocab.tsv` is in the training pairs." in PAGE
+    assert sets["convencao.tsv"][FIRST_STAGE]["pair"] == 0
+    for name in ("tatoeba.tsv", "sendim_sentences.tsv", "sendim_vocab.tsv"):
+        for stage in (FIRST_STAGE, SECOND_STAGE):
+            assert sets[name][stage]["pt"] == sets[name][stage]["mwl"] == sets[name][stage]["pair"] == 0
