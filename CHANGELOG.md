@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1a1](https://github.com/TigreGotico/pt2mirandese/tree/0.5.1a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.5.0a1...0.5.1a1)
+
+**Merged pull requests:**
+
+- fix: a line of capitals keeps capitals after the article change [\#118](https://github.com/TigreGotico/pt2mirandese/pull/118) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.5.0a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.4.2a2...0.5.0a1)
@@ -395,11 +403,6 @@
 ## [0.0.1a2](https://github.com/TigreGotico/pt2mirandese/tree/0.0.1a2) (2026-11-03)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/e65daa30cf643491a06fc43f2a406c79b67ef6ba...0.0.1a2)
-
-**Merged pull requests:**
-
-- ci: add the alpha and stable release workflows [\#8](https://github.com/TigreGotico/pt2mirandese/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: spell regular verb endings as the Convenção model verbs [\#7](https://github.com/TigreGotico/pt2mirandese/pull/7) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 
 
