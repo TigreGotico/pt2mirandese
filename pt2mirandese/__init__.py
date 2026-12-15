@@ -530,12 +530,13 @@ def translate(text: str) -> str:
             out[i] = _case(tokens[i], rules(low, name=True))
             continue
         out[i] = _case(tokens[i], word(low))
+    _article_gender(tokens, out, words)
     # A one-letter capital reads as a word in a line of capitals: É is YE there, and Ye in a mixed-case line.
+    # _case cannot see the case of a one-letter result (L, from O), so the line is raised after the last step
+    # that writes a word.
     if len(words) > 1 and all_caps:
         for i in words:
-            if len(tokens[i]) == 1:
-                out[i] = out[i].upper()
-    _article_gender(tokens, out, words)
+            out[i] = out[i].upper()
     return _elide("".join(out))
 
 

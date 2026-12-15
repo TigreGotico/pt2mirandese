@@ -41,7 +41,8 @@ The spelling follows the 2000 Adenda to the Convenção, which writes *ie*, *uo*
    10. Spell a capitalized word inside a sentence as a proper name: it keeps its *V* and its initial *l-*.
    11. Otherwise, look up the word (see the next section).
 5. Change each article to agree with the Mirandese noun after it. See [Articles and gender](articles-and-gender.md).
-6. Elide *la*, *l*, *de* and *que* before an unaccented vowel or *h*: *l'alma*, *d'outro*, *qu'el*.
+6. In a line of capitals with two words or more, write every word in capitals, so that a changed article (*O* > *LA*) keeps the case of the line.
+7. Elide *la*, *l*, *de* and *que* before an unaccented vowel or *h*: *l'alma*, *d'outro*, *qu'el*.
 
 ## Word lookup
 
