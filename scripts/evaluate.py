@@ -90,9 +90,15 @@ def results(sets=SETS):
         if (ROOT / "bench" / "madlad" / name).exists():
             out[name]["madlad"] = cell(name, saved_hyps(ROOT / "bench" / "madlad", name, rows))
     for name, rows in gold.items():
+        if (ROOT / "bench" / "opus-mt-pt-mwl" / name).exists():
+            out[name]["opus"] = cell(name, saved_hyps(ROOT / "bench" / "opus-mt-pt-mwl", name, rows))
+    for name, rows in gold.items():
         for key, hyps in (("reverse", [to_portuguese(r["mwl"]) for r in rows]), ("reverse_copy", [r["mwl"] for r in rows])):
             exact, chrf = score_reverse(rows, hyps)
             out[name][key] = {"exact": round(exact, 3), "chrf2": round(chrf, 1)}
+        if (ROOT / "bench" / "opus-mt-mwl-pt" / name).exists():
+            exact, chrf = score_reverse(rows, saved_hyps(ROOT / "bench" / "opus-mt-mwl-pt", name, rows))
+            out[name]["opus_reverse"] = {"exact": round(exact, 3), "chrf2": round(chrf, 1)}
     with no_lexicon():
         for name, rows in gold.items():
             out[name]["rules"] = cell(name, [translate(r["pt"]) for r in rows])
@@ -113,6 +119,17 @@ def madlad_table(res):
     lines = ["| Set | MADLAD: exact | MADLAD: chrF2 |", "| :--- | ---: | ---: |"]
     lines += [f"| `{name}` | {r['madlad']['exact']:.3f} | {r['madlad']['chrf2']:.1f} |"
               for name, r in res.items() if "madlad" in r]
+    return "\n".join(lines)
+
+
+def opus_table(res):
+    """The opus-mt table of docs/evaluation.md."""
+    lines = ["| Set | Rows | opus-mt-pt-mwl: exact | opus-mt-pt-mwl: chrF2 | Full system: chrF2 "
+             "| opus-mt-mwl-pt: exact | opus-mt-mwl-pt: chrF2 | `to_portuguese`: chrF2 |",
+             "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    lines += [f"| `{name}` | {r['rows']:,} | {r['opus']['exact']:.3f} | {r['opus']['chrf2']:.1f} | {r['full']['chrf2']:.1f} "
+              f"| {r['opus_reverse']['exact']:.3f} | {r['opus_reverse']['chrf2']:.1f} | {r['reverse']['chrf2']:.1f} |"
+              for name, r in res.items() if "opus" in r]
     return "\n".join(lines)
 
 
@@ -137,7 +154,7 @@ def main():
     if args.write:
         res = results()
         Path(args.write).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
-        print(f"{len(SETS)} sets in, {len(res)} out: {args.write}\n\n{scores_table(res)}\n\n{madlad_table(res)}\n\n{reverse_table(res)}")
+        print(f"{len(SETS)} sets in, {len(res)} out: {args.write}\n\n{scores_table(res)}\n\n{madlad_table(res)}\n\n{opus_table(res)}\n\n{reverse_table(res)}")
         return
     if not args.gold:
         ap.error("give a gold file, or --write FILE")

@@ -1,7 +1,7 @@
 # Evaluation
 <!-- agent-hint
 covers: the gold sets, the scores and the exact command that prints each one
-source: scripts/evaluate.py; bench/results.json; gold/README.md; bench/madlad/
+source: scripts/evaluate.py; bench/results.json; gold/README.md; bench/madlad/; bench/opus-mt-pt-mwl/; bench/opus-mt-mwl-pt/; bench/opus-mt-overlap.json
 generated: no for the page. scripts/evaluate.py --write bench/results.json writes the result file and prints the two score tables. The figures in img/ come from img/plot_*.py and bench/results.json.
 verify: python3 -m pytest -q tests/test_results.py
 see: sources.md
@@ -94,7 +94,7 @@ The package uses all the parallel text there is, because Mirandese text is scarc
 
 ## Other systems
 
-Three other Portuguese to Mirandese systems exist. MADLAD-400 3B (Google, Apache-2.0) is the model that MinT, the Wikimedia translation service, serves for this pair. [tradutor_pertues_mirandes](https://github.com/guillaumeperes/tradutor_pertues_mirandes) is a rule-based translator in JavaScript, with no licence file. L Palrador is a rule-based translator by Sendim em Linha, scored below. Apertium has no Mirandese pair. This page compares pt2mirandese with MADLAD and with L Palrador. `scripts/baselines.py` runs the CTranslate2 build `santhosh/madlad400-3b-ct2` on the CPU in int8, with greedy decoding, and writes `bench/madlad/`.
+Three other Portuguese to Mirandese systems exist. MADLAD-400 3B (Google, Apache-2.0) is the model that MinT, the Wikimedia translation service, serves for this pair. [tradutor_pertues_mirandes](https://github.com/guillaumeperes/tradutor_pertues_mirandes) is a rule-based translator in JavaScript, with no licence file. L Palrador is a rule-based translator by Sendim em Linha, scored below. Apertium has no Mirandese pair. This page compares pt2mirandese with MADLAD, with L Palrador and with the two opus-mt models of TigreGotico. `scripts/baselines.py` runs the CTranslate2 build `santhosh/madlad400-3b-ct2` on the CPU in int8, with greedy decoding, and writes `bench/madlad/`.
 
 ![chrF2 of MADLAD against the full system: the full system is ahead on every set, by 5.7 to 40.2 points; on convencao.tsv MADLAD scores 55.9 and the full system 96.1.](img/madlad.png)
 
@@ -114,6 +114,39 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/wikime
 The MADLAD scores are in `bench/results.json` too. The command above prints them from the saved output in `bench/madlad/`. Compare them with the full-system column above.
 
 MADLAD was trained on web text, which most likely includes the Mirandese Wikipedia, so its wikimedia scores can be high for that reason. On the everyday Tatoeba sentences it often copies the Portuguese (*Adeus*, *Vamos*) or loses the sense: *Olho por olho, dente por dente* becomes *L'ouro ye l dendro*.
+
+## opus-mt models
+
+TigreGotico publishes two neural models for this pair, both Apache-2.0 and both fine-tuned from `Helsinki-NLP/opus-mt-itc-itc`:
+
+- [`TigreGotico/opus-mt-pt-mwl`](https://huggingface.co/TigreGotico/opus-mt-pt-mwl), Portuguese to Mirandese, at revision `f9b1e74a003a6ef2cb8a46341d1ecf8b9602446f`, with the prefix `>>mwl<<`.
+- [`TigreGotico/opus-mt-mwl-pt`](https://huggingface.co/TigreGotico/opus-mt-mwl-pt), Mirandese to Portuguese, at revision `90afb08509b653af3f1045967e1af906163cb45e`, with the prefix `>>por<<`.
+
+`scripts/opus_hyps.py` translates the gold files with beam 5 on the CPU and writes `bench/opus-mt-pt-mwl/` and `bench/opus-mt-mwl-pt/`. The forward columns score the output against the `mwl` column, as for the translator. The reverse columns score it against the `pt` column, as for `to_portuguese`.
+
+![chrF2 of the opus-mt models against this package. Portuguese to Mirandese, translate scores higher than opus-mt-pt-mwl on 4 of 6 sets; Mirandese to Portuguese, to_portuguese scores higher than opus-mt-mwl-pt on 1 of 6 sets. On tatoeba.tsv: opus-mt-pt-mwl 63.2 and translate 64.3; opus-mt-mwl-pt 71.6 and to_portuguese 60.6.](img/opus.png)
+
+`img/plot_opus.py` makes this figure from `bench/results.json`.
+
+| Set | Rows | opus-mt-pt-mwl: exact | opus-mt-pt-mwl: chrF2 | Full system: chrF2 | opus-mt-mwl-pt: exact | opus-mt-mwl-pt: chrF2 | `to_portuguese`: chrF2 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `wikimedia_test.tsv` | 1,489 | 0.148 | 88.3 | 94.7 | 0.281 | 92.1 | 85.3 |
+| `wikimedia_dev.tsv` | 493 | 0.144 | 88.4 | 94.2 | 0.272 | 92.8 | 84.2 |
+| `tatoeba.tsv` | 35 | 0.371 | 63.2 | 64.3 | 0.514 | 71.6 | 60.6 |
+| `convencao.tsv` | 76 | 0.868 | 90.3 | 96.1 | 0.882 | 94.2 | 95.1 |
+| `sendim_sentences.tsv` | 86 | 0.140 | 75.0 | 73.9 | 0.198 | 77.9 | 70.1 |
+| `sendim_vocab.tsv` | 254 | 0.504 | 63.8 | 63.1 | 0.543 | 62.3 | 54.5 |
+
+```bash
+uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/tatoeba.tsv --hyps bench/opus-mt-pt-mwl
+```
+
+Read the table with these limits in mind:
+
+- The models are not independent of this package. The first training stage of both models used 986,881 pairs whose Mirandese side is the output of pt2mirandese for Portuguese text. The second stage used 61,595 pairs from two sets of Mirandese text with Portuguese translations, `native_backtranslated` and `wikisource_literary_v2`. The filter of the training script removed a pair that shared its text or a word 6-gram with `tatoeba.tsv`, `sendim_sentences.tsv`, `sendim_vocab.tsv` or 7 rows of `convencao.tsv`. It did not check the wikimedia sets.
+- Some gold rows are in the training pairs (`bench/opus-mt-overlap.json`). In `wikimedia_test.tsv`, 66 rows of 1,489 have their Portuguese side in the first-stage pairs, and 28 have the whole pair. In `wikimedia_dev.tsv` the counts are 26 and 10 of 493. In `convencao.tsv`, one row (R06) is in the second-stage pairs. No row of `tatoeba.tsv`, `sendim_sentences.tsv` or `sendim_vocab.tsv` is in the training pairs.
+- The word lists of pt2mirandese come from all the gold files, so its columns describe text that the word lists contain. This favours pt2mirandese on every set.
+- `sendim_vocab.tsv` holds single words, and the models translate sentences.
 
 ## L Palrador
 

@@ -1,0 +1,48 @@
+{
+ "sets": [
+  "wikimedia_test.tsv",
+  "wikimedia_dev.tsv",
+  "tatoeba.tsv",
+  "convencao.tsv",
+  "sendim_sentences.tsv",
+  "sendim_vocab.tsv"
+ ],
+ "panels": {
+  "Portuguese to Mirandese": {
+   "opus-mt-pt-mwl": [
+    88.3,
+    88.4,
+    63.2,
+    90.3,
+    75.0,
+    63.8
+   ],
+   "translate": [
+    94.7,
+    94.2,
+    64.3,
+    96.1,
+    73.9,
+    63.1
+   ]
+  },
+  "Mirandese to Portuguese": {
+   "opus-mt-mwl-pt": [
+    92.1,
+    92.8,
+    71.6,
+    94.2,
+    77.9,
+    62.3
+   ],
+   "to_portuguese": [
+    85.3,
+    84.2,
+    60.6,
+    95.1,
+    70.1,
+    54.5
+   ]
+  }
+ }
+}

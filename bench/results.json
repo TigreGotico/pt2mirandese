@@ -13,6 +13,10 @@
    "exact": 0.144,
    "chrf2": 89.0
   },
+  "opus": {
+   "exact": 0.148,
+   "chrf2": 88.3
+  },
   "reverse": {
    "exact": 0.07,
    "chrf2": 85.3
@@ -20,6 +24,10 @@
   "reverse_copy": {
    "exact": 0.0,
    "chrf2": 63.0
+  },
+  "opus_reverse": {
+   "exact": 0.281,
+   "chrf2": 92.1
   },
   "rules": {
    "exact": 0.083,
@@ -40,6 +48,10 @@
    "exact": 0.114,
    "chrf2": 88.4
   },
+  "opus": {
+   "exact": 0.144,
+   "chrf2": 88.4
+  },
   "reverse": {
    "exact": 0.055,
    "chrf2": 84.2
@@ -47,6 +59,10 @@
   "reverse_copy": {
    "exact": 0.0,
    "chrf2": 62.8
+  },
+  "opus_reverse": {
+   "exact": 0.272,
+   "chrf2": 92.8
   },
   "rules": {
    "exact": 0.097,
@@ -67,6 +83,10 @@
    "exact": 0.029,
    "chrf2": 48.0
   },
+  "opus": {
+   "exact": 0.371,
+   "chrf2": 63.2
+  },
   "reverse": {
    "exact": 0.371,
    "chrf2": 60.6
@@ -74,6 +94,10 @@
   "reverse_copy": {
    "exact": 0.029,
    "chrf2": 36.9
+  },
+  "opus_reverse": {
+   "exact": 0.514,
+   "chrf2": 71.6
   },
   "rules": {
    "exact": 0.229,
@@ -94,6 +118,10 @@
    "exact": 0.276,
    "chrf2": 55.9
   },
+  "opus": {
+   "exact": 0.868,
+   "chrf2": 90.3
+  },
   "reverse": {
    "exact": 0.934,
    "chrf2": 95.1
@@ -101,6 +129,10 @@
   "reverse_copy": {
    "exact": 0.0,
    "chrf2": 38.8
+  },
+  "opus_reverse": {
+   "exact": 0.882,
+   "chrf2": 94.2
   },
   "rules": {
    "exact": 0.697,
@@ -140,6 +172,10 @@
    "exact": 0.093,
    "chrf2": 73.9
   },
+  "opus": {
+   "exact": 0.14,
+   "chrf2": 75.0
+  },
   "reverse": {
    "exact": 0.07,
    "chrf2": 70.1
@@ -147,6 +183,10 @@
   "reverse_copy": {
    "exact": 0.0,
    "chrf2": 43.9
+  },
+  "opus_reverse": {
+   "exact": 0.198,
+   "chrf2": 77.9
   },
   "rules": {
    "exact": 0.058,
@@ -163,6 +203,10 @@
    "exact": 0.52,
    "chrf2": 63.1
   },
+  "opus": {
+   "exact": 0.504,
+   "chrf2": 63.8
+  },
   "reverse": {
    "exact": 0.366,
    "chrf2": 54.5
@@ -170,6 +214,10 @@
   "reverse_copy": {
    "exact": 0.012,
    "chrf2": 36.6
+  },
+  "opus_reverse": {
+   "exact": 0.543,
+   "chrf2": 62.3
   },
   "rules": {
    "exact": 0.24,
