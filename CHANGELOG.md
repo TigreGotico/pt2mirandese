@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.5.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.5.2a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.5.1a2...0.5.2a1)
+
+**Merged pull requests:**
+
+- fix: the opus-mt overlap file counts the first-stage pairs that the training used [\#124](https://github.com/TigreGotico/pt2mirandese/pull/124) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.5.1a2](https://github.com/TigreGotico/pt2mirandese/tree/0.5.1a2) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.5.1a1...0.5.1a2)
+
+**Merged pull requests:**
+
+- docs: score the TigreGotico opus-mt models on the gold sets [\#121](https://github.com/TigreGotico/pt2mirandese/pull/121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.1a1](https://github.com/TigreGotico/pt2mirandese/tree/0.5.1a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.5.0a1...0.5.1a1)
@@ -388,17 +404,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.1a3...0.0.1a4)
 
-**Merged pull requests:**
-
-- docs: baselines docstring names no sole other system [\#12](https://github.com/TigreGotico/pt2mirandese/pull/12) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.0.1a3](https://github.com/TigreGotico/pt2mirandese/tree/0.0.1a3) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.1a2...0.0.1a3)
-
-**Merged pull requests:**
-
-- docs: name the other rule-based Mirandese translator [\#11](https://github.com/TigreGotico/pt2mirandese/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.0.1a2](https://github.com/TigreGotico/pt2mirandese/tree/0.0.1a2) (2026-11-03)
 
