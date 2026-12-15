@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.2a2](https://github.com/TigreGotico/pt2mirandese/tree/0.4.2a2) (2026-12-14)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.4.2a1...0.4.2a2)
+
+**Merged pull requests:**
+
+- docs: plot the reverse and L Palrador score tables [\#114](https://github.com/TigreGotico/pt2mirandese/pull/114) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.4.2a1) (2026-12-14)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.4.1a2...0.4.2a1)
@@ -386,8 +394,6 @@
 - fix: spell regular verb endings as the Convenção model verbs [\#7](https://github.com/TigreGotico/pt2mirandese/pull/7) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat: carry a verb's Mirandese stem to all its forms [\#6](https://github.com/TigreGotico/pt2mirandese/pull/6) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat: native speaker corrections, MADLAD baseline and browser demo [\#5](https://github.com/TigreGotico/pt2mirandese/pull/5) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: add the Lhenguabase word list and clean the Tatoeba gold [\#3](https://github.com/TigreGotico/pt2mirandese/pull/3) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: learn the word list from all parallel data and follow the Convenção [\#2](https://github.com/TigreGotico/pt2mirandese/pull/2) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 
 
