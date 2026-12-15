@@ -113,13 +113,20 @@ def test_the_opus_mt_outputs_have_one_row_for_each_gold_row():
 
 def test_the_opus_mt_limits_are_those_of_the_overlap_file():
     sets = OVERLAP["sets"]
-    assert f"used {OVERLAP['training pairs'][FIRST_STAGE]:,} pairs whose Mirandese side" in PAGE
-    assert f"used {OVERLAP['training pairs'][SECOND_STAGE]:,} pairs from two sets" in PAGE
+    # The overlap file counts the first stage before the training script removed the 3 pairs that are also in the second stage.
+    assert f"used {OVERLAP['training pairs'][FIRST_STAGE] - 3:,} pairs: Portuguese sentences" in PAGE
+    assert f"Of these {OVERLAP['training pairs'][SECOND_STAGE]:,} pairs, 60,364 were training pairs and 1,231" in PAGE
+    test6, dev6 = sets["wikimedia_test.tsv"], sets["wikimedia_dev.tsv"]
+    assert (f"shared with the first-stage pairs by {test6[FIRST_STAGE]['mwl_6gram']} rows of `wikimedia_test.tsv` and "
+            f"{dev6[FIRST_STAGE]['mwl_6gram']} rows of `wikimedia_dev.tsv`, and with the second-stage pairs by "
+            f"{test6[SECOND_STAGE]['mwl_6gram']} and {dev6[SECOND_STAGE]['mwl_6gram']} rows") in PAGE
     test, dev = sets["wikimedia_test.tsv"][FIRST_STAGE], sets["wikimedia_dev.tsv"][FIRST_STAGE]
     assert (f"{test['pt']} rows of {sets['wikimedia_test.tsv']['rows']:,} have their Portuguese side in the first-stage "
             f"pairs, and {test['pair']} have the whole pair") in PAGE
     assert f"the counts are {dev['pt']} and {dev['pair']} of {sets['wikimedia_dev.tsv']['rows']}" in PAGE
     assert sets["convencao.tsv"][SECOND_STAGE]["ids"]["pair"] == ["R06"]
+    assert "In `convencao.tsv`, one row (R06) is in the second-stage pairs." in PAGE
+    assert "No row of `tatoeba.tsv`, `sendim_sentences.tsv` or `sendim_vocab.tsv` is in the training pairs." in PAGE
     assert sets["convencao.tsv"][FIRST_STAGE]["pair"] == 0
     for name in ("tatoeba.tsv", "sendim_sentences.tsv", "sendim_vocab.tsv"):
         for stage in (FIRST_STAGE, SECOND_STAGE):

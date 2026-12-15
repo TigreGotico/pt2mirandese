@@ -4,8 +4,9 @@ Decoding: beam 5, max_new_tokens 300, batch 16, inputs cut at 512 tokens, CPU. P
     python scripts/opus_hyps.py TigreGotico/opus-mt-pt-mwl f9b1e74a003a6ef2cb8a46341d1ecf8b9602446f pt ">>mwl<< " gold bench/opus-mt-pt-mwl
     python scripts/opus_hyps.py TigreGotico/opus-mt-mwl-pt 90afb08509b653af3f1045967e1af906163cb45e mwl ">>por<< " gold bench/opus-mt-mwl-pt
 
-It needs torch, transformers and sentencepiece, which are not dependencies of this package. Each run translates
-every file in GOLD_DIR: remove the files that are not scored first."""
+It needs torch, transformers and sentencepiece, which are not dependencies of this package. It translates the six
+sets of SETS in GOLD_DIR. The files in bench/ come from torch 2.15.0+cpu,
+transformers 5.27.1 and Python 3.14."""
 import csv, os, sys, torch, transformers
 from transformers import MarianMTModel, MarianTokenizer
 repo, rev, col, prefix, gold, out = sys.argv[1:7]
@@ -13,7 +14,8 @@ torch.set_num_threads(2)
 tok = MarianTokenizer.from_pretrained(repo, revision=rev); m = MarianMTModel.from_pretrained(repo, revision=rev).eval()
 print(repo, rev, "torch", torch.__version__, "transformers", transformers.__version__, flush=True)
 os.makedirs(out, exist_ok=True)
-for name in sorted(os.listdir(gold)):
+SETS = ("convencao.tsv", "sendim_sentences.tsv", "sendim_vocab.tsv", "tatoeba.tsv", "wikimedia_dev.tsv", "wikimedia_test.tsv")
+for name in SETS:
     rows = list(csv.DictReader(open(f"{gold}/{name}", encoding="utf-8", newline=""), delimiter="\t"))
     hyps = []
     for k in range(0, len(rows), 16):

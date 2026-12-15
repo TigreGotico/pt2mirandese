@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from plot_style import save
 
 ROOT = Path(__file__).parent.parent.parent
-PANELS = (("Portuguese to Mirandese", (("opus", "opus-mt-pt-mwl"), ("full", "translate"))),
+PANELS = (("Portuguese to Mirandese", (("opus", "opus-mt-pt-mwl"), ("full", "Full system"))),
           ("Mirandese to Portuguese", (("opus_reverse", "opus-mt-mwl-pt"), ("reverse", "to_portuguese"))))
 
 
