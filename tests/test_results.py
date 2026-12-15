@@ -113,9 +113,10 @@ def test_the_opus_mt_outputs_have_one_row_for_each_gold_row():
 
 def test_the_opus_mt_limits_are_those_of_the_overlap_file():
     sets = OVERLAP["sets"]
-    # The overlap file counts the first stage before the training script removed the 3 pairs that are also in the second stage.
-    assert f"used {OVERLAP['training pairs'][FIRST_STAGE] - 3:,} pairs: Portuguese sentences" in PAGE
-    assert f"Of these {OVERLAP['training pairs'][SECOND_STAGE]:,} pairs, 60,364 were training pairs and 1,231" in PAGE
+    # The pair counts of the training stages are those of the model cards.
+    assert "used 986,878 pairs: Portuguese sentences" in PAGE
+    assert "(56,589 pairs:" in PAGE and "(5,006 pairs:" in PAGE
+    assert OVERLAP["training pairs"][SECOND_STAGE] == 56_589 + 5_006
     test6, dev6 = sets["wikimedia_test.tsv"], sets["wikimedia_dev.tsv"]
     assert (f"shared with the first-stage pairs by {test6[FIRST_STAGE]['mwl_6gram']} rows of `wikimedia_test.tsv` and "
             f"{dev6[FIRST_STAGE]['mwl_6gram']} rows of `wikimedia_dev.tsv`, and with the second-stage pairs by "
