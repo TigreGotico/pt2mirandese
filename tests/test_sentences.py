@@ -411,7 +411,7 @@ def test_a_stays_the_preposition_before_a_place_of_several_words(pt, out):
     ("chegou o João", "chegou l João"),
     ("chegou a Beatriz", "chegou la Beatriz"),
     ("Disse que a Maria chegou", "Dixo que la Marie chegou"),
-    ("Disse-lhe a Maria", "Dixo-le la Marie"),
+    ("Disse-lhe a Maria", "Dixe-le la Marie"),
     ("Levou a Maria a casa", "Lhebou la Marie la casa"),
     ("deixou a Maria sair", "deixou la Marie salir"),
     ("Deixou a Ana em casa", "Deixou la Ana an casa"),

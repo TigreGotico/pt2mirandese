@@ -37,7 +37,7 @@ abril	abril	Convenção 1999 p. 55
 
 ## Licence
 
-The code is Apache-2.0. The word lists in `pt2mirandese/data/` and the Wikipedia gold files are derived from CC-BY-SA 4.0 sources and are CC-BY-SA 4.0. `gold/tatoeba.tsv` is CC-BY 2.0 FR. No licence is stated by the author of the two Sendim files; published by the repository owner's decision.
+The code is Apache-2.0. The word lists in `pt2mirandese/data/` and the Wikipedia gold files are derived from CC-BY-SA 4.0 sources and are CC-BY-SA 4.0, except that they also draw on the two Sendim files: No licence is stated by the author; published by the repository owner's decision. `gold/tatoeba.tsv` is CC-BY 2.0 FR.
 
 ---
 [← Evaluation](evaluation.md) · [Home](index.md) · [Contributing →](contributing.md)

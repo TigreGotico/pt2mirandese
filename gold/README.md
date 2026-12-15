@@ -55,7 +55,7 @@ Native-written pairs from the course Sendim em Linha, by Amadeu Ferreira, at <ht
 
 `sendim_sentences.tsv` has 86 sentence pairs from four lessons: lessons 127 and 129 (an idyll, 7 rows), 133 and 135 (a text on the *torga*, 24 rows), 145 and 146 (a parable of a father and seven sons, 33 rows) and 157 and 159 (a text on the ant, 22 rows). Each lesson prints a Mirandese text and its Portuguese translation. The `note` column says whether a pair joins one sentence of each text or one line of each text. The `source` column names the lesson. The `alt` column is empty.
 
-`sendim_vocab.tsv` has 254 word and phrase pairs from the vocabulary lessons 84 (103 rows), 85 (147 rows) and 86 (4 rows). The Portuguese side is the gloss of the lesson, and the `note` column holds the part of speech that the lesson prints. The `kind` column is `phrase` when the Portuguese side has a space and `word` when it has none. The `alt` column holds an accepted variant in 11 rows (for example *raçon* for *racion*).
+`sendim_vocab.tsv` has 254 word and phrase pairs from the vocabulary lessons 84 (103 rows), 85 (147 rows) and 86 (4 rows). The Portuguese side is the gloss of the lesson, and the `note` column holds the part of speech that the lesson prints. The `kind` column is `phrase` when the Portuguese side has a space and `word` when it has none. The `alt` column holds an accepted variant in 10 rows (for example *raçon* for *racion*).
 
 The word list in `pt2mirandese/data/lexicon.tsv` is built from these pairs, with the weight of a native text (3 in `scripts/learn_lexicon.py`). The Sendim variety has forms that differ from the Convenção, so a form from these files can differ from the one that the Convenção prints; the Convenção word list wins where both give a form.
 
