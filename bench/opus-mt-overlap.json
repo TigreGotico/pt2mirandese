@@ -1,7 +1,7 @@
 {
  "training pairs": {
   "fine-tune (native_backtranslated + wikisource_literary_v2)": 61595,
-  "pretraining (pt2mirandese synthetic)": 986881
+  "pretraining (pt2mirandese synthetic)": 986878
  },
  "sets": {
   "convencao.tsv": {
