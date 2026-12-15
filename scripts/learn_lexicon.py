@@ -9,7 +9,7 @@ the rules' output and differs from it. The translators split on some words (lhé
 form wins without a majority. A form that occurs once never enters the list, even with a high weight. The columns count and total of data/lexicon.tsv hold the weighted sums.
 
 The weights follow how far the Mirandese side is native writing. The Convenção rows (5) come from the orthography
-itself. The Tatoeba sentences (3) are short sentences that Mirandese speakers wrote. The Wikimedia pairs (1) are
+itself. The Tatoeba sentences (3) are short sentences that Mirandese speakers wrote. The Sendim pairs (3) are text that Amadeu Ferreira wrote in the Sendim variety. The Wikimedia pairs (1) are
 Wikipedia articles that editors translated from Portuguese, the mined pairs (1) are Mirandese Wikipedia sentences
 that are partly machine translation, and the back-translated pairs (1) are that text with a machine-made Portuguese
 side. A file that SOURCE_WEIGHT does not name stops the build. A perfect
@@ -39,6 +39,8 @@ NOT_PAIRS = {"cx_mint_era.tsv"}
 SOURCE_WEIGHT = {
     "convencao.tsv": 5,
     "tatoeba.tsv": 3,
+    "sendim_sentences.tsv": 3,
+    "sendim_vocab.tsv": 3,
     "wikimedia_train.tsv": 1,
     "wikimedia_dev.tsv": 1,
     "wikimedia_test.tsv": 1,

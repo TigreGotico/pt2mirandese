@@ -72,7 +72,8 @@ def no_lexicon():
 
 ROOT = Path(__file__).parent.parent
 #: The sets of the result file, in the row order of the tables in docs/evaluation.md.
-SETS = ("wikimedia_test.tsv", "wikimedia_dev.tsv", "tatoeba.tsv", "convencao.tsv", "wikipedia_mined.tsv")
+SETS = ("wikimedia_test.tsv", "wikimedia_dev.tsv", "tatoeba.tsv", "convencao.tsv", "wikipedia_mined.tsv",
+        "sendim_sentences.tsv", "sendim_vocab.tsv")
 
 
 def results(sets=SETS):

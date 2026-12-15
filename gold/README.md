@@ -4,7 +4,7 @@ Every file has the same columns.
 
 | Column | Content |
 | --- | --- |
-| `id` | `w` + line number in the OPUS release, `t` + Tatoeba sentence id, `R` + rule id, `m` + mined pair number, or `u` + back-translated sentence number |
+| `id` | `w` + line number in the OPUS release, `t` + Tatoeba sentence id, `R` + rule id, `m` + mined pair number, `u` + back-translated sentence number, `sx_` + text and position for a Sendim sentence, or `sv_` + number for a Sendim word |
 | `pt` | the European Portuguese |
 | `mwl` | the Mirandese reference |
 | `alt` | other accepted forms, separated by `|` |
@@ -48,6 +48,18 @@ Wikipedia text is CC-BY-SA 4.0, so both files are CC-BY-SA 4.0.
 76 example pairs from the *Convenção Ortográfica da Língua Mirandesa* (1999), one per rule, each with its PDF page. The Mirandese is written in the spelling of the 2000 Adenda (*ie*, *uo*, *ye*). Most Portuguese sides are glosses of the printed Mirandese, as the `note` column says. Two rows follow other sources: 200 is *dous cientos* by a native-speaker ruling, with *duzientos* as an alternative, and the 3rd plural forms accept the form without an accent that the corpus writes.
 
 The rules come from the same book, so this set measures coverage of the norm, not translation of unseen text.
+
+## sendim_sentences.tsv, sendim_vocab.tsv
+
+Native-written pairs from the course Sendim em Linha, by Amadeu Ferreira, at <https://sendim.net>. The Mirandese side is the Sendim variety of Mirandese, which the author wrote. The Portuguese side is the author's translation.
+
+`sendim_sentences.tsv` has 86 sentence pairs from four lessons: lessons 127 and 129 (an idyll, 7 rows), 133 and 135 (a text on the *torga*, 24 rows), 145 and 146 (a parable of a father and seven sons, 33 rows) and 157 and 159 (a text on the ant, 22 rows). Each lesson prints a Mirandese text and its Portuguese translation. The `note` column says whether a pair joins one sentence of each text or one line of each text. The `source` column names the lesson. The `alt` column is empty.
+
+`sendim_vocab.tsv` has 254 word and phrase pairs from the vocabulary lessons 84 (103 rows), 85 (147 rows) and 86 (4 rows). The Portuguese side is the gloss of the lesson, and the `note` column holds the part of speech that the lesson prints. The `kind` column is `phrase` when the Portuguese side has a space and `word` when it has none. The `alt` column holds an accepted variant in 11 rows (for example *raçon* for *racion*).
+
+The word list in `pt2mirandese/data/lexicon.tsv` is built from these pairs, with the weight of a native text (3 in `scripts/learn_lexicon.py`). The Sendim variety has forms that differ from the Convenção, so a form from these files can differ from the one that the Convenção prints; the Convenção word list wins where both give a form.
+
+No licence is stated by the author; published by the repository owner's decision.
 
 ## cx_mint_era.tsv
 
