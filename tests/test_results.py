@@ -19,13 +19,13 @@ RESULTS = json.loads((ROOT / "bench" / "results.json").read_text(encoding="utf-8
 PAGE = (ROOT / "docs" / "evaluation.md").read_text(encoding="utf-8")
 INDEX = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
 #: wikipedia_mined.tsv takes about 80 s to score, so the fresh run leaves it out.
-FAST = evaluate.SETS[:4]
+FAST = tuple(s for s in evaluate.SETS if s != "wikipedia_mined.tsv")
 
 
 def test_the_result_file_has_every_set_and_system():
     assert tuple(RESULTS) == evaluate.SETS
     systems = ["copy", "full", "madlad", "reverse", "reverse_copy", "rows", "rules"]
-    assert [sorted(r) for r in RESULTS.values()] == [systems] * 4 + [["copy", "full", "reverse", "reverse_copy", "rows", "rules"]]
+    assert [sorted(r) for r in RESULTS.values()] == [systems] * 4 + [["copy", "full", "reverse", "reverse_copy", "rows", "rules"]] * 3
 
 
 def test_a_fresh_run_gives_the_result_file():
@@ -81,7 +81,7 @@ def test_each_figure_holds_the_data_of_the_result_file(name, plot, source):
 def test_the_scores_alt_text_claims_only_what_the_data_shows():
     d = plot_scores.data()
     d["chrf2"]["Full system"][0] = 0.0
-    assert "above the copy on 4 of 5 sets and the rules alone on 4 of 5 sets" in plot_scores.alt(d)
+    assert "above the copy on 6 of 7 sets and the rules alone on 6 of 7 sets" in plot_scores.alt(d)
     assert "on every set" not in plot_scores.alt(d)
 
 

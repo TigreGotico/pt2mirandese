@@ -339,7 +339,7 @@ almaçudi	al-masudi	2	3
 almejar	almeijar	3	3
 almejava	almeijaba	2	2
 almocafa	al-mukafa	6	7
-almoço	almuorço	13	13
+almoço	almuorço	13	16
 alquimia	alquimia	17	25
 alsácia-lorena	alsácia-lhorena	2	2
 altera	altara	4	4
@@ -480,7 +480,7 @@ ano-novo	anho-nuobo	5	5
 anoitece	anuitece	2	2
 anoitecer	anuitecer	7	7
 anomalia	anomalia	7	7
-anos	anhos	3810	3900
+anos	anhos	3816	3906
 anos-luz	anhos-luç	16	16
 anprise	anprise	5	5
 ansiedade	ansiadade	20	21
@@ -568,7 +568,7 @@ aprende	daprende	8	9
 aprendem	daprenden	7	12
 aprendemos	daprendemos	2	2
 aprendendo	daprendendo	7	7
-aprender	daprender	49	52
+aprender	daprender	52	55
 aprendera	daprendera	3	3
 aprenderem	daprender	2	5
 aprendeu	daprendiu	40	41
@@ -1100,7 +1100,7 @@ bestança	béstiança	7	8
 bestas	béstias	7	8
 bestiança	béstiança	2	2
 bete-seã	bete-seana	2	2
-beterraba	raba	2	2
+beterraba	raba	5	5
 between	betwen	3	4
 bhagavad	bagabadguitá	6	11
 bias	bias	2	2
@@ -1136,8 +1136,8 @@ bloqueia	bloqueia	8	8
 bloqueiam	bloqueian	3	3
 bluetooth	bluetoth	3	3
 bnpparibas	bnpparibas	2	2
-boa	buona	283	292
-boas	buonas	90	95
+boa	buona	286	295
+boas	buonas	93	98
 boas-vindas	buonas-benidas	4	4
 bocadinho	cachico	2	2
 bocado	cacho	3	3
@@ -1166,7 +1166,7 @@ boneca	munheca	17	21
 boneco	caramono	2	2
 bonecos	caramonos	3	3
 bonitas	guapas	8	9
-bonito	guapo	7	7
+bonito	guapo	7	10
 bonitos	guapos	6	6
 bonneville	bonneville	3	3
 bons	buns	47	94
@@ -1205,7 +1205,7 @@ breviário	brebiário	2	2
 brigantia	brigantia	2	2
 brigham	brigham	13	19
 brinca	brinca	3	3
-brincar	brincar	12	12
+brincar	brincar	12	18
 brincava	brincaba	2	2
 britannia	britannia	2	2
 brixham	brixham	2	2
@@ -1232,11 +1232,11 @@ bórgia	bórgie	2	2
 bósnia-herzegovina	bósnia-heirzegobina	3	3
 bülow	bulow	4	4
 büttner	butner	2	2
-cabana	cabanha	14	14
+cabana	cabanha	17	17
 cabanada	cabanhada	2	2
 cabanagem	cabanhaige	6	11
 cabanas	cabanhas	5	8
-cabeleira	cableira	3	3
+cabeleira	cableira	3	6
 cabeleireiro	cableireiro	3	3
 cabeleireiros	cableireiros	4	4
 cabelo	pelo	30	31
@@ -1290,7 +1290,7 @@ caminham	caminan	2	4
 caminhando	caminando	3	3
 caminhante	caminante	7	7
 caminhantes	caminantes	3	3
-caminhar	caminar	11	11
+caminhar	caminar	14	14
 caminhava	caminaba	2	2
 caminhavam	caminában	3	3
 caminhos	caminos	96	98
@@ -1401,7 +1401,7 @@ carronada	caronada	3	3
 carru	karo	2	2
 caríntia	caríntie	2	2
 casa-museu	casa-museu	3	3
-casaco	jiqueta	2	3
+casaco	jiqueta	5	6
 casacos	jiquetas	2	2
 casar-nos	casar-nos	2	2
 casarão	casaron	3	4
@@ -1442,7 +1442,7 @@ cavalaria	cabalharie	67	83
 cavalariças	cabalhariças	2	3
 cavalariço	cabalhariço	2	2
 cavalcanti	cabalhcanti	4	6
-cavaleiro	cabalheiro	67	73
+cavaleiro	cabalheiro	70	76
 cavaleiros	cabalheiros	87	104
 cavalete	cabalhete	4	5
 cavalgada	cabalhgada	2	2
@@ -1567,6 +1567,7 @@ cidadão	cidadano	54	56
 cidadãos	cidadanos	200	208
 cidadãs	cidadanas	2	2
 cigarra	checharra	2	2
+cigarras	checharras	4	4
 cilindro	celindro	13	16
 cilindros	celindros	4	5
 cimento	cimento	11	21
@@ -1674,13 +1675,14 @@ colaboradoras	colaboradores	2	2
 colaborariam	colaboraran	2	2
 colebrooke	colebroke	2	2
 colectividades	coletebidades	2	2
+colete	jaleco	4	4
 coletividades	coletebidades	6	8
 colher	cuchara	7	8
 colhiam	colhian	2	2
 coliseu	coliseu	3	3
 collingwood	collingwod	2	2
 colmo	cuolmo	5	5
-colocar	poner	32	47
+colocar	poner	32	50
 colonia	colonia	2	2
 coloniais	queloniales	43	56
 colonial	quelonial	134	192
@@ -1762,7 +1764,7 @@ comoditização	comoditificaçon	2	2
 comores	quemores	3	5
 compacto	cirne	3	4
 compactos	cirnes	3	3
-companhia	cumpanha	223	237
+companhia	cumpanha	226	240
 companhias	cumpanhas	70	77
 comparar	acumparar	15	16
 compareciam	cumparecian	2	2
@@ -2314,7 +2316,7 @@ cúmbria	cumbria	3	3
 cāo	cāl	2	2
 daewoo	daewo	2	2
 daisi	daesi	3	3
-dali	deilhi	17	19
+dali	deilhi	17	22
 dam	dam	2	2
 damieta	damietta	5	6
 dance	beilce	6	9
@@ -2329,7 +2331,7 @@ david	david	112	157
 davidson	davidson	2	2
 davies	davies	2	3
 davis	davis	23	45
-daí	dende	139	150
+daí	dende	139	156
 debatiam	debatian	2	2
 debilitada	andeble	2	4
 debilitado	debelitado	2	4
@@ -2422,14 +2424,16 @@ derradeira	redadeira	41	56
 derradeiras	redadeiras	8	15
 derradeiro	redadeiro	45	66
 derradeiros	redadeiros	26	36
+derrete	derrite	30	34
 derrotam	derrótan	2	4
+desabafar	zabafar	4	4
 desabamento	zabamiento	2	2
 desabitada	zabitada	2	2
 desabitadas	zabitadas	2	2
 desaceleração	zaceleraçon	2	2
 desacelerou	zacelerou	2	2
 desacompanhadas	zacumpanhadas	2	2
-desacordo	zacordo	5	6
+desacordo	zacordo	8	9
 desacreditada	zacreditada	2	2
 desacreditado	zacreditado	3	3
 desacreditar	zacreditar	4	4
@@ -2438,9 +2442,9 @@ desafiado	zafiado	4	4
 desafiam	zafian	3	3
 desafiando	zafiando	5	5
 desafiante	zafiante	2	3
-desafiar	zafiar	7	7
+desafiar	zafiar	10	10
 desafiliação	zafeliaçon	2	2
-desafio	zafio	28	28
+desafio	zafio	31	31
 desafios	zafios	27	28
 desafiou	zafiou	5	5
 desafogar	zafogar	2	2
@@ -2673,7 +2677,7 @@ desfavorecidos	çfaborecidos	3	3
 desfavoráveis	çfaborables	5	5
 desfavorável	çfaborable	3	3
 desfaz	çfaç	2	2
-desfazer	çfazer	3	3
+desfazer	çfazer	6	6
 desfecho	çfecho	2	2
 desfeita	çfeita	2	2
 desfeito	çfeito	4	4
@@ -3004,7 +3008,7 @@ disser	dezir	2	2
 dissertação	dessertaçon	17	18
 dissertações	dessertaçones	2	2
 dissipam	dessípan	2	3
-disso	desso	630	654
+disso	desso	633	657
 dista	desta	9	9
 distancia	çtancia	5	6
 distante	loinge	19	34
@@ -3089,7 +3093,7 @@ dominicano	domenicano	3	3
 dominicanos	domenicanos	9	12
 dominik	domenik	2	2
 dominique	domenique	2	2
-dono	duonho	37	37
+dono	duonho	37	40
 donos	duonhos	49	50
 donostia	donostia	3	3
 dons	dones	15	15
@@ -3809,7 +3813,7 @@ estrelas	streilhas	199	203
 estrelinha	streilha	2	2
 estrume	stierco	2	3
 estréia	streia	9	9
-estômago	stómado	3	5
+estômago	stómado	6	8
 esão	san	3	3
 et	eit	96	131
 etab	etab	2	2
@@ -3919,10 +3923,10 @@ excecionais	scepcionales	3	4
 excecional	scepcional	7	11
 excecionalmente	scepcionalmente	4	4
 excediam	scedian	3	3
-excelente	eicelente	69	71
+excelente	eicelente	72	74
 excelentes	eicelentes	28	29
 excelsas	eicelsas	2	2
-excelência	eiceléncia	36	37
+excelência	eiceléncia	36	40
 excelências	eiceléncias	2	2
 excepto	fuora	10	10
 exceptuamos	scetuamos	2	2
@@ -4040,7 +4044,7 @@ faction	façon	2	2
 facto'	fato	2	2
 faixa-título	faixa-títalo	2	2
 fajã	fajana	4	4
-falência	falhéncia	22	25
+falência	falhéncia	25	28
 familia	famelia	3	3
 familiae	fameliae	2	3
 familiar	fameliar	62	100
@@ -4062,7 +4066,7 @@ fazendeiros	agricultores	13	26
 fazendo-a	fazendo-a	3	3
 faça-se	fáigase	2	2
 fechada	cerrada	42	43
-fechadas	cerradas	10	10
+fechadas	cerradas	13	13
 fechados	cerrados	21	22
 fechar	ancerrar	15	16
 fedayin	fedayen	4	5
@@ -4097,7 +4101,7 @@ ferros	fierros	12	12
 fertilidade	fertelidade	23	34
 fertilizante	fertelizante	2	3
 fertilizantes	fertelizantes	8	12
-festas	fiestas	123	127
+festas	fiestas	126	130
 festejado	festeijado	3	3
 festejam	festeijan	2	2
 festejo	festeijo	3	3
@@ -4115,7 +4119,7 @@ ficado	quedado	36	37
 ficam	quedan	50	64
 ficando	quedando	101	105
 ficando-se	quedando-se	3	3
-ficara	quedara	3	3
+ficara	quedara	6	6
 ficarem	quedáren	6	7
 ficaria	quedarie	27	31
 ficariam	quedarian	11	11
@@ -4183,7 +4187,7 @@ flávia	flabie	3	6
 fobia	fobia	4	5
 focinho	çofino	2	3
 focinhos	çofinos	2	2
-fogo	fuogo	268	272
+fogo	fuogo	268	275
 fogo-de-artifício	fuogo-de-artifício	2	3
 fogos	fuogos	20	20
 foguetão	foguete	7	9
@@ -4212,7 +4216,7 @@ form	forn	5	7
 formariam	formarian	12	12
 forneceriam	fornecerian	3	3
 forneciam	fornecian	3	3
-forte	fuorte	548	558
+forte	fuorte	611	621
 fortemente	fuortemente	149	152
 fortes	fuortes	163	169
 fortuna	fertuna	25	33
@@ -4230,7 +4234,7 @@ forçados	fuorçados	34	37
 forçando	fuorçando	16	19
 forçando-o	fuorçando-lo	3	3
 forçando-os	fuorçando-los	6	6
-forças	fuorças	631	642
+forças	fuorças	637	648
 fossilizados	fosselizados	2	2
 fotoelétrico	fotoeilétrico	6	7
 fotografar	retratar	8	8
@@ -4317,7 +4321,7 @@ fáceis	fáceles	28	31
 fátua	fatwa	3	3
 fã	fana	7	8
 fãs	fanas	40	43
-férias	bacanças	21	22
+férias	bacanças	24	25
 fídias	fídies	13	14
 fósforo	cerilha	5	8
 fósforos	cerilhas	2	2
@@ -4345,7 +4349,7 @@ galinheiro	galhinheiro	2	2
 galo	galho	8	9
 galo-romana	galho-romana	2	2
 galo-românicas	galho-románicas	6	6
-galos	galhos	2	3
+galos	galhos	5	6
 gamurrini	gamurreni	3	3
 gandara	gandhara	2	2
 ganimedes	ganímedes	9	12
@@ -4359,7 +4363,7 @@ gasnévida	ghaznábida	2	2
 gasoso	gazoso	11	13
 gasóleo	gasólio	2	3
 gautengue	gauteng	2	2
-gavião	gabilan	2	2
+gavião	gabilan	5	5
 gazetinha	gazetenie	2	2
 gcc	gc	3	4
 geertje	gertje	2	2
@@ -4379,7 +4383,7 @@ generalizam	generalízan	2	2
 genjoo	genjo	2	2
 genpei	genpei	5	5
 gens	genes	3	4
-gente	giente	64	65
+gente	giente	67	68
 gentes	gientes	28	31
 geoestratégica	geo-stratégica	2	2
 geral	giral	824	848
@@ -4427,7 +4431,7 @@ gostam	gustan	6	10
 gostar	gustar	10	14
 gostaria	gustarie	13	13
 gostariam	gustarian	3	3
-gostava	gustaba	25	25
+gostava	gustaba	28	28
 gostavam	gustában	6	6
 gosto	gusto	64	65
 gostou	gustou	13	13
@@ -4529,7 +4533,7 @@ güeldres	gueldres	3	3
 güeyu	gueyu	2	2
 gülşenî	gulşenî	3	3
 ha-ba	habá	2	2
-habilidade	halbelidade	61	67
+habilidade	halbelidade	64	70
 habilidades	halbelidades	42	50
 habilidosa	halbelidosa	2	2
 habilidosos	halbelidosos	2	2
@@ -4578,7 +4582,7 @@ hebraicas	heibraicas	7	8
 hebraico	heibraico	97	108
 hebraicos	heibraicos	6	7
 hebreia	heibreia	3	3
-hebreu	heibreu	11	11
+hebreu	heibreu	14	14
 hebreus	heibreus	34	34
 hebrew-christian	heibrew-christian	2	2
 hebron	heibron	7	7
@@ -4624,6 +4628,7 @@ helenística	heilenística	15	17
 helenísticas	heilenísticas	2	3
 helenístico	heilenístico	13	14
 helenísticos	heilenísticos	2	2
+helesponto	heilesponto	4	5
 helicoides	heilicóides	2	2
 helicóptero	heilicótero	2	2
 helicópteros	heilicóteros	14	16
@@ -4683,11 +4688,11 @@ hepta	heita	2	2
 hepática	heipática	5	5
 hepáticas	heipáticas	4	4
 hepático	heipático	3	3
-hera	heira	6	6
+hera	heira	6	9
 heracleia	heiracleia	4	4
 heraclides	heiraclides	2	3
 herald	heirald	2	3
-herança	hardança	42	86
+herança	hardança	42	89
 heranças	ardanças	5	6
 herate	heirat	2	2
 herbert	heirbert	13	20
@@ -4698,6 +4703,7 @@ herbívoro	heirbíboro	2	2
 herbívoros	heirbíboros	6	6
 herc	heirc	5	5
 herculano	heirculano	10	13
+hercúleo	heircúleo	4	4
 herda	heirda	3	4
 herdada	heirdada	7	7
 herdadas	heirdadas	8	9
@@ -4705,11 +4711,11 @@ herdade	heirdade	4	4
 herdado	heirdado	17	23
 herdados	heirdados	7	9
 herdando	heirdando	4	4
-herdar	heirdar	6	7
+herdar	heirdar	6	10
 herdasse	heirdasse	2	2
 herdava	heirdaba	2	3
 herdeira	heirdeira	15	16
-herdeiro	heirdeiro	91	105
+herdeiro	heirdeiro	91	108
 herdeiros	heirdeiros	25	32
 herder	heirder	3	3
 herdou	heirdou	19	26
@@ -4777,7 +4783,7 @@ heréticos	heiréticos	15	17
 heródoto	heiródoto	20	25
 heróica	heiróica	10	10
 heróicas	heiróicas	3	3
-heróico	heiróico	4	4
+heróico	heiróico	4	7
 heróicos	heiróicos	2	2
 heróis	heiróis	60	72
 hesicasmo	heisicasmo	3	3
@@ -4786,7 +4792,7 @@ hesicastas	heisicastas	2	2
 hesitando	heisitando	2	2
 hesitante	heisitante	4	5
 hesitar	heisitar	4	4
-hesitação	heisitaçon	5	5
+hesitação	heisitaçon	8	8
 hesitações	heisitaçones	3	3
 hesitou	heisitou	4	5
 hesperiano	heisperiano	2	2
@@ -4902,7 +4908,7 @@ hipódromo	heipódromo	2	2
 hipólito	heipólito	3	3
 hipóstase	heipóstase	3	3
 hipóstases	heipóstases	2	2
-hipótese	heipótese	112	117
+hipótese	heipótese	115	120
 hipóteses	heipóteses	48	54
 hipônax	hipônax	2	3
 hiram'	hiran'	2	2
@@ -4978,7 +4984,7 @@ hoteleira	houteleira	5	5
 hoteleiras	houteleiras	2	2
 hoteleiro	houteleiro	3	4
 hotéis	houteles	32	32
-houve	houbo	306	340
+houve	houbo	312	346
 huceine	husayn	5	5
 huelsenbeck	huelsenbeck	4	4
 hueypoxtla	hueypoxtla	4	4
@@ -5034,7 +5040,6 @@ ibadã	ibadan	2	2
 ibarama	ibarama	2	2
 ibenes	ibenes	5	5
 iberia	iberia	2	3
-ibero	ibero	2	2
 ibero-americanas	eibero-amaricanas	2	2
 ibero-românicas	ibero-románicas	2	2
 ibero-românico	ibero-románico	3	4
@@ -5045,7 +5050,7 @@ ibne	ibn	41	61
 ibope	ibope	6	6
 ibraim	ibrahin	2	2
 ibuprofeno	ibuprofeno	6	6
-ibéria	ibéria	6	7
+ibéria	ibéria	6	10
 icamiabas	icamiabas	4	4
 icann	icann	2	2
 iceberg	iceberg	2	2
@@ -5220,7 +5225,7 @@ imitador	eimitador	2	2
 imitadores	eimitadores	4	4
 imitam	eimitan	3	3
 imitando	eimitando	2	2
-imitar	eimitar	18	18
+imitar	eimitar	18	21
 imitavam	eimitában	2	2
 imitação	eimitaçon	24	24
 imitações	eimitaçones	2	2
@@ -5561,11 +5566,11 @@ irineu	irineu	7	7
 iris	iris	4	4
 iriã	irian	2	2
 irlandesas	eirlandesas	2	2
-irmandade	armandade	14	16
+irmandade	armandade	17	19
 irmandades	armandades	5	5
 irmandinho	armandinho	2	2
 irmandinhos	armandinhos	2	2
-irmãos	armanos	221	224
+irmãos	armanos	224	227
 irmãs	armanas	31	32
 irmãzinha	armazica	2	2
 iron	iron	4	4
@@ -5725,7 +5730,7 @@ jainistas	jaenistas	2	4
 jammer	jammers	2	2
 janbaaz	janbaaç	2	2
 janbaz	janbaç	2	2
-janela	jinela	20	21
+janela	jinela	23	24
 janelas	jinelas	30	32
 janpath	janpath	4	4
 januário	januário	2	2
@@ -5740,7 +5745,7 @@ jeernam	jernan	3	3
 jejes	ewe	3	3
 jejuar	ayunar	4	4
 jejum	ayuno	23	23
-jerusalem	jarusalen	3	3
+jerusalem	jarusalen	6	6
 jerusalém	jarusalen	178	218
 jettenbühl	jettenbuhl	4	4
 jia	jia	6	6
@@ -5810,6 +5815,7 @@ labieno	lhabieno	5	5
 laborais	lhaborais	2	2
 laboreiro	lhaboreiro	3	3
 labrador	lhabrador	3	3
+labuta	lhabuta	4	5
 lacerda	lhacerda	3	4
 lactarius	lactarius	14	20
 lactase	lhatase	2	2
@@ -5818,7 +5824,7 @@ lactobacilos	lhatobacilos	2	2
 lactose	lhatose	7	7
 lactância	lhatáncia	7	7
 ladeada	lhadeada	5	5
-ladeira	lhadeira	8	10
+ladeira	lhadeira	8	13
 ladra	lhadra	3	4
 ladário	lhadário	30	38
 lagardelle	lhagardelle	2	2
@@ -5906,7 +5912,7 @@ lavoisier	lavoisier	23	23
 lavon	lhabon	3	3
 lavradas	lhabradas	2	3
 lavradores	lhabradores	6	10
-lavrar	arar	2	2
+lavrar	arar	2	5
 laxante	lhaxante	2	2
 lazio	lhazio	7	8
 lct	lct	4	4
@@ -5916,7 +5922,6 @@ lealmente	lhealmente	2	2
 lebre	lhiebre	3	5
 lebres	lhiebres	2	4
 leca	lheca	3	3
-lectivo	lhetibo	4	5
 lee	le	103	119
 leeds	leds	5	6
 leem	len	2	3
@@ -6200,6 +6205,7 @@ loiseleur-deslongchamps	loiseleur-çlongchamps	2	2
 loiça	lhoiça	6	7
 loja	lhoija	17	36
 lojas	lhoijas	32	60
+lombo	lhombo	5	7
 lomellino	lhomellino	4	4
 londona	lhondona	2	2
 londrina	lhondrina	4	5
@@ -6207,7 +6213,7 @@ longamente	lhongamente	5	9
 longas	lhongas	35	65
 longevas	lhongebas	2	2
 longitudinalmente	lhongitudinalmente	2	2
-longo	lhongo	406	903
+longo	lhongo	406	906
 longínqua	lhongínqua	2	5
 longínquas	lhongínquas	3	4
 loo	lo	2	2
@@ -6321,7 +6327,7 @@ lótus	lhótus	7	14
 lü	lu	6	6
 macapá	ñacapá	3	3
 macarthismo	macartismo	2	2
-macieira	maçaneira	3	3
+macieira	maçaneira	6	6
 macieiras	maçaneiras	2	2
 macrossociológicas	macro-sociológicas	2	2
 madia	madia	4	5
@@ -6416,11 +6422,11 @@ maximum	maximum	2	3
 maxwell	maxwell	19	19
 mazdeísmo	masdeísmo	10	11
 maçons	maçones	3	4
-maçã	maçana	23	24
+maçã	maçana	26	27
 maçãs	maçanas	9	9
 mealhada	mialhada	25	29
 mecanicistas	macanicistas	2	3
-mecanismo	macanismo	65	77
+mecanismo	macanismo	68	80
 mecanismos	macanismos	46	58
 mecânica	macánica	105	131
 mecânicamente	macánicamente	2	2
@@ -6571,14 +6577,14 @@ mobilização	moblizaçon	13	24
 mobilizou	moblizou	4	5
 modelação	modelaige	7	8
 moeda	moneda	135	211
-moedas	monedas	87	157
+moedas	monedas	90	160
 moenjodaro	mohenjo-daro	3	3
 mogóis	mogóis	2	3
 moinhos	molinos	38	38
 mojżesz	mojżsç	3	3
 moldam	móldan	2	2
 mole	dóndio	4	4
-moleiro	molineiro	3	5
+moleiro	molineiro	6	8
 moles	dóndios	3	3
 molinier	molenier	2	2
 molécular	molecular	2	3
@@ -6611,6 +6617,7 @@ moralia	moralia	2	2
 morango	morangano	5	7
 morashim	morashim	2	2
 morcegos	morcieganos	7	7
+morde	muorde	18	18
 mordomo	mardomo	7	7
 moreiruela	moreiruola	6	6
 morre	muorre	35	70
@@ -6712,7 +6719,7 @@ nascendo	nacendo	7	7
 nascente	nacente	68	73
 nascentes	nacentes	22	22
 nascença	nacença	3	3
-nascer	nacer	48	52
+nascer	nacer	51	55
 nascera	nacera	7	8
 nasceria	nacerie	4	5
 nasceriam	nacerian	2	2
@@ -6722,9 +6729,9 @@ nascia	nacie	11	18
 nasciam	nacian	8	9
 nascida	nacida	91	99
 nascidas	nacidas	5	7
-nascido	nacido	242	257
+nascido	nacido	245	260
 nascidos	nacidos	24	24
-nascimento	nacimiento	251	273
+nascimento	nacimiento	254	276
 nascimentos	nacimientos	8	11
 nashville	nashville	3	4
 natalia	natalia	2	2
@@ -6739,7 +6746,7 @@ navegabilidade	nabegabelidade	2	4
 nazificar	nazeficar	2	3
 nazim	nazim	2	2
 nazım	naçım	3	3
-nação	nacion	213	224
+nação	nacion	216	227
 nações	naciones	428	444
 nba	nba	2	2
 nbc	nbc	4	4
@@ -6776,7 +6783,7 @@ netinho	netico	2	2
 netos	nietos	12	13
 neutrão	néutron	4	6
 neutrões	néutrones	11	16
-neve	niebe	83	83
+neve	niebe	119	119
 never	never	2	2
 neves	niebes	21	27
 nevoeiro	nubrina	3	5
@@ -6792,7 +6799,7 @@ nilotinib	nilotenib	3	3
 nimule	númula	2	2
 ninhada	niada	2	2
 nipoo	nipo	3	3
-nisso	nesso	11	20
+nisso	nesso	14	23
 nisto	nesto	6	6
 niño	niñl	5	6
 nm	nn	11	17
@@ -6826,7 +6833,7 @@ novecentos	nuobecientos	7	7
 novel	noble	7	9
 novelesca	noblesca	2	3
 novial	novial	8	8
-novo	nuobo	1163	1192
+novo	nuobo	1166	1195
 novogárdia	nobgorod	4	4
 novos	nuobos	470	477
 noz	nuoç	3	3
@@ -7017,6 +7024,7 @@ oceânico	oceánico	15	22
 oceânicos	oceánicos	9	12
 ocicat	ocicat	3	3
 ociosidade	ociosidade	3	3
+oco	uoco	4	7
 ocorra	ocorra	9	9
 ocorram	ocorran	4	5
 ocorre	ocorre	149	204
@@ -7134,7 +7142,7 @@ ogoni	ogoni	4	4
 oic	oit	2	3
 oitavo	uitabo	19	19
 oitavos-de-final	uitabos-de-final	3	3
-oitocentos	uitecientos	7	8
+oitocentos	uitecientos	7	11
 ojibwe	ojibwe	5	5
 olabo	olabo	2	2
 olaria	olarie	3	4
@@ -7154,7 +7162,7 @@ olhar	mirar	40	40
 olhares	mirares	2	2
 olharmos	mirarmos	2	2
 olhava	miraba	4	4
-olho	uolho	116	119
+olho	uolho	119	122
 oligarquia	ouligarquia	10	14
 oligarquias	ouligarquias	7	7
 olimpia	oulimpia	2	2
@@ -7190,7 +7198,7 @@ onagros	onagros	2	2
 onassis	onassis	3	3
 onat	onat	2	2
 onatas	onatas	4	4
-onda	óndia	180	184
+onda	óndia	183	187
 onda-partícula	óndia-partícula	2	2
 ondas	óndias	134	135
 oneirocritica	oneirocritica	8	9
@@ -7216,7 +7224,7 @@ opep	opep	7	8
 operativos	ouperacionales	4	7
 operação	ouparaçon	117	183
 operações	ouparaçones	125	161
-operário	ouperário	32	49
+operário	ouperário	32	52
 operários	ouperários	40	62
 ophelia	ouphelia	3	3
 opinião	oupenion	95	143
@@ -7241,7 +7249,7 @@ opõe-se	oupone-se	6	7
 opõem	ouponen	3	6
 opúsculo	oupusclo	2	2
 orbium	orbium	5	7
-ordem	orde	651	671
+ordem	orde	654	674
 ordem'	orde'	3	3
 ordena	ourdena	22	22
 ordena-se	ourdena-se	2	2
@@ -7280,7 +7288,7 @@ ordre	ourdre	2	3
 oreamuno	oreamuno	4	4
 oregon	oregon	13	14
 orelha	oureilha	12	12
-orelhas	oureilhas	25	25
+orelhas	oureilhas	28	28
 orellana	orellana	2	2
 oreste	oriste	2	2
 oresteia	oresteia	7	8
@@ -7374,7 +7382,7 @@ osem	osem	3	3
 ossetas	ossétios	2	2
 osseto	ossétio	2	2
 ossetos	ossétios	3	3
-osso	uosso	22	22
+osso	uosso	25	25
 ossos	uossos	42	42
 ossétia	ossétie	7	7
 ostia	ostia	2	2
@@ -7395,7 +7403,7 @@ otávio	otábio	9	12
 otão	oton	4	8
 ourém	ourén	5	5
 outonos	outonhos	4	4
-oval	obal	4	4
+oval	obal	4	10
 ovelhas	canhonas	23	23
 over	over	4	7
 overbury	oberbury	2	2
@@ -7405,7 +7413,7 @@ ovetense	obetense	3	3
 oviedo	obiedo	22	46
 ovinos	obinos	3	5
 ovis	ovis	5	5
-ovo	uobo	14	14
+ovo	uobo	17	17
 ovos	uobos	42	42
 ovulação	obulaçon	7	7
 ovários	obairos	2	2
@@ -7419,7 +7427,7 @@ oxybeles	oxibles	2	2
 oxycoccos	oxycocos	2	2
 ozono	ozónio	3	4
 pacifism	pacifisn	2	2
-paciência	pacéncia	11	11
+paciência	pacéncia	14	14
 padaria	panadarie	5	5
 padarias	panadaries	6	6
 padeiro	panadeiro	4	4
@@ -7492,12 +7500,12 @@ patesi	patési	2	4
 patins	patines	10	10
 patos	parros	4	4
 patricia	patricia	4	6
-pau	palo	16	17
+pau	palo	34	35
 pau-brasil	palo-brasil	31	31
 paus	palos	5	9
 pavel	pable	4	5
 pavor	grima	5	5
-país	paíç	2139	2175
+país	paíç	2142	2178
 país-membro	paíç-nembro	3	3
 países-membros	países-nembros	9	9
 pcsd	pdsc	2	2
@@ -7506,7 +7514,7 @@ pederastia	pederastia	4	4
 pediam	pedian	9	9
 pediatria	pediatria	4	6
 pedirem	pediren	2	2
-pedra	piedra	275	300
+pedra	piedra	278	303
 pedras	piedras	98	121
 pedrinhas	chinas	2	3
 pedúnculo	pedúnclo	2	2
@@ -7516,7 +7524,7 @@ pejorativa	peijoratiba	5	7
 pejorativamente	peijoratibamente	2	2
 pejorativo	peijoratibo	6	7
 pejorativos	peijoratibos	3	3
-pele	piel	82	93
+pele	piel	82	96
 peles	piels	14	18
 penha	peinha	18	20
 penhas	peinhas	7	7
@@ -7528,8 +7536,8 @@ pequena	pequeinha	360	368
 pequenas	pequeinhas	269	272
 pequenina	pequeinha	11	11
 pequeninas	pequeinhas	4	4
-pequenino	pequeinho	3	3
-pequeno	pequeinho	334	338
+pequenino	pequeinho	6	6
+pequeno	pequeinho	349	353
 pequeno'	pequeinho'	2	3
 pequenos	pequeinhos	256	260
 perante	delantre	53	107
@@ -7554,7 +7562,7 @@ perfeitamente	purfeitamente	26	26
 perfeitas	purfeitas	5	5
 perfeito	purfeito	47	51
 perfeitos	purfeitos	6	9
-pergunta	pregunta	31	31
+pergunta	pregunta	31	34
 pergunta-se	pregunta-se	2	2
 perguntado	preguntado	6	6
 perguntamo-nos	preguntamo-mos	2	2
@@ -7608,7 +7616,7 @@ pessoalmente	pessonalmente	52	52
 pessoas	pessonas	1402	1422
 pestana	ceilha	35	35
 petacci	petaci	5	5
-petróleo	petrólio	159	173
+petróleo	petrólio	159	176
 petróleos	petrólios	3	4
 pevidém	pebidén	2	2
 peña	peñla	3	5
@@ -7718,7 +7726,7 @@ porco-espinho	cochino-spinho	2	3
 porcos	cochinos	20	22
 porquê	porquei	7	10
 portabilidade	portabelidade	2	3
-portas	puortas	89	89
+portas	puortas	92	92
 porto-vecchio	porto-bechio	3	3
 portugal	pertual	1698	1724
 portuguesa	pertuesa	921	955
@@ -7744,7 +7752,7 @@ possibilitaria	possiblitarie	2	2
 possibilitava	possiblitaba	2	4
 possibilitou	possiblitou	23	33
 possivelmente	possiblemente	161	162
-posso	puodo	7	7
+posso	puodo	10	10
 possui	ten	63	87
 possuidor	tendor	3	3
 possuidora	tendora	2	2
@@ -7799,7 +7807,7 @@ prefere-se	prefire-se	2	2
 preferenciais	prefrenciales	2	3
 preferiam	preferian	11	13
 pregos	crabos	5	5
-preguiças	preguícias	2	2
+preguiças	preguícias	2	5
 prejudique	perjudique	2	3
 premia	premia	2	2
 prenestino-labicano	prenestino-lhabicano	2	2
@@ -8127,7 +8135,7 @@ pólvora	pólbara	28	28
 póquer	poker	7	9
 pós-comunista	pós-quemunista	3	3
 pós-revolucionário	pós-rebolucionário	2	2
-pôde	pudo	56	70
+pôde	pudo	59	73
 pôde-se	pudo-se	4	4
 pānini	pāneni	6	8
 quadriculado	gradeamiento	2	2
@@ -8156,6 +8164,7 @@ quebrasse	quebrasse	2	2
 quebre	quebre	2	2
 quebrou	quebrou	13	13
 quedas	chimpas	11	22
+queijaria	queisarie	4	4
 queijeira	queiseira	4	4
 queijos	queisos	16	16
 queiroz	queirós	6	14
@@ -8192,7 +8201,7 @@ raio	centeilha	80	96
 raio-x	centeilha-x	2	3
 raios	centeilhas	49	62
 raios-x	centeilhas-x	4	5
-raiva	rábia	44	45
+raiva	rábia	47	48
 ram	ram	11	18
 ramessés	ramsés	2	2
 ramo	galho	120	178
@@ -8212,7 +8221,7 @@ raros	ralos	37	43
 raríssimas	raríssemas	2	3
 raríssimos	raríssemos	2	3
 raspado	rebocado	5	5
-rasteira	çancadielha	3	4
+rasteira	çancadielha	6	7
 rastreiam	rastreian	2	2
 ratinho	ratico	7	7
 ratoeira	rateira	3	3
@@ -8226,7 +8235,7 @@ reabilitado	reabelitado	2	2
 reabilitação	reabelitaçon	6	10
 readeiros	redadeiros	2	2
 readmitido	readmetido	2	2
-real	rial	611	647
+real	rial	614	650
 realce	rialce	6	6
 realeza	rialeza	24	24
 realidade	rialidade	321	324
@@ -8268,7 +8277,7 @@ realçar	rialçar	6	11
 realçava	rialçaba	2	2
 reaproximação	reaprossimaçon	6	6
 reatividade	reatebidade	2	2
-rebanho	ganado	2	2
+rebanho	ganado	11	11
 rebanhos	ganados	13	13
 rebate	debrebe	2	2
 recapturar	recaturar	4	5
@@ -8479,12 +8488,11 @@ resistores	resistors	3	3
 resolutions	resolutiones	2	2
 resolver	resulber	87	100
 resolvia	resolbia	2	2
-responde	respunde	14	16
 respondem	respunden	9	11
 respondendo	respundendo	10	11
 responder	respunder	52	54
 respondesse	respundisse	2	2
-respondeu	respundiu	66	67
+respondeu	respundiu	66	70
 respondeu-lhe	respundiu-le	2	2
 respondia	respundia	10	11
 respondiam	respundian	3	4
@@ -8617,17 +8625,17 @@ roxa	roixa	3	3
 roxas	roixas	3	3
 roxburgh	roxburgh	2	2
 roxo	roixo	5	6
-rua	rue	195	201
-ruas	rues	148	152
+rua	rue	198	204
+ruas	rues	151	155
 rubens	rubenes	3	4
 rugas	angúrrias	2	2
 ruins	ruines	2	3
 ruiz	ruiz	6	8
 ruptura	rutura	22	24
 rutules	rutuls	2	2
-ruído	rugido	23	26
+ruído	rugido	26	29
 ruídos	rugidos	4	4
-rãs	ranas	4	4
+rãs	ranas	7	7
 répteis	réteis	18	20
 rāmāyaṇa	rāmāyaṇla	2	2
 saavedra	saavedra	6	9
@@ -8668,7 +8676,7 @@ santuário	santuário	67	77
 santuários	santuários	32	40
 santíssimo	santíssemo	5	7
 sapateado	çapateado	4	5
-sapateiro	çapateiro	6	6
+sapateiro	çapateiro	9	9
 sapateiros	çapateiros	3	3
 sapatos	çapatos	18	18
 sapiens	sapienes	26	37
@@ -8708,7 +8716,7 @@ saída	salida	145	156
 saídas	salidas	24	24
 saíde	siyyid	7	7
 saône-et-loire	saóne-eit-loire	2	4
-saúde	salude	395	398
+saúde	salude	398	401
 saṅkhya	samkhya	2	2
 schneerson	schnerson	3	3
 school	schol	35	42
@@ -8900,6 +8908,7 @@ sobrepõem	subreponen	7	9
 sobressaem	subressaen	7	8
 sobressai	subressai	5	5
 sobressaindo-se	subressaindo-se	2	2
+sobressalto	subressalto	4	4
 sobretaxa	subretaxa	2	2
 sobretudo	subretodo	299	331
 sobrevida	subrebida	4	4
@@ -9665,7 +9674,7 @@ vaivém	baibén	18	21
 vaivéns	baibén	3	7
 vaixnavas	baixnabas	2	3
 vale	bal	327	349
-valente	baliente	8	9
+valente	baliente	11	12
 valentim	valentim	4	6
 valentin	valentin	4	7
 valentiniano	balenteniano	11	11
@@ -9715,7 +9724,7 @@ velejar	beleijar	3	4
 velha	bielha	124	132
 velhas	bielhas	34	34
 velhice	belheç	15	15
-velho	bielho	231	238
+velho	bielho	243	250
 velhos	bielhos	53	54
 venceslau	venceslau	2	3
 venceu	benceu	68	80
@@ -9735,7 +9744,7 @@ verband	verband	2	2
 verdejantes	berdeijantes	2	2
 veremudi	veremudi	2	2
 verlooghen	berloghen	3	3
-vermelha	burmeilha	130	134
+vermelha	burmeilha	133	137
 vermelhas	burmeilhas	24	25
 vermelho	burmeilho	176	188
 vermelhos	burmeilhos	32	36
@@ -9795,6 +9804,8 @@ villahermosa	villahermosa	2	3
 villarrubia	billarrubia	2	2
 vilã	bilana	2	3
 vimaranes	vimaranes	2	2
+vime	brime	21	23
+vimes	brimes	6	6
 vimioso	bumioso	25	31
 vimos	benimos	9	13
 vinagre	vinagre	8	14
@@ -9804,7 +9815,7 @@ vinda	benida	70	73
 vindas	benidas	28	31
 vindo	benido	131	141
 vindos	benidos	64	66
-vinha	benie	45	52
+vinha	benie	45	55
 vinhais	binhais	11	12
 vinhas	benies	11	12
 vinho	bino	115	118
@@ -9812,7 +9823,7 @@ vinhos	binos	41	42
 vinicius	vinicius	13	18
 vinilkosmo	vinilkosmo	2	2
 vinte-e-quatro	vinte-i-quatro	2	2
-viola	biuola	12	15
+viola	biuola	15	18
 viola-de-cocho	biuola-de-cocho	2	2
 violadas	stupradas	2	2
 violas	biuolas	2	3
@@ -9903,7 +9914,7 @@ voltaique	buoltaique	2	2
 voltaire	voltaire	24	39
 voltam	buoltan	6	11
 voltando	buoltando	22	32
-voltar	buoltar	33	71
+voltar	buoltar	33	74
 voltar-se	buoltar-se	3	4
 voltaria	buoltarie	7	13
 voltará	buoltará	4	7
@@ -9964,7 +9975,7 @@ worm	worn	7	7
 wrestlemania	wrestlemania	12	12
 wrestlemanias	wrestlemanias	2	2
 xadade	shaddad	2	2
-xadrezista	anxadrista	2	2
+xadrezista	anxadrista	2	5
 xamã	xamana	2	3
 xamãs	xamanas	6	6
 xancara	sankaracharya	15	30
@@ -10016,7 +10027,7 @@ yves	yves	2	2
 yü	yu	2	2
 yōsai	yōsal	2	2
 yǎn	yǎm	2	2
-zamora	çamora	41	46
+zamora	çamora	44	49
 zangado	anrabiado	4	4
 zect	zect	10	10
 zerbini	zerbeni	2	2
@@ -10071,17 +10082,17 @@ zł	çł	5	5
 óptico	ótico	6	6
 ópticos	óticos	2	2
 órfã	uorfana	3	3
-órfão	uorfon	6	9
+órfão	uorfon	6	12
 órfãos	uorfones	6	7
 órfãs	uorfanas	2	2
 órganon	uorgano	2	2
-órgão	uorgon	64	101
+órgão	uorgon	64	104
 órgãos	uorgones	66	113
 óvidio	obídio	2	2
 ônibus	carreira	37	72
 última	radadeira	145	278
 últimas	radadeiras	42	78
-último	radadeiro	167	314
+último	radadeiro	167	317
 últimos	redadeiros	220	365
 úrano	ourano	33	34
 úteis	úteles	45	47

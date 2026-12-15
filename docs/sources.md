@@ -32,11 +32,12 @@ abril	abril	Convenção 1999 p. 55
 - Wiktionary, Portuguese edition, Mirandese entries (CC-BY-SA 4.0).
 - Lhenguabase, the Mirandese lexical database on Wikibase Cloud (CC-BY-SA 4.0). `scripts/fetch_lhenguabase.py` downloads it.
 - Tatoeba (CC-BY 2.0 FR).
+- Amadeu Ferreira, Sendim em Linha, <https://sendim.net>: lesson texts and vocabulary lessons in the Sendim variety of Mirandese (`gold/sendim_sentences.tsv`, `gold/sendim_vocab.tsv`).
 - Wikidata (CC0), for the given names.
 
 ## Licence
 
-The code is Apache-2.0. The word lists in `pt2mirandese/data/` and the Wikipedia gold files are derived from CC-BY-SA 4.0 sources and are CC-BY-SA 4.0. `gold/tatoeba.tsv` is CC-BY 2.0 FR.
+The code is Apache-2.0. The word lists in `pt2mirandese/data/` and the Wikipedia gold files are derived from CC-BY-SA 4.0 sources and are CC-BY-SA 4.0, except that they also draw on the two Sendim files: No licence is stated by the author; published by the repository owner's decision. `gold/tatoeba.tsv` is CC-BY 2.0 FR.
 
 ---
 [← Evaluation](evaluation.md) · [Home](index.md) · [Contributing →](contributing.md)

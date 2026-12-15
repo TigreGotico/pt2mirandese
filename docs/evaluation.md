@@ -28,7 +28,7 @@ uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/conven
 
 The table holds the values of `bench/results.json`. The full-system columns are the scores of `scripts/evaluate.py` on the gold files. The rules-alone columns are the scores of the same command with `--no-lexicon`. That option switches off every word list in `pt2mirandese/data/`: the corpus and dictionary lexicon, the Convenção word list, the verbs, the native word list, the `lh` list, the names, the places and the common words (`scripts/evaluate.py`).
 
-![chrF2 by set: the full system scores from 64.3 on tatoeba.tsv to 96.1 on convencao.tsv, above the copy and the rules alone on every set.](img/scores.png)
+![chrF2 by set: the full system scores from 63.1 on sendim_vocab.tsv to 96.1 on convencao.tsv, above the copy and the rules alone on every set.](img/scores.png)
 
 `img/plot_scores.py` makes this figure from `bench/results.json`.
 
@@ -39,6 +39,8 @@ The table holds the values of `bench/results.json`. The full-system columns are 
 | `tatoeba.tsv` | 35 | 35.1 | 0.229 | 50.1 | 0.486 | 64.3 |
 | `convencao.tsv` | 76 | 36.5 | 0.697 | 73.4 | 0.987 | 96.1 |
 | `wikipedia_mined.tsv` | 54,360 | 58.0 | 0.035 | 82.5 | 0.252 | 91.2 |
+| `sendim_sentences.tsv` | 86 | 42.5 | 0.058 | 61.4 | 0.093 | 73.9 |
+| `sendim_vocab.tsv` | 254 | 36.0 | 0.240 | 49.0 | 0.520 | 63.1 |
 
 ```bash
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py --write bench/results.json
@@ -51,7 +53,7 @@ The first command scores every set with each system, writes the result file and 
 
 `to_portuguese` reads the word lists of the translator in reverse. `scripts/evaluate.py --reverse` scores it on a gold file against the `pt` column, with the Mirandese text itself as the copy baseline. The exact column counts a row when the output equals the Portuguese after lowercasing. The word lists are built from the files in `gold/`, as for the scores above, so these scores measure the word lists on the text they come from.
 
-![chrF2 of the copy against to_portuguese: to_portuguese is ahead of the copy on every set, by 21.4 to 56.3 points; on convencao.tsv the copy scores 38.8 and to_portuguese 95.1.](img/reverse.png)
+![chrF2 of the copy against to_portuguese: to_portuguese is ahead of the copy on every set, by 17.9 to 56.3 points; on convencao.tsv the copy scores 38.8 and to_portuguese 95.1.](img/reverse.png)
 
 `img/plot_reverse.py` makes this figure from `bench/results.json`.
 
@@ -62,6 +64,8 @@ The first command scores every set with each system, writes the result file and 
 | `tatoeba.tsv` | 35 | 0.029 | 36.9 | 0.371 | 60.6 |
 | `convencao.tsv` | 76 | 0.000 | 38.8 | 0.934 | 95.1 |
 | `wikipedia_mined.tsv` | 54,360 | 0.000 | 58.6 | 0.033 | 80.8 |
+| `sendim_sentences.tsv` | 86 | 0.000 | 43.9 | 0.070 | 70.1 |
+| `sendim_vocab.tsv` | 254 | 0.012 | 36.6 | 0.366 | 54.5 |
 
 ```bash
 uv run --with sacrebleu --with-editable . python scripts/evaluate.py gold/convencao.tsv gold/tatoeba.tsv --reverse
@@ -71,7 +75,7 @@ The `--write` command stores the reverse scores under `reverse` and `reverse_cop
 
 ## Notes on the data
 
-The package uses all the parallel text there is, because Mirandese text is scarce. The test files are part of it. The scores describe the data the word lists come from, and they do not describe other kinds of text. The Tatoeba row of the Scores table shows how the translator does on everyday sentences.
+The package uses all the parallel text there is, because Mirandese text is scarce. The test files are part of it. `sendim_sentences.tsv` and `sendim_vocab.tsv` are native-written text in the Sendim variety of Mirandese, by Amadeu Ferreira (`gold/README.md`). The scores describe the data the word lists come from, and they do not describe other kinds of text. The Tatoeba row of the Scores table shows how the translator does on everyday sentences.
 
 **Machine drafts are left out.** Content Translation offers MinT drafts for Portuguese to Mirandese since 2023. Of the 440 published translations, 414 date from 2017, before MinT. `scripts/fetch_cx.py` lists the 17 translations published since 2023 (`gold/cx_mint_era.tsv`), which Content Translation records as 34% to 59% machine text, and `scripts/make_gold.py` drops the 481 pairs that come from them. The older text still shows a mechanical habit of some translators: Roman *VI* written *BI* and *TV* written *TB* in 23 rows.
 

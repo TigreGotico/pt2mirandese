@@ -111,11 +111,12 @@ def test_the_place_builder_reads_every_gold_file_but_the_machine_drafts(monkeypa
 def build_from(tree, **files):
     """Run the builder on synthetic gold files, written as `name -> [(pt, mwl)]` under the copy's tree."""
     root, env = tree
-    (root / "synthetic").mkdir()
+    (root / "synthetic").mkdir(exist_ok=True)
     paths = []
     for name, rows in files.items():
         path = root / "synthetic" / name
-        path.write_text("id\tpt\tmwl\n" + "".join(f"{i}\t{pt}\t{mwl}\n" for i, (pt, mwl) in enumerate(rows)),
+        path.write_text("id\tpt\tmwl\tkind\n" + "".join(f"{i}\t{pt}\t{mwl}\t{kind}\n"
+                                                      for i, (pt, mwl, *kind) in enumerate(rows) for kind in [kind[0] if kind else ""]),
                         encoding="utf-8")
         paths.append(str(path))
     run = subprocess.run([sys.executable, str(root / "scripts" / "learn_lexicon.py"), *paths],
@@ -155,6 +156,38 @@ def test_a_heavy_form_that_occurs_once_does_not_beat_a_form_that_occurs_twice(tr
     assert run.returncode == 0, run.stderr
     entries = {r["pt"]: r for r in load(lexicon)}
     assert (entries["barco"]["mwl"], entries["barco"]["count"], entries["barco"]["total"]) == ("batel", "2", "5")
+
+
+def test_a_sendim_clitic_compound_stays_out_of_the_word_list(tree):
+    # Sendim writes dixo-le for disse-lhes, and the rules alone give the plural clitic (dixo-les).
+    rows = [(f"disse-lhes {n}", f"dixo-le {n}") for n in ("ana", "rui")]
+    run, lexicon = build_from(tree, **{"sendim_sentences.tsv": rows})
+    assert run.returncode == 0, run.stderr
+    assert "disse-lhes" not in {r["pt"] for r in load(lexicon)}
+    run, lexicon = build_from(tree, **{"tatoeba.tsv": rows})
+    assert "disse-lhes" in {r["pt"] for r in load(lexicon)}
+
+
+def test_a_sendim_vocabulary_phrase_gives_no_one_word_form(tree):
+    # sv_0025 pairs the phrase nevoeiro gelado with çanceinho; the word nevoeiro keeps its corpus form.
+    rows = [(f"nevoeiro gelado {n}", f"çanceinho {n}", "phrase") for n in ("ana", "rui")]
+    run, lexicon = build_from(tree, **{"sendim_vocab.tsv": rows})
+    assert run.returncode == 0, run.stderr
+    assert "nevoeiro" not in {r["pt"] for r in load(lexicon)}
+    rows = [(pt, mwl, "word") for pt, mwl, _ in rows]
+    run, lexicon = build_from(tree, **{"sendim_vocab.tsv": rows})
+    assert "nevoeiro" in {r["pt"] for r in load(lexicon)}
+
+
+def test_a_tie_in_weight_goes_to_the_form_in_more_rows(tree):
+    # barco: aibe has weight 6 from two Tatoeba rows, batel has weight 6 from six Wikipedia rows. Alphabetical
+    # order would pick aibe.
+    native = [("vi o barco ana", "bi l aibe ana"), ("vi o barco rui", "bi l aibe rui")]
+    wiki = [(f"vi o barco {n}", f"bi l batel {n}") for n in ("eva", "ivo", "ugo", "ema", "ari", "ota")]
+    run, lexicon = build_from(tree, **{"tatoeba.tsv": native, "wikimedia_train.tsv": wiki})
+    assert run.returncode == 0, run.stderr
+    entries = {r["pt"]: r for r in load(lexicon)}
+    assert (entries["barco"]["mwl"], entries["barco"]["count"]) == ("batel", "6")
 
 
 def test_a_gold_file_without_a_weight_stops_the_builder(tree):

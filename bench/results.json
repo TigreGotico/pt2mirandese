@@ -129,5 +129,51 @@
    "exact": 0.035,
    "chrf2": 82.5
   }
+ },
+ "sendim_sentences.tsv": {
+  "rows": 86,
+  "copy": {
+   "exact": 0.0,
+   "chrf2": 42.5
+  },
+  "full": {
+   "exact": 0.093,
+   "chrf2": 73.9
+  },
+  "reverse": {
+   "exact": 0.07,
+   "chrf2": 70.1
+  },
+  "reverse_copy": {
+   "exact": 0.0,
+   "chrf2": 43.9
+  },
+  "rules": {
+   "exact": 0.058,
+   "chrf2": 61.4
+  }
+ },
+ "sendim_vocab.tsv": {
+  "rows": 254,
+  "copy": {
+   "exact": 0.016,
+   "chrf2": 36.0
+  },
+  "full": {
+   "exact": 0.52,
+   "chrf2": 63.1
+  },
+  "reverse": {
+   "exact": 0.366,
+   "chrf2": 54.5
+  },
+  "reverse_copy": {
+   "exact": 0.012,
+   "chrf2": 36.6
+  },
+  "rules": {
+   "exact": 0.24,
+   "chrf2": 49.0
+  }
  }
 }
