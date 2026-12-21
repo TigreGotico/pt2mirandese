@@ -1,8 +1,8 @@
 """to_portuguese reads the word lists in reverse. Expected Portuguese comes from the gold files and the Convenção tables."""
 import pytest
 
-from pt2mirandese.reverse import to_portuguese
-from pt2mirandese.reverse import MWL_TO_PT
+from pt2mirandese import WORD
+from pt2mirandese.reverse import MWL_TO_PT, to_portuguese, word_to_portuguese
 
 
 @pytest.mark.parametrize("mwl, pt", [
@@ -103,3 +103,32 @@ def test_tilde_words_in_the_convencao_table_keep_their_reading():
     # gold/convencao.tsv: algũas is algumas, ningũas is nenhumas.
     assert to_portuguese("algũas") == "algumas"
     assert to_portuguese("ningũas") == "nenhumas"
+
+
+@pytest.mark.parametrize("mwl, pt, table", [
+    ("el", "ele", "closed"),  # data/closed.tsv
+    ("gaiar", "brincar", "native"),  # data/native.tsv
+    ("gaiában", "brincavam", "native"),  # a form of a data/native.tsv verb
+    ("camino", "caminho", "convencao"),  # data/convencao.tsv
+    ("acumpanhar", "acompanhar", "lexicon"),  # data/lexicon.tsv, by count
+    ("dun", "de um", "article_after"),  # data/article_after.tsv: one word, two Portuguese words
+    ("ũa", "uma", "closed"),  # Convenção p. 19: ũa is a spelling of ua
+    ("petiçon", "petição", "suffix"),  # Convenção p. 19: coraçon is coração
+    ("xyzzy", "xyzzy", None),
+    ("Gaiar", "Brincar", "native"),
+    ("AUGA", "ÁGUA", "convencao"),
+])
+def test_one_word_gives_its_portuguese_and_the_table(mwl, pt, table):
+    assert word_to_portuguese(mwl) == (pt, table)
+
+
+def test_one_word_has_no_two_word_form_or_elision():
+    # to_portuguese joins "de l" to do and reads l' from the noun; one word reads alone.
+    assert to_portuguese("de l") == "do"
+    assert [word_to_portuguese(w)[0] for w in ("de", "l")] == ["de", "o"]
+
+
+def test_each_word_of_the_map_reads_the_same_alone_in_to_portuguese():
+    words = [m for m in MWL_TO_PT if WORD.fullmatch(m)]
+    assert words
+    assert [to_portuguese(m) for m in words] == [word_to_portuguese(m)[0] for m in words]
