@@ -1,7 +1,7 @@
 # Quickstart
 <!-- agent-hint
-covers: how to install pt2mirandese and call translate, to_portuguese, word and rules
-source: pt2mirandese/__init__.py:translate, word, rules, main; pt2mirandese/reverse.py:to_portuguese; pyproject.toml
+covers: how to install pt2mirandese and call translate, to_portuguese, word_to_portuguese, word and rules
+source: pt2mirandese/__init__.py:translate, word, rules, main; pt2mirandese/reverse.py:to_portuguese, word_to_portuguese; pyproject.toml
 generated: no
 verify: python3 -c "from pt2mirandese import translate as t; assert t('O livro do meu pai está na mesa.')=='L lhibro de l miu pai stá na mesa.'"
 see: how-it-works.md
@@ -35,6 +35,17 @@ from pt2mirandese.reverse import to_portuguese
 
 to_portuguese("L lhibro de l miu pai stá na mesa.")
 # 'O livro do meu pai está na mesa.'
+```
+
+`word_to_portuguese` reads one word with no context and also gives the table that holds it: a data file name (`native`, `closed`, `convencao`, `article_after`, `lhenguabase`, `wiktionary`, `lexicon`, `verbs`), `suffix` for the ending rule (-çon is -ção), or `None` when the word stays as it is. It joins no two words (de l) and reads no elision (l'auga):
+
+```python
+from pt2mirandese.reverse import word_to_portuguese
+
+word_to_portuguese("gaiar")
+# ('brincar', 'native')
+word_to_portuguese("petiçon")
+# ('petição', 'suffix')
 ```
 
 ## Steps

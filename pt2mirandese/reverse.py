@@ -23,8 +23,13 @@ def _forms(rows):
                 yield spell(pt[:-2]) + end, rules(spell(mwl[:-2]) + end)
 
 
+# The table of each source rank in _build. A higher rank is a stronger source.
+TABLES = ("verbs", "lexicon", "wiktionary", "lhenguabase", "convencao", "closed", "article_after", "native",
+          "native")
+
+
 def _build() -> dict:
-    """The map from a Mirandese form to the Portuguese reading that the forward translator gives back."""
+    """The map from a Mirandese form to (Portuguese reading, table) that the forward translator gives back."""
     readings = {}
 
     def add(rank, pairs):
@@ -58,18 +63,19 @@ def _build() -> dict:
         slip = [r for r in back if r[0] < 4 and len(r[3]) == len(mwl) and r[3][:-1] == mwl[:-1]
                 and {r[3][-1], mwl[-1]} == {"a", "o"}]
         if slip and not sourced and word(mwl) == mwl:
-            return mwl
-        return max(sourced or back, key=lambda r: (r[3] not in spelled, r[0], r[1], " " in r[3], r[2]))[3]
+            return mwl, None
+        best = max(sourced or back, key=lambda r: (r[3] not in spelled, r[0], r[1], " " in r[3], r[2]))
+        return best[3], TABLES[best[0]]
 
     table = {mwl: pick(mwl, found) for mwl, found in readings.items()}
-    table = {mwl: pt for mwl, pt in table.items() if mwl != pt}
-    return table
+    return {mwl: read for mwl, read in table.items() if mwl != read[0]}
 
 
-MWL_TO_PT = _build()
+READINGS = _build()
+MWL_TO_PT = {m: pt for m, (pt, _) in READINGS.items()}
 # Two-word and three-word forms: "de l" > do, "dun" > de um. The longest form wins.
 PHRASES = {tuple(m.split()): pt for m, pt in MWL_TO_PT.items() if " " in m}
-WORDS = {m: pt for m, pt in MWL_TO_PT.items() if " " not in m}
+WORDS = {m: read for m, read in READINGS.items() if " " not in m}
 MAX_PHRASE = max(map(len, PHRASES))
 # A preposition and the article that follows it contract in Portuguese.
 CONTRACTION = {("de", "o"): "do", ("de", "a"): "da", ("a", "a"): "à", ("em", "o"): "no", ("em", "a"): "na",
@@ -83,17 +89,20 @@ def _article(noun: str) -> str:
     return "a" if noun[-1:] in "aã" else "o"
 
 
-def _word(low: str) -> str:
-    """The Portuguese of one lowercase Mirandese word, or the word itself when no table has it."""
-    if low in WORDS:
-        return WORDS[low]
+def word_to_portuguese(w: str) -> tuple:
+    """The Portuguese of one Mirandese word with no context, and the table that gave it.
+
+    The table is a name of TABLES, "suffix" for the ending rule, or None when no table has the word and it stays as
+    it is. The case of the word is kept. Unlike to_portuguese, no two-word form (de l > do) and no elision (l'auga)
+    applies, so one word gives one word or one fixed reading.
+    """
+    w = unicodedata.normalize("NFC", w)
+    low = w.lower()
     plain = low.replace("ũ", "u")  # Convenção p. 19: ũa is a spelling of ua
-    if plain in WORDS:
-        return WORDS[plain]
-    for mwl, pt in SUFFIX:
-        if low.endswith(mwl):
-            return low[:-len(mwl)] + pt
-    return low
+    pt, table = WORDS.get(low) or WORDS.get(plain) or next(
+        ((low[:-len(mwl)] + pt, "suffix") for mwl, pt in SUFFIX if low.endswith(mwl)), (low, None))
+    return _case(w, pt), table
+
 
 
 def to_portuguese(text: str) -> str:
@@ -114,7 +123,7 @@ def to_portuguese(text: str) -> str:
             continue
         apostrophe = tokens[i + 1:i + 2] in (["'"], ["’"]) and n + 1 < len(words) and words[n + 1] == i + 2
         if apostrophe and low in ELIDED:
-            noun = _word(tokens[i + 2].lower())
+            noun = word_to_portuguese(tokens[i + 2].lower())[0]
             pt = ELIDED[low] or _article(noun)
             out[i] = _case(tokens[i], pt)
             out[i + 1] = " "
@@ -135,7 +144,7 @@ def to_portuguese(text: str) -> str:
                     skip.update(span)
                     break
         else:
-            out[i] = _case(tokens[i], _word(low))
+            out[i] = _case(tokens[i], word_to_portuguese(low)[0])
     return "".join(out)
 
 
