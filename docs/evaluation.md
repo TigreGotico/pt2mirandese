@@ -160,7 +160,7 @@ L Palrador was called with its default variety, at 1 request per second. Every r
 
 | Set | Rows | pt2mirandese: exact | pt2mirandese: chrF2 | L Palrador: exact | L Palrador: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `wikimedia_test` | 1,489 | 0.369 | 94.7 | 0.097 | 87.1 |
+| `wikimedia_test` | 1,489 | 0.369 | 94.8 | 0.097 | 87.1 |
 | `tatoeba` | 35 | 0.486 | 64.3 | 0.800 | 77.2 |
 | `convencao` | 76 | 0.987 | 96.1 | 0.895 | 89.5 |
 

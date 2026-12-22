@@ -3,7 +3,7 @@
 covers: the article forms, the contractions, the gender rule and title case
 source: pt2mirandese/__init__.py:CLOSED, ARTICLE_AFTER, ARTICLE_FORMS, NOUN_GENDER, PLURAL_AFTER_ARTICLE, _article_gender
 generated: no
-verify: python3 -c "from pt2mirandese import translate as t; assert t('Ela foi com o irmão para a escola.')=='Eilha fui cul armano pa la scola.'"
+verify: d=$(mktemp -d) && sed '/^```/d' docs/articles-and-gender.md > $d/p.txt && python3 -m doctest $d/p.txt && python3 -c 'import re; from pt2mirandese import CLOSED; t=open("docs/articles-and-gender.md",encoding="utf-8").read().split("\n## The article agrees")[0]; r=[p for a,b in re.findall(r"^\| ([^|]+) \| ([^|]+) \|$",t,re.M) for p in zip(a.split(", "),b.split(", ")) if p[0] in CLOSED]; bad=[(p,CLOSED[p[0]]) for p in r if CLOSED[p[0]]!=p[1]]; print(len(r)); assert len(r)>=20 and not bad,bad'
 see: evaluation.md
 -->
 

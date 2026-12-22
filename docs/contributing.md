@@ -3,11 +3,11 @@
 covers: how to add or change a rule or a word, run the gold check and rebuild the word lists
 source: pt2mirandese/__init__.py:rules; tests/; scripts/evaluate.py; scripts/learn_lexicon.py; scripts/pin_passing.py
 generated: no
-verify: test -f scripts/evaluate.py && test -f scripts/learn_lexicon.py && test -f scripts/pin_passing.py && test -f tests/test_rules.py
+verify: python3 -c 'import re; from pt2mirandese import rules; t=open("docs/contributing.md",encoding="utf-8").read(); s=open("pt2mirandese/__init__.py",encoding="utf-8").read(); r=re.search(r"^\(r\".*\),$",t,re.M)[0]; a,b=re.search(r"^\(\"(\w+)\", \"(\w+)\"\)",t,re.M).groups(); assert r in s and rules(a)==b,(r,rules(a))' && ! grep -oE '(gold|scripts|tests|pt2mirandese)/[a-zA-Z_0-9]+\.[a-z]+' docs/contributing.md | sort -u | while read -r f; do test -e "$f" || echo "$f"; done | grep .
 see: sources.md
 -->
 
-This page shows how to add a spelling rule, check it against the gold sets and rebuild the files that depend on the code. Every rule cites a page of the *Convenção Ortográfica da Língua Mirandesa* or a corpus count in its comment.
+This page shows how to add a spelling rule, check it against the gold sets and rebuild the files that depend on the code. Every rule cites its source in its comment: a page of the *Convenção Ortográfica da Língua Mirandesa*, a corpus count or another work.
 
 ## Example
 
@@ -24,7 +24,7 @@ A spelling rule is a (pattern, replacement) pair with a comment that names its s
 
 ## Steps
 
-1. **Find the source.** A page of the Convenção, or a count in the corpus. Write it in the comment next to the rule. A rule without a source is a guess.
+1. **Find the source.** A page of the Convenção, a count in the corpus, or another work on Mirandese. Write it in the comment next to the rule. A rule without a source is a guess.
 2. **Write a failing test.** A rule of spelling goes in `tests/test_rules.py`, which switches the word lists off. A rule that needs the words around a word goes in `tests/test_sentences.py`. Run it and see it fail:
 
    ```bash

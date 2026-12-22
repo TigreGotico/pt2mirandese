@@ -3,7 +3,7 @@
 covers: the reading order of the docs and one line for each page
 source: docs/
 generated: no
-verify: diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(grep -o '([a-z0-9-]*\.md)' docs/index.md | tr -d '()' | sort -u)
+verify: diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(grep '^| \[' docs/index.md | grep -o '([a-z0-9-]*\.md)' | tr -d '()' | sort) && python3 -c 'import re,ast; t=open("docs/index.md",encoding="utf-8").read(); ns={}; from pt2mirandese import translate; x,y=re.search(r"echo (\".*?\") \| pt2mirandese\n```\n\n```text\n(.*?)\n```",t).groups(); assert translate(ast.literal_eval(x))==y,(x,y)'
 see: ../README.md
 -->
 

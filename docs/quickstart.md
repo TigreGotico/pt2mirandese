@@ -3,7 +3,7 @@
 covers: how to install pt2mirandese and call translate, to_portuguese, word_to_portuguese, word and rules
 source: pt2mirandese/__init__.py:translate, word, rules, main; pt2mirandese/reverse.py:to_portuguese, word_to_portuguese; pyproject.toml
 generated: no
-verify: python3 -c "from pt2mirandese import translate as t; assert t('O livro do meu pai está na mesa.')=='L lhibro de l miu pai stá na mesa.'"
+verify: python3 -c 'import re,ast; t=open("docs/quickstart.md",encoding="utf-8").read(); ns={}; b="\n".join(re.findall(r"```python\n(.*?)```",t,re.S)); exec("\n".join(re.findall(r"^from .*",b,re.M)),ns); e=re.findall(r"^(\w+\(.*?\)) *\n?# ?(\(.*\)|\x27[^\x27]*\x27)",b,re.M); bad=[(x,y,eval(x,ns)) for x,y in e if eval(x,ns)!=ast.literal_eval(y)]; assert len(e)==8 and not bad,(len(e),bad); from pt2mirandese import translate; x,y=re.search(r"echo (\".*?\") \| pt2mirandese\n```\n\n```text\n(.*?)\n```",t).groups(); assert translate(ast.literal_eval(x))==y,(x,y)'
 see: how-it-works.md
 -->
 

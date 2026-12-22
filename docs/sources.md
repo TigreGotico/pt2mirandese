@@ -3,7 +3,7 @@
 covers: where the rules, word lists and gold data come from, and under which licence
 source: pt2mirandese/data/; gold/README.md; scripts/
 generated: no
-verify: test -f gold/README.md && test -f pt2mirandese/data/lexicon.sources
+verify: diff <(head -3 pt2mirandese/data/convencao.tsv) <(awk '/^```/{f=0} /^```text$/{f=1;next} f' docs/sources.md) && ! grep -oE '`(gold|scripts|rules|pt2mirandese)/[a-zA-Z_./]*`' docs/sources.md | tr -d '`' | while read -r f; do test -e "$f" || echo "$f"; done | grep .
 see: contributing.md
 -->
 
@@ -37,7 +37,7 @@ abril	abril	Convenção 1999 p. 55
 
 ## Licence
 
-The code is Apache-2.0. The word lists in `pt2mirandese/data/` and the Wikipedia gold files are derived from CC-BY-SA 4.0 sources and are CC-BY-SA 4.0, except that they also draw on the two Sendim files: No licence is stated by the author; published by the repository owner's decision. `gold/tatoeba.tsv` is CC-BY 2.0 FR.
+The code is Apache-2.0. The word lists in `pt2mirandese/data/` and the Wikipedia gold files come from CC-BY-SA 4.0 sources and are CC-BY-SA 4.0. They also draw on the two Sendim files. The author of those files states no licence, and the repository owner decided to publish them. `gold/tatoeba.tsv` is CC-BY 2.0 FR.
 
 ---
 [← Evaluation](evaluation.md) · [Home](index.md) · [Contributing →](contributing.md)

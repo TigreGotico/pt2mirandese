@@ -3,7 +3,7 @@
 covers: what pt2mirandese does, how to install it and where the docs are
 source: pt2mirandese/__init__.py; pyproject.toml
 generated: no
-verify: echo "O livro do meu pai está na mesa." | pt2mirandese | grep -q "L lhibro de l miu pai stá na mesa."
+verify: python3 -c 'import re,ast; t=open("README.md",encoding="utf-8").read(); ns={}; b="\n".join(re.findall(r"```python\n(.*?)```",t,re.S)); exec("\n".join(re.findall(r"^from .*",b,re.M)),ns); e=re.findall(r"^(\w+\(.*?\)) *\n?# ?(\(.*\)|\x27[^\x27]*\x27)",b,re.M); bad=[(x,y,eval(x,ns)) for x,y in e if eval(x,ns)!=ast.literal_eval(y)]; assert len(e)==2 and not bad,(len(e),bad); from pt2mirandese import translate; x,y=re.search(r"echo (\".*?\") \| pt2mirandese\n```\n\n```text\n(.*?)\n```",t).groups(); assert translate(ast.literal_eval(x))==y,(x,y); from pt2mirandese.reverse import to_portuguese; x,y=re.search(r"to_portuguese\((\".*?\")\)` gives `(.*?)`",t).groups(); assert to_portuguese(ast.literal_eval(x))==y,(x,y)'
 see: docs/index.md
 -->
 

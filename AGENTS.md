@@ -30,4 +30,4 @@ uv pip install -e . pytest sacrebleu
 - Each row in `gold/passing.txt` must continue to pass.
 - The result file `bench/results.json` backs the score tables in `docs/evaluation.md`.
 
-Every rule cites a page of the Convenção Ortográfica da Língua Mirandesa or a corpus count. Never edit `pt2mirandese/version.py`.
+Every rule cites its source: a page of the Convenção Ortográfica da Língua Mirandesa, a corpus count or another work. Never edit `pt2mirandese/version.py`.
