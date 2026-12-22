@@ -39,6 +39,7 @@ Before an accented vowel they keep the full form: *la época*, *l único*, *de �
 Mirandese noun gender follows the ending: *-o* is masculine and *-a* is feminine. Sometimes the word list gives a Mirandese noun whose ending has the other gender than the Portuguese noun. Then the article changes to agree with the Mirandese noun. The same change applies to a contraction that ends in an article.
 
 ```python
+>>> from pt2mirandese import translate
 >>> translate("O solo é bom.")
 'La tierra ye buono.'
 >>> translate("A criança brinca.")
@@ -86,12 +87,12 @@ After an article, *nariç* becomes the plural *narizes*, and the article becomes
 
 ## Articles before given names
 
-A given name in `data/names.txt` takes no article. The contraction keeps only its preposition:
+The article before a given name in `data/names.txt` changes as follows. *o*, *a*, *do* and *da* keep the article. The other forms lose it:
 
 | Portuguese | Mirandese |
 | --- | --- |
-| o, a | (no word) |
-| do, da | de |
+| o, a | l, la |
+| do, da | de l, de la |
 | no, na | an |
 | ao, à | a |
 | pelo, pela | por |
@@ -99,7 +100,9 @@ A given name in `data/names.txt` takes no article. The contraction keeps only it
 
 ```python
 >>> translate("A casa da Maria.")
-'La casa de Marie.'
+'La casa de la Marie.'
+>>> translate("Falei na Maria.")
+'Falei an Marie.'
 >>> translate("Falei com o Virgílio.")
 'Falei cun Virgílio.'
 ```
@@ -133,11 +136,11 @@ In title case, a word that is a given name and also a common noun in `data/lexic
 'Screbi a Delor.'
 >>> translate("À Dor")
 'Al Delor'
->>> translate("A Casa da Maria")
-'La Casa de Marie'
+>>> translate("À Maria")
+'A Marie'
 ```
 
-In the sentence, *Dor* is a name and *à* becomes *a*. In the heading, *Dor* is the noun *delor*, so *à* becomes *al*, the masculine form for *delor*. A name that is not in the word list, such as *Maria*, still drops its article in title case.
+In the sentence, *Dor* is a name and *à* becomes *a*. In the heading, *Dor* is the noun *delor*, so *à* becomes *al*, the masculine form for *delor*. A name that is not in the word list, such as *Maria*, stays a name in title case.
 
 ---
 [← How it works](how-it-works.md) · [Home](index.md) · [Evaluation →](evaluation.md)

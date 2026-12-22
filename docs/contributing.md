@@ -11,11 +11,11 @@ This page shows how to add a spelling rule, check it against the gold sets and r
 
 ## Example
 
-A rule is a line in `rules()` with a comment that names its source, and a row in `tests/test_rules.py`:
+A spelling rule is a (pattern, replacement) pair with a comment that names its source, and a row in `tests/test_rules.py`. `rules()` applies the lists `ENDINGS`, `SPELLING`, `PRETONIC`, `SPELLING_LATE` and `ENDING_SPELLING`:
 
 ```python
 # -ário > -airo: comentairos, secretairo. Corpus: 298 rows.
-w = re.sub(r"ário(s?)$", r"airo\1", w)
+(r"ário(s?)$", r"airo\1"),
 ```
 
 ```python

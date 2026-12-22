@@ -70,6 +70,8 @@ translate("Olá {name}, escreve para ana@exemplo.pt")
 | `main()` | standard input | prints `translate(line)` for each line; this is the `pt2mirandese` command |
 
 ```python
+from pt2mirandese import rules, word
+
 word("terra")    # 'tierra'  (the word list)
 rules("terra")   # 'terra'   (the rules alone)
 ```
