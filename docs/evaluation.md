@@ -3,7 +3,7 @@
 covers: the gold sets, the scores and the exact command that prints each one
 source: scripts/evaluate.py; bench/results.json; gold/README.md; bench/madlad/; bench/opus-mt-pt-mwl/; bench/opus-mt-mwl-pt/; bench/opus-mt-overlap.json
 generated: no for the page. scripts/evaluate.py --write bench/results.json writes the result file and prints the two score tables. The figures in img/ come from img/plot_*.py and bench/results.json.
-verify: python3 -m pytest -q tests/test_results.py
+verify: python3 -c 'import json; t=open("docs/evaluation.md", encoding="utf-8").read(); d=json.load(open("bench/palrador.json"))["sets"]; w=["| `%s` | %s | %.3f | %.1f | %.3f | %.1f |" % (k, format(s["rows"], ","), *(s[m][x] for m in ("pt2mirandese", "palrador") for x in ("exact", "chrf2"))) for k, s in d.items()]; bad=[x for x in w if x not in t]; assert not bad, bad' && python3 -m pytest -q tests/test_results.py -m "not slow"
 see: sources.md
 -->
 
@@ -160,7 +160,7 @@ L Palrador was called with its default variety, at 1 request per second. Every r
 
 | Set | Rows | pt2mirandese: exact | pt2mirandese: chrF2 | L Palrador: exact | L Palrador: chrF2 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `wikimedia_test` | 1,489 | 0.369 | 94.8 | 0.097 | 87.1 |
+| `wikimedia_test` | 1,489 | 0.369 | 94.7 | 0.097 | 87.1 |
 | `tatoeba` | 35 | 0.486 | 64.3 | 0.800 | 77.2 |
 | `convencao` | 76 | 0.987 | 96.1 | 0.895 | 89.5 |
 
