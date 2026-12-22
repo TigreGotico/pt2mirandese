@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0a1](https://github.com/TigreGotico/pt2mirandese/tree/0.6.0a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.5.2a1...0.6.0a1)
+
+**Merged pull requests:**
+
+- feat\(reverse\): word\_to\_portuguese gives one word's Portuguese and its table [\#126](https://github.com/TigreGotico/pt2mirandese/pull/126) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.5.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.5.2a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.5.1a2...0.5.2a1)
@@ -395,10 +403,6 @@
 ## [0.0.2a1](https://github.com/TigreGotico/pt2mirandese/tree/0.0.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/pt2mirandese/compare/0.0.1a4...0.0.2a1)
-
-**Merged pull requests:**
-
-- fix: the article follows the gender of the Mirandese noun [\#15](https://github.com/TigreGotico/pt2mirandese/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.0.1a4](https://github.com/TigreGotico/pt2mirandese/tree/0.0.1a4) (2026-11-27)
 
