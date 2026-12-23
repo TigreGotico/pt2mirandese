@@ -27,80 +27,198 @@
   .examples { margin-top: 24px; }
   .examples button { margin: 4px 4px 0 0; padding: 6px 10px; border: 1px solid var(--line); background: var(--card);
                      color: var(--fg); text-align: left; }
+  fieldset { margin: 16px 0 0; padding: 8px 12px 12px; border: 1px solid var(--line); border-radius: 8px; }
+  fieldset label { font-weight: 400; margin: 8px 0 0; }
+  fieldset label b { font-weight: 600; }
+  .note { display: block; margin-left: 24px; color: var(--muted); font-size: .9rem; }
+  #load { margin: 8px 0 0 24px; padding: 8px 14px; border: 1px solid var(--accent); background: var(--card); color: var(--fg); }
+  #load:disabled { opacity: .5; cursor: wait; }
+  #loadrow { display: none; }
+  .wide { grid-column: 1 / -1; }
+  .cmp { display: none; margin-top: 8px; font-weight: 400; }
   footer { margin-top: 32px; font-size: .9rem; color: var(--muted); }
   a { color: var(--accent); }
 </style>
 </head>
 <body>
 <main>
-  <h1>Português → Mirandés</h1>
+  <h1>Português ↔ Mirandés</h1>
   <p>Mirandese (<em>lhéngua mirandesa</em>) is an Astur-Leonese language of the Terra de Miranda, in north-east
   Portugal. This page translates European Portuguese into Mirandese with hand-written rules from the
-  <em>Convenção Ortográfica da Língua Mirandesa</em> (1999) and word lists learned from Wikipedia, Wiktionary and the
+  <em>Convenção Ortográfica da Língua Mirandesa</em> (1999) and word lists built from Wikipedia, Wiktionary and the
   Lhenguabase. Where the corpus and the Convenção differ, it follows the Convenção.</p>
-  <p>It is not a native translation: no speaker has reviewed the output, and rules miss idioms and words they have
+  <p>It is not a native translation: a native speaker corrected some words and rules, no speaker has reviewed the rest of the output, and rules miss idioms and words they have
   never seen. Each line is translated on its own, in your browser.</p>
+  <fieldset>
+    <legend>Tradutor</legend>
+    <label><input type="radio" name="model" value="rules" checked> <b>pt2mirandese (rules)</b>
+      <span class="note">Rule-based translator, Português → Mirandés. Runs with the page (about 10 MB).</span></label>
+    <label><input type="radio" name="model" value="pt-mwl"> <b>opus-mt-pt-mwl (neural)</b>
+      <span class="note">A neural model, not the rule-based translator. Português → Mirandés. Download: 104 MB.</span></label>
+    <label><input type="radio" name="model" value="mwl-pt"> <b>opus-mt-mwl-pt (neural)</b>
+      <span class="note">A neural model, not the rule-based translator. Mirandés → Português. Download: 104 MB.</span></label>
+    <label><input type="radio" name="model" value="rules-rev"> <b>pt2mirandese (rules)</b>
+      <span class="note">Rule-based translator, Mirandés → Português. Runs with the page (about 10 MB).</span></label>
+    <div id="loadrow">
+      <button id="load"></button>
+      <span class="note">The download uses mobile data: prefer Wi-Fi. The browser keeps the files for the next visit.</span>
+    </div>
+    <label class="cmp" id="cmprow"><input type="checkbox" id="cmp"> Compare with the rules side by side</label>
+  </fieldset>
   <div class="grid">
     <div>
-      <label for="src">Português</label>
+      <label for="src" id="srclabel">Português</label>
       <textarea id="src" placeholder="Escreva uma frase em português europeu."></textarea>
     </div>
     <div>
-      <label for="out">Mirandés</label>
+      <label for="out" id="outlabel">Mirandés</label>
       <textarea id="out" readonly aria-live="polite"></textarea>
+    </div>
+    <div class="wide" id="out2box" hidden>
+      <label for="out2" id="out2label">Mirandés (rules)</label>
+      <textarea id="out2" readonly></textarea>
     </div>
   </div>
   <button id="go" disabled>Traduzir</button><span id="status" role="status">A carregar…</span>
   <div class="examples" id="examples"><strong>Exemplos</strong><br></div>
-  <footer>Code, rules and tests:
+  <p class="source">Exemplos do <a href="https://tatoeba.org">Tatoeba</a> (CC-BY 2.0 FR). Os exemplos em mirandês são as traduções humanas das mesmas cinco frases, as frases 5848034, 12578550, 12611476, 12611479 e 8406322.</p>
+  <footer>Translator: <span id="active">pt2mirandese</span> · <span id="version"></span> · Code, rules and tests:
     <a href="https://github.com/TigreGotico/pt2mirandese">TigreGotico/pt2mirandese</a> (Apache-2.0; word lists
-    CC-BY-SA 4.0).</footer>
+    CC-BY-SA 4.0). Neural models, fine-tuned from Helsinki-NLP/opus-mt-itc-itc, run with transformers.js 3.8.1:
+    <a href="https://huggingface.co/TigreGotico/opus-mt-pt-mwl">TigreGotico/opus-mt-pt-mwl</a>,
+    <a href="https://huggingface.co/TigreGotico/opus-mt-mwl-pt">TigreGotico/opus-mt-mwl-pt</a>.</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script>
-const EXAMPLES = [
-  "O livro do meu pai está na mesa.",
-  "Ela foi com o irmão para a escola e começou a escrever um poema.",
-  "A língua mirandesa é falada em Miranda do Douro.",
-  "Amanhã vamos à feira comprar pão e leite.",
-  "A lua estava muito bonita esta noite.",
-  "Falei com o Virgílio na Universidade de Lisboa.",
-  "Não sei onde deixei as chaves de casa.",
-  "As crianças brincavam na rua até tarde.",
-];
-const src = document.getElementById("src"), out = document.getElementById("out");
-const go = document.getElementById("go"), status = document.getElementById("status");
-let translate = null;
+const TJS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+const MODELS = {
+  "rules":  { name: "pt2mirandese (rules)", from: "pt", rule: "fwd" },
+  "rules-rev": { name: "pt2mirandese (rules)", from: "mwl", rule: "rev" },
+  "pt-mwl": { name: "opus-mt-pt-mwl (neural)", repo: "TigreGotico/opus-mt-pt-mwl", prefix: ">>mwl<< ", from: "pt", mb: 104 },
+  "mwl-pt": { name: "opus-mt-mwl-pt (neural)", repo: "TigreGotico/opus-mt-mwl-pt", prefix: ">>por<< ", from: "mwl", mb: 104 },
+};
+const EXAMPLES = {
+  pt: [
+    "Olho por olho, dente por dente.",
+    "O homem subiu as escadas",
+    "Alguém aqui sabe mirandês?",
+    "Isto está escrito em mirandês.",
+    "Pai nosso, que estais no céu.",
+  ],
+  mwl: [
+    "Uolho por uolho, diente por diente.",
+    "L’home chubiu las scaleiras",
+    "Alguien eiqui sabe mirandés?",
+    "Esto stá screbido an mirandés.",
+    "Pai nuosso, que stais ne l cielo.",
+  ],
+};
+const LABELS = {
+  pt: ["Português", "Escreva uma frase em português europeu."],
+  mwl: ["Mirandés", "Screba una frase an mirandés."],
+};
+const $ = id => document.getElementById(id);
+const src = $("src"), out = $("out"), out2 = $("out2"), go = $("go"), status = $("status"), load = $("load");
+let rules = null;            // {fwd: translate, rev: to_portuguese} from pt2mirandese
+const neural = {};           // key -> transformers.js pipeline
+let tjs = null, busy = false;
+const current = () => document.querySelector('input[name="model"]:checked').value;
 
-function convert() {
-  if (translate) out.value = src.value.split("\n").map(line => translate(line)).join("\n");
+async function translateLines(text, fn) {
+  const lines = text.split("\n"), res = [];
+  for (const line of lines) res.push(line.trim() ? await fn(line) : "");
+  return res.join("\n");
+}
+const runNeural = (key, text) => translateLines(text, async line =>
+  (await neural[key](MODELS[key].prefix + line, { num_beams: 5, max_new_tokens: 256 }))[0].translation_text);
+const runRules = (dir, text) => translateLines(text, async line => rules[dir](line));
+const ruleFor = m => m.rule || (m.from === "pt" ? "fwd" : "rev");
+const isReady = (key, m) => m.rule ? !!rules : !!neural[key];
+
+async function convert() {
+  const key = current(), m = MODELS[key];
+  if (busy || !isReady(key, m)) return;
+  busy = true; go.disabled = true; status.textContent = "A traduzir…";
+  try {
+    const compare = !m.rule && $("cmp").checked && rules;
+    out.value = m.rule ? await runRules(m.rule, src.value) : await runNeural(key, src.value);
+    $("out2box").hidden = !compare;
+    if (compare) out2.value = await runRules(ruleFor(m), src.value);
+    status.textContent = "";
+  } catch (err) {
+    status.textContent = "Erro: " + err;
+  }
+  busy = false; go.disabled = false;
 }
 
-for (const text of EXAMPLES) {
-  const b = document.createElement("button");
-  b.textContent = text;
-  b.addEventListener("click", () => { src.value = text; convert(); });
-  document.getElementById("examples").appendChild(b);
+function renderExamples(lang) {
+  const box = $("examples");
+  box.replaceChildren(Object.assign(document.createElement("strong"), { textContent: "Exemplos" }), document.createElement("br"));
+  for (const text of EXAMPLES[lang]) {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.addEventListener("click", () => { src.value = text; convert(); });
+    box.appendChild(b);
+  }
 }
+
+function select() {
+  const key = current(), m = MODELS[key], ready = isReady(key, m);
+  const dir = m.from === "pt" ? "mwl" : "pt";
+  $("srclabel").textContent = LABELS[m.from][0];
+  src.placeholder = LABELS[m.from][1];
+  $("outlabel").textContent = LABELS[dir][0] + (!m.rule && $("cmp").checked ? " (" + m.name.split(" ")[0] + ")" : "");
+  $("out2label").textContent = LABELS[dir][0] + " (rules)";
+  renderExamples(m.from);
+  $("active").textContent = m.name;
+  $("loadrow").style.display = !m.rule && !ready ? "block" : "none";
+  load.textContent = "Descarregar " + m.name.split(" ")[0] + " (" + (m.mb || 0) + " MB)";
+  $("cmprow").style.display = m.rule ? "none" : "block";
+  $("cmp").disabled = !(ready && rules);
+  $("out2box").hidden = true; out2.value = ""; out.value = "";
+  go.disabled = !ready;
+  status.textContent = ready || !m.rule ? "" : "A carregar…";
+}
+document.querySelectorAll('input[name="model"]').forEach(r => r.addEventListener("change", select));
+$("cmp").addEventListener("change", () => { select(); if (src.value) convert(); });
+
+load.addEventListener("click", async () => {
+  const key = current(), m = MODELS[key];
+  load.disabled = true;
+  try {
+    tjs = tjs || await import(TJS);
+    const files = {};
+    neural[key] = await tjs.pipeline("translation", m.repo, {
+      dtype: "q8",
+      progress_callback: p => {
+        if (p.status === "progress") {
+          files[p.file] = [p.loaded, p.total];
+          const v = Object.values(files), l = v.reduce((a, x) => a + x[0], 0), t = v.reduce((a, x) => a + x[1], 0);
+          status.textContent = "A descarregar… " + Math.round(l / 1e6) + " / " + Math.round(t / 1e6) + " MB";
+        }
+      },
+    });
+    status.textContent = "";
+    select();
+  } catch (err) {
+    status.textContent = "Não foi possível carregar o modelo: " + err;
+  }
+  load.disabled = false;
+});
+
 go.addEventListener("click", convert);
 src.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) convert(); });
+select();
 
 (async () => {
   try {
     const pyodide = await loadPyodide();
-    pyodide.FS.mkdir("pt2mirandese");
-    pyodide.FS.mkdir("pt2mirandese/data");
-    const files = ["__init__.py", "version.py", "data/common.txt", "data/convencao.tsv", "data/lexicon.tsv",
-                   "data/lh.tsv", "data/lhenguabase.tsv", "data/names.txt", "data/native.tsv", "data/verbs.tsv", "data/wiktionary.tsv"];
-    for (const name of files) {
-      const response = await fetch(`pt2mirandese/${name}`);
-      if (!response.ok) throw new Error(`${name}: ${response.status}`);
-      pyodide.FS.writeFile(`pt2mirandese/${name}`, await response.text());
-    }
-    pyodide.runPython("import sys; sys.path.insert(0, '.')");
-    translate = pyodide.pyimport("pt2mirandese").translate;
-    go.disabled = false;
-    status.textContent = "";
+    await pyodide.loadPackage("micropip");
+    await pyodide.pyimport("micropip").install.callKwargs("pt2mirandese>=0.4.0a1", {pre: true});
+    const version = pyodide.runPython("from importlib.metadata import version; version('pt2mirandese')");
+    $("version").textContent = "pt2mirandese " + version;
+    rules = { fwd: pyodide.pyimport("pt2mirandese").translate, rev: pyodide.pyimport("pt2mirandese.reverse").to_portuguese };
+    select();
     if (src.value) convert();
   } catch (err) {
     status.textContent = "Não foi possível carregar o tradutor: " + err;

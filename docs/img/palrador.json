@@ -1,0 +1,19 @@
+{
+ "sets": [
+  "wikimedia_test",
+  "tatoeba",
+  "convencao"
+ ],
+ "chrf2": {
+  "pt2mirandese": [
+   94.7,
+   64.3,
+   96.1
+  ],
+  "L Palrador": [
+   87.1,
+   77.2,
+   89.5
+  ]
+ }
+}
