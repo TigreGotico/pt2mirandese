@@ -29,7 +29,7 @@ The files are CC-BY-SA 4.0, as the OPUS release is. `OPUS_wikimedia_LICENSE` is 
 
 These articles follow the Convenção more often than the Content Translation pairs do: *lhéngua* is more frequent than *léngua* here. A large part of Mirandese Wikipedia was respelled from Portuguese by an automatic tool, which also respelled English titles (*History* > *Story*), so the Mirandese side is not all native writing.
 
-The mining scripts and the labelled sample are in the knowledge wiki of the project, under `audits/kev-iberian/evidence/mirandese-pairs/`.
+The repository does not hold the mining scripts or the labelled sample.
 
 ## wikipedia_backtranslated.tsv
 
